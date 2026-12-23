@@ -1,0 +1,2 @@
+# The build checks these files against recorded checksums, so Git must not change their line endings.
+data/publication/* -text
