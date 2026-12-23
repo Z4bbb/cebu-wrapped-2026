@@ -1,0 +1,21 @@
+{
+ "from": "2026-01-01",
+ "to": "2026-07-18",
+ "source": "SunStar, citing the City Health Department",
+ "url": "https://www.sunstar.com.ph/cebu/dengue-cases-in-cebu-city-top-1200-deaths-reach-10-2",
+ "cases": {
+  "Guadalupe": 80,
+  "Basak San Nicolas": 64,
+  "Lahug": 57,
+  "Labangon": 53,
+  "Tisa": 48,
+  "Mambaling": 44,
+  "Kalunasan": 40,
+  "Punta Princesa": 37,
+  "Pasil": 36,
+  "Camputhaw": 34,
+  "Duljo": 34,
+  "Quiot Pardo": 34,
+  "Talamban": 34
+ }
+}

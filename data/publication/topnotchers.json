@@ -1,0 +1,221 @@
+{
+ "read_me": "National top-ten places in 2026 PRC licensure exams credited to Cebu schools. School, not hometown. A minimum: not every PRC list could be read.",
+ "first": [
+  {
+   "month": "Feb",
+   "exam": "Master plumber",
+   "name": "Ed Ryan Ruales",
+   "school": "CIT University",
+   "place": "Cebu City",
+   "rating": 87.8,
+   "tied": false,
+   "url": "https://www.thesummitexpress.com/2026/07/top-10-passers-july-2026-master-plumber-board-exam-results.html"
+  },
+  {
+   "month": "Mar",
+   "exam": "Teachers, elementary",
+   "name": "Lynn Heart Luad",
+   "school": "Cebu Technological University, Main",
+   "place": "Cebu City",
+   "rating": 95.0,
+   "tied": true,
+   "url": "https://www.ctu.edu.ph/2026/05/ctu-makes-history-with-47-topnotchers-in-march-2026-let/"
+  },
+  {
+   "month": "Mar",
+   "exam": "Teachers, elementary",
+   "name": "Jhade Vine Icot",
+   "school": "Cebu Technological University, Danao",
+   "place": "Cebu Province",
+   "rating": 95.0,
+   "tied": true,
+   "url": "https://www.ctu.edu.ph/2026/05/ctu-makes-history-with-47-topnotchers-in-march-2026-let/"
+  },
+  {
+   "month": "Mar",
+   "exam": "Teachers, elementary",
+   "name": "Marc Andre Saberon",
+   "school": "Cebu Technological University, Danao",
+   "place": "Cebu Province",
+   "rating": 95.0,
+   "tied": true,
+   "url": "https://www.ctu.edu.ph/2026/05/ctu-makes-history-with-47-topnotchers-in-march-2026-let/"
+  },
+  {
+   "month": "Mar",
+   "exam": "Civil engineer",
+   "name": "Rico Elao",
+   "school": "Cebu Technological University, Dumanjug",
+   "place": "Cebu Province",
+   "rating": 94.1,
+   "tied": true,
+   "url": "https://www.thesummitexpress.com/2026/04/march-2026-cele-topnotcher-from-cebu-to-receive-php-200k-cash.html"
+  },
+  {
+   "month": "Jun",
+   "exam": "Occupational therapist",
+   "name": "Edsh Ryle Rosales",
+   "school": "Cebu Doctors’ University",
+   "place": "Mandaue City",
+   "rating": 84.5,
+   "tied": false,
+   "url": "https://cdu.edu.ph/cdu-college-of-rehabilitative-sciences-earns-1st-place-and-7th-place-in-the-june-2026-otle/"
+  },
+  {
+   "month": "Jul",
+   "exam": "Master plumber",
+   "name": "Jim Rey Bacarisas",
+   "school": "CIT University",
+   "place": "Cebu City",
+   "rating": 91.3,
+   "tied": false,
+   "url": "https://www.thesummitexpress.com/2026/07/full-results-july-2026-mple-master-plumber-board-exam.html"
+  },
+  {
+   "month": "Aug",
+   "exam": "Mechanical engineer",
+   "name": "Junry Vistal",
+   "school": "University of Cebu, Main",
+   "place": "Cebu City",
+   "rating": 92.2,
+   "tied": false,
+   "url": "https://www.thesummitexpress.com/2026/08/cebu-electrical-engineer-tops-august-2026-mele-after-missing-reele-top-10.html"
+  },
+  {
+   "month": "Sep",
+   "exam": "Civil engineer",
+   "name": "Jude Bernard Miñoza",
+   "school": "CIT University",
+   "place": "Cebu City",
+   "rating": null,
+   "tied": false,
+   "url": "https://www.thesummitexpress.com/2026/10/cebuano-fire-survivor-tops-september-2026-civil-engineering-board-exam.html"
+  },
+  {
+   "month": "Sep",
+   "exam": "Electrical engineer",
+   "name": "Charles Anthony Santillan",
+   "school": "CIT University",
+   "place": "Cebu City",
+   "rating": 94.25,
+   "tied": true,
+   "url": "https://www.philstar.com/the-freeman/cebu-news/2026/09/17/2556928/what-3-new-electrical-engineers-sacrificed-top-board-exam"
+  },
+  {
+   "month": "Oct",
+   "exam": "Electronics engineer",
+   "name": "Rohan Ardiente",
+   "school": "CIT University",
+   "place": "Cebu City",
+   "rating": 95.8,
+   "tied": false,
+   "url": "https://www.sunstar.com.ph/cebu/cit-u-topnotchers-share-board-exam-preparation-challenges-future-plans"
+  },
+  {
+   "month": "Oct",
+   "exam": "Pharmacist",
+   "name": "Melanie Anne Tabornal",
+   "school": "University of San Carlos",
+   "place": "Cebu City",
+   "rating": 95.97,
+   "tied": false,
+   "url": "https://usc.edu.ph/usc-tops-2026-pharmacist-board-exam-grabs-1st-place-three-top-10-spots"
+  },
+  {
+   "month": "Nov",
+   "exam": "Chemical engineer",
+   "name": "Timothy John Jala",
+   "school": "University of San Carlos",
+   "place": "Cebu City",
+   "rating": 93.3,
+   "tied": false,
+   "url": "https://usc.edu.ph/usc-is-best-performing-school-has-1st-placer-in-chemical-engineers-board-exam"
+  }
+ ],
+ "schools": [
+  {
+   "school": "Cebu Technological University",
+   "place": "Cebu City and campuses across the province",
+   "people": 124,
+   "how": "111 teachers and 13 in six other exams, as itemised; the university's headline says 126",
+   "urls": [
+    "https://www.ctu.edu.ph/2026/12/126-ctu-board-exam-topnotchers-receive-%E2%82%B111-44m-in-cash-incentives/"
+   ]
+  },
+  {
+   "school": "Cebu Normal University",
+   "place": "Cebu City",
+   "people": 93,
+   "how": "88 teachers in September and 5 nurses; not split by campus",
+   "urls": [
+    "https://cnu.edu.ph/88-cnu-graduates-top-teachers-exam/",
+    "https://www.sunstar.com.ph/cebu/9-cebu-nursing-grads-land-in-top-10-of-august-september-2026-pnle"
+   ]
+  },
+  {
+   "school": "University of Cebu",
+   "place": "Cebu City, Mandaue and Lapu-Lapu",
+   "people": 33,
+   "how": "18 teachers, 9 customs brokers, 5 appraisers, 1 mechanical engineer; one of the appraisers also placed as a broker",
+   "urls": [
+    "https://www.sunstar.com.ph/superbalita-cebu/27-ka-uc-topnotchers-misidlak-sa-cuble-lept",
+    "https://uc.edu.ph/news/uc-produces-5-reale-topnotchers-extends-5-year-streak-2/",
+    "https://www.sunstar.com.ph/cebu/cebu-grad-tops-august-2026-mechanical-engineer-licensure-exam"
+   ]
+  },
+  {
+   "school": "CIT University",
+   "place": "Cebu City",
+   "people": 17,
+   "how": "6 teachers and 11 others; one engineer placed in two exams and counts once",
+   "urls": [
+    "https://www.philstar.com/the-freeman/cebu-news/2026/12/06/2574959/almost-800-cit-u-board-topnotchers-honored",
+    "https://www.sunstar.com.ph/cebu/cit-u-topnotchers-share-board-exam-preparation-challenges-future-plans",
+    "https://www.philstar.com/the-freeman/cebu-news/2026/09/17/2556928/what-3-new-electrical-engineers-sacrificed-top-board-exam",
+    "https://www.thesummitexpress.com/2026/10/cebuano-fire-survivor-tops-september-2026-civil-engineering-board-exam.html",
+    "https://www.thesummitexpress.com/2026/07/top-10-passers-july-2026-master-plumber-board-exam-results.html",
+    "https://www.thesummitexpress.com/2026/07/full-results-july-2026-mple-master-plumber-board-exam.html"
+   ]
+  },
+  {
+   "school": "University of San Carlos",
+   "place": "Cebu City",
+   "people": 7,
+   "how": "3 pharmacists, 2 architects, 1 chemical engineer, 1 nutritionist-dietitian",
+   "urls": [
+    "https://usc.edu.ph/usc-tops-2026-pharmacist-board-exam-grabs-1st-place-three-top-10-spots",
+    "https://usc.edu.ph/usc-is-best-performing-school-has-1st-placer-in-chemical-engineers-board-exam",
+    "https://usc.edu.ph/usc-has-2-placers-96-pass-rate-in-architecture-licensure-exam"
+   ]
+  },
+  {
+   "school": "Cebu Doctors’ University",
+   "place": "Mandaue City",
+   "people": 4,
+   "how": "2 nurses, 2 occupational therapists",
+   "urls": [
+    "https://www.sunstar.com.ph/cebu/9-cebu-nursing-grads-land-in-top-10-of-august-september-2026-pnle",
+    "https://cdu.edu.ph/cdu-college-of-rehabilitative-sciences-earns-1st-place-and-7th-place-in-the-june-2026-otle/"
+   ]
+  },
+  {
+   "school": "Cebu Eastern College",
+   "place": "Cebu City",
+   "people": 3,
+   "how": "3 teachers in March",
+   "urls": [
+    "https://www.philstar.com/banat/balita/2026/08/15/2549450/cec-nipasidungog-sa-tulo-nila-ka-lpet-topnotchers"
+   ]
+  },
+  {
+   "school": "Other schools, one each",
+   "place": "Cebu City",
+   "people": 3,
+   "how": "Southwestern University, CCMC College of Nursing, UP Cebu",
+   "urls": [
+    "https://www.sunstar.com.ph/cebu/9-cebu-nursing-grads-land-in-top-10-of-august-september-2026-pnle",
+    "https://www.manilatimes.net/2026/05/15/regions/cebuano-shiela-marie-manabat-fulfills-dream-ranks-7th-in-2026-teacher-exam/2344169"
+   ]
+  }
+ ]
+}

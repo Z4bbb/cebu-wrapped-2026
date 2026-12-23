@@ -1,0 +1,42 @@
+{
+ "after": [
+  {
+   "date": "2026-01-08",
+   "text": "The landfill in Barangay Binaliw collapsed.",
+   "source": "DSWD situation report",
+   "url": "https://dromic.dswd.gov.ph/wp-content/uploads/2026/01/DSWD-DROMIC-Report-2-on-the-Landfill-Landslide-Incident-in-Brgy.-Binaliw-City-of-Cebu-as-of-22-January-2026-6PM-1.pdf"
+  },
+  {
+   "date": "2026-01-09",
+   "text": "The environment department ordered operations to stop.",
+   "source": "The Freeman",
+   "url": "https://www.philstar.com/the-freeman/cebu-news/2026/01/13/2500628/senate-probe-landfills-denr-7-closes-binaliw-facility"
+  },
+  {
+   "date": "2026-01-18",
+   "text": "The last missing person was found.",
+   "source": "GMA News",
+   "url": "https://www.gmanetwork.com/news/topstories/regions/973233/cebu-landfill-landslide-victims-now-all-accounted-for-with-last-missing-body-found/story/"
+  },
+  {
+   "date": "2026-08-24",
+   "text": "The order was fully lifted. City trash still could not go there.",
+   "source": "SunStar",
+   "url": "https://www.sunstar.com.ph/cebu/denr-lifts-binaliw-landfill-cdo-but-cebu-city-cannot-dump-garbage-there-yet"
+  }
+ ],
+ "cause": {
+  "source": "CDN, citing the Mines and Geosciences Bureau",
+  "url": "https://cebudailynews.inquirer.net/687543/rains-engineering-failure-among-possible-causes-of-binaliw-landfill-landslide-says-mgb-7"
+ },
+ "garbage": {
+  "refused": "2026-02-20",
+  "refused_url": "https://www.sunstar.com.ph/cebu/cebu-city-trash-crisis-why-your-garbage-is-traveling-61-kilometers-away",
+  "december_url": "https://www.philstar.com/nation/2026/12/01/2573813/council-trims-p25m-garbage-fund"
+ },
+ "dengue": {
+  "total_url": "https://tribune.net.ph/2026/11/24/central-visayas-dengue-deaths-hit-119",
+  "september_url": "https://www.sunstar.com.ph/cebu/cebu-city-province-report-sharp-rise-in-dengue-cases",
+  "year_before_url": "https://www.gmanetwork.com/regionaltv/news/110228/dengue-cases-in-cebu-city-drop-but-7-deaths-logged/story/"
+ }
+}

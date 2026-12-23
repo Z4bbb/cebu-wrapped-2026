@@ -1,0 +1,75 @@
+{
+ "walk_line": {
+  "from": "Fuente Osmeña",
+  "to": "Basilica Minore del Santo Niño",
+  "lon_lat": [
+   [
+    123.89342,
+    10.309
+   ],
+   [
+    123.89377,
+    10.3081
+   ],
+   [
+    123.89415,
+    10.30701
+   ],
+   [
+    123.89461,
+    10.30575
+   ],
+   [
+    123.89484,
+    10.30505
+   ],
+   [
+    123.89527,
+    10.3039
+   ],
+   [
+    123.89567,
+    10.3027
+   ],
+   [
+    123.89585,
+    10.30223
+   ],
+   [
+    123.89627,
+    10.30113
+   ],
+   [
+    123.89671,
+    10.29986
+   ],
+   [
+    123.89699,
+    10.29905
+   ],
+   [
+    123.89744,
+    10.29783
+   ],
+   [
+    123.89776,
+    10.2972
+   ],
+   [
+    123.89886,
+    10.29605
+   ],
+   [
+    123.90114,
+    10.29504
+   ],
+   [
+    123.903,
+    10.29425
+   ]
+  ],
+  "note": "Osmeña Boulevard between the two reported end points. A guide line, not a survey of the route walked.",
+  "url": "https://cebudailynews.inquirer.net/685963/over-240000-join-walk-with-jesus-as-fiesta-senor-2026-opens"
+ },
+ "credit": "Street line: OpenStreetMap contributors (ODbL)"
+}

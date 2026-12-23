@@ -1,0 +1,1178 @@
+geography,household_group,commodity,weight
+Philippines,all,0 - ALL ITEMS,100.0
+Philippines,all,01 - FOOD AND NON-ALCOHOLIC BEVERAGES,37.74513788
+Philippines,all,01.1 - FOOD,34.78277331
+Philippines,all,01.1.1 - Cereals and cereal products (ND),12.32263497
+Philippines,all,01.1.1.1 - Cereals (ND),9.35153555
+Philippines,all,01.1.1.12 - Rice,8.86892629
+Philippines,all,01.1.1.16 - Corn,0.48260926
+Philippines,all,"01.1.1.20 - Flour, Bread and Other Bakery Products, Pasta Products,  and Other Cereals",2.97109942
+Philippines,all,01.1.1.2 - Flour of cereals (ND),0.06367259
+Philippines,all,01.1.1.3 - Bread and bakery products (ND),1.88287082
+Philippines,all,01.1.1.4 - Breakfast cereals (ND),0.04918574
+Philippines,all,"01.1.1.5 - Macaroni, noodles, couscous and similar pasta products (ND)",0.62074044
+Philippines,all,01.1.1.9 - Other cereal and grain mill products (ND),0.35462983
+Philippines,all,01.1.2 - Meat and other parts of slaughtered land animals (ND),6.42779197
+Philippines,all,"01.1.2.2 - Meat, fresh, chilled or frozen (ND)",4.82193688
+Philippines,all,"01.1.2.3 - Meat, dried, salted, in brine or smoked (ND)",0.03635189
+Philippines,all,"01.1.2.4 - Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked (ND)",0.13399812
+Philippines,all,"01.1.2.5 - Meat, offal, blood and other parts of slaughtered animals' preparations (ND)",1.43550508
+Philippines,all,01.1.3 - Fish and other seafood (ND),5.65662725
+Philippines,all,"01.1.3.1 - Fish, live, fresh, chilled or frozen (ND)",4.1656414
+Philippines,all,"01.1.3.2 - Fish, dried, salted, in brine or smoked (ND)",0.44445231
+Philippines,all,01.1.3.3 - Fish preparations (ND),0.4970203
+Philippines,all,"01.1.3.4 - Other seafood, live, fresh, chilled or frozen (ND)",0.5298009
+Philippines,all,01.1.3.6 - Other seafood preparations (ND),0.01971234
+Philippines,all,"01.1.4 - Milk, other dairy products and eggs (ND)",2.90254605
+Philippines,all,01.1.4.1 - Raw and whole milk (ND),0.05306768
+Philippines,all,01.1.4.3 - Other milk and cream (ND),1.51382548
+Philippines,all,01.1.4.4 - Non-animal milk (ND),0.00549568
+Philippines,all,01.1.4.5 - Cheese (ND),0.11523912
+Philippines,all,01.1.4.6 - Yoghurt and similar products (ND),0.00368894
+Philippines,all,01.1.4.7 - Milk-based dessert and beverages (ND),0.04793033
+Philippines,all,01.1.4.8 - Eggs (ND),1.16329882
+Philippines,all,01.1.5 - Oils and fats (ND),0.5726325
+Philippines,all,01.1.5.1 - Vegetable oils (ND),0.43372514
+Philippines,all,01.1.5.2 - Butter and other fats and oils derived from milk (ND),0.02989728
+Philippines,all,01.1.5.3 - Margarine and similar preparations (ND),0.10785051
+Philippines,all,01.1.5.9 - Other animal oils and fats (ND),0.00115957
+Philippines,all,01.1.6 - Fruits and nuts (ND),1.49371556
+Philippines,all,"01.1.6.1 - Dates, figs and tropical fruits, fresh (ND)",1.34150663
+Philippines,all,"01.1.6.2 - Citrus fruits, fresh (ND)",0.04240906
+Philippines,all,"01.1.6.3 - Stone fruits and pome fruits, fresh (ND)",0.01895401
+Philippines,all,"01.1.6.5 - Other fruits, fresh (ND)",0.0038857
+Philippines,all,"01.1.6.7 - Fruit, dried and dehydrated (ND)",0.00622769
+Philippines,all,"01.1.6.8 - Nuts, in shell or shelled (ND)",0.04172497
+Philippines,all,01.1.6.9 - Fruit and nuts ground and other preparations (ND),0.0390075
+Philippines,all,"01.1.7 - Vegetables, tubers, plantains, cooking bananas and pulses (ND)",2.79828971
+Philippines,all,"01.1.7.1 - Leafy or stem vegetables, fresh or chilled (ND)",0.73337519
+Philippines,all,"01.1.7.2 - Fruit-bearing vegetables, fresh or chilled (ND)",0.99849108
+Philippines,all,"01.1.7.3 - Green leguminous vegetables, fresh or chilled (ND)",0.01843911
+Philippines,all,"01.1.7.4 - Other vegetables, fresh or chilled (ND)",0.69421589
+Philippines,all,"01.1.7.5 - Tubers, plantains and cooking bananas (ND)",0.28559499
+Philippines,all,"01.1.7.9 - Vegetables, tubers, plantains, cooking bananas and pulses ground and other preparations (ND)",0.06817345
+Philippines,all,"01.1.8 - Sugar, confectionery and desserts (ND)",1.04969224
+Philippines,all,01.1.8.1 - Cane and beet sugar (ND),0.46449084
+Philippines,all,"01.1.8.3 - Jams, fruit jellies, marmalades, fruit purée and pastes, honey (ND)",0.01992085
+Philippines,all,"01.1.8.4 - Nut purée, nut butter and nut pastes (ND)",0.13642403
+Philippines,all,"01.1.8.5 - Chocolate, cocoa, and cocoa-based food products (ND)",0.04311945
+Philippines,all,"01.1.8.6 - Ice, ice cream and sorbet (ND)",0.33291916
+Philippines,all,01.1.8.9 - Other sugar confectionery and desserts n.e.c. (ND),0.05281791
+Philippines,all,01.1.9 - Ready-made food and other food products n.e.c. (ND),1.55884306
+Philippines,all,01.1.9.2 - Baby food (ND),0.4987929
+Philippines,all,"01.1.9.3 - Salt, condiments and sauces (ND)",0.70814938
+Philippines,all,"01.1.9.4 - Spices, culinary herbs and seeds (ND)",0.28231356
+Philippines,all,01.1.9.9 - Other food products n.e.c. (ND),0.06958722
+Philippines,all,01.2 - NON-ALCOHOLIC BEVERAGES,2.96236457
+Philippines,all,01.2.1 - Fruit and vegetable juices (ND),0.32339373
+Philippines,all,01.2.1.0 - Fruit and vegetable juices (ND),0.32339373
+Philippines,all,01.2.2 - Coffee and coffee substitutes (ND),1.20033473
+Philippines,all,01.2.2.0 - Coffee and coffee substitutes (ND),1.20033473
+Philippines,all,"01.2.3 - Tea, maté and other plant products for infusion (ND)",0.02424985
+Philippines,all,"01.2.3.0 - Tea, maté and other plant products for infusion (ND)",0.02424985
+Philippines,all,01.2.4 - Cocoa drinks (ND),0.35931204
+Philippines,all,01.2.4.0 - Cocoa drinks (ND),0.35931204
+Philippines,all,01.2.5 - Water (ND),0.62826284
+Philippines,all,01.2.5.0 - Water (ND),0.62826284
+Philippines,all,01.2.6 - Soft drinks (ND),0.40356845
+Philippines,all,01.2.6.0 - Soft drinks (ND),0.40356845
+Philippines,all,01.2.9 - Other non-alcoholic beverages (ND),0.02324293
+Philippines,all,01.2.9.0 - Other non-alcoholic beverages (ND),0.02324293
+Philippines,all,02 - ALCOHOLIC BEVERAGES AND TOBACCO,2.16239039
+Philippines,all,02.1 - ALCOHOLIC BEVERAGES,0.88055957
+Philippines,all,02.1.1 - Spirits and liquors (ND),0.46584145
+Philippines,all,02.1.1.0 - Spirits and liquors (ND),0.46584145
+Philippines,all,02.1.2 - Wine (ND),0.04842458
+Philippines,all,02.1.2.1 - Wine from grapes (ND),0.00944802
+Philippines,all,02.1.2.2 - Wine from other sources (ND),0.03897656
+Philippines,all,02.1.3 - Beer (ND),0.36629354
+Philippines,all,02.1.3.0 - Beer (ND),0.36629354
+Philippines,all,02.3 - TOBACCO,1.27843772
+Philippines,all,02.3.0 - Tobacco (ND),1.27843772
+Philippines,all,02.3.0.1 - Cigarettes (ND),1.25803852
+Philippines,all,02.3.0.2 - Cigars (ND),0.00398935
+Philippines,all,02.3.0.9 - Other tobacco products (ND),0.01640985
+Philippines,all,02.4 - OTHER VEGETABLE-BASED TOBACCO PRODUCTS,0.0033931
+Philippines,all,02.4.0 - Other vegetable-based tobacco products (ND),0.0033931
+Philippines,all,02.4.0.0 - Other vegetable-based tobacco products (ND),0.0033931
+Philippines,all,02.900 - NON-FOOD,60.09247173
+Philippines,all,03 - CLOTHING AND FOOTWEAR,3.13578446
+Philippines,all,03.1 - CLOTHING,2.15391392
+Philippines,all,03.1.1 - Clothing materials (SD),0.00441798
+Philippines,all,03.1.1.0 - Clothing materials (SD),0.00441798
+Philippines,all,03.1.2 - Garments (SD),2.07701602
+Philippines,all,03.1.2.1 - Garments for men or boys (SD),1.06255485
+Philippines,all,03.1.2.2 - Garments for women or girls (SD),0.98131359
+Philippines,all,03.1.2.3 - Garments for infants (0 to under 2 years) (SD),0.03289375
+Philippines,all,03.1.2.4 - School uniforms (SD),0.00025383
+Philippines,all,03.1.3 - Other articles of clothing and clothing accessories (SD),0.01351817
+Philippines,all,03.1.3.1 - Other articles of clothing (SD),0.0118681
+Philippines,all,03.1.3.2 - Clothing accessories (SD),0.00165007
+Philippines,all,"03.1.4 - Cleaning, repair, tailoring and hire of clothing (S)",0.05896175
+Philippines,all,03.1.4.1 - Cleaning of clothing (S),0.04303479
+Philippines,all,"03.1.4.2 - Repair, tailoring and hire of clothing (S)",0.01592696
+Philippines,all,03.2 - FOOTWEAR,0.98187054
+Philippines,all,03.2.1 - Shoes and other footwear (SD),0.98119961
+Philippines,all,03.2.1.1 - Footwear for men (SD),0.4035415
+Philippines,all,03.2.1.2 - Footwear for women (SD),0.28088807
+Philippines,all,03.2.1.3 - Footwear for infants and children (SD),0.29677004
+Philippines,all,"03.2.2 - Cleaning, repair, and hire of footwear (S)",0.00067093
+Philippines,all,"03.2.2.0 - Cleaning, repair, and hire of footwear (S)",0.00067093
+Philippines,all,"04 - HOUSING, WATER, ELECTRICITY, GAS, AND OTHER FUELS",21.37908091
+Philippines,all,04.1 - ACTUAL RENTALS FOR HOUSING,12.81504599
+Philippines,all,04.1.1 - Actual rentals paid by tenants for main residence (S),12.81504599
+Philippines,all,04.1.1.0 - Actual rentals paid by tenants for main residence (S),12.81504599
+Philippines,all,"04.3 - MAINTENANCE, REPAIR AND SECURITY OF THE DWELLING",0.65648518
+Philippines,all,04.3.1 - Security equipment and materials for the maintenance and repair of the dwelling (ND),0.5095174
+Philippines,all,04.3.1.1 - Materials for the maintenance and repair of the dwelling (ND),0.5095174
+Philippines,all,"04.3.2 - Services for the maintenance, repair and security of the dwelling (S)",0.14696778
+Philippines,all,"04.3.2.0 - Services for the maintenance, repair and security of the dwelling (S)",0.14696778
+Philippines,all,04.4 - WATER SUPPLY AND MISCELLANEOUS SERVICES RELATING TO THE DWELLING,1.1648136
+Philippines,all,04.4.1 - Water supply (ND),1.1648136
+Philippines,all,04.4.1.1 - Water supply through network systems (ND),1.1648136
+Philippines,all,"04.5 - ELECTRICITY, GAS AND OTHER FUELS",6.74273614
+Philippines,all,04.5.1 - Electricity (ND),4.55477744
+Philippines,all,04.5.1.0 - Electricity (ND),4.55477744
+Philippines,all,04.5.2 - Gas (ND),1.27319683
+Philippines,all,04.5.2.2 - Liquefied hydrocarbons (ND),1.27319683
+Philippines,all,04.5.3 - Liquid fuels (ND),0.04316871
+Philippines,all,04.5.3.0 - Liquid fuels (ND),0.04316871
+Philippines,all,04.5.4 - Solid fuels (ND),0.87159316
+Philippines,all,"04.5.4.2 - Wood fuel, including pellets and briquettes (ND)",0.63164202
+Philippines,all,04.5.4.3 - Charcoal (ND),0.23995114
+Philippines,all,"05 - FURNISHINGS, HOUSEHOLD EQUIPMENT AND ROUTINE HOUSEHOLD MAINTENANCE",3.21874212
+Philippines,all,"05.1 - FURNITURE, FURNISHINGS, AND LOOSE CARPETS",0.2670504
+Philippines,all,"05.1.1 - Furniture, furnishings and loose carpets (D)",0.2670504
+Philippines,all,05.1.1.1 - Household furniture (D),0.24071636
+Philippines,all,05.1.1.3 - Lighting equipment (D),0.00827981
+Philippines,all,"05.1.1.4 - Furnishings, loose carpets and rugs (D)",0.01805423
+Philippines,all,05.2 - HOUSEHOLD TEXTILES,0.09814616
+Philippines,all,05.2.1 - Household textiles (SD),0.09814616
+Philippines,all,05.2.1.1 - Furnishing fabrics and curtains (SD),0.02885876
+Philippines,all,05.2.1.2 - Bed linen and bedding (SD),0.0614856
+Philippines,all,05.2.1.3 - Table linen and bathroom linen (SD),0.00385431
+Philippines,all,05.2.1.9 - Other household textiles (SD),0.00394749
+Philippines,all,05.3 - HOUSEHOLD APPLIANCES,0.59766418
+Philippines,all,"05.3.1 - Major household appliances, whether electric or not (D)",0.4951805
+Philippines,all,05.3.1.1 - Major kitchen appliances (D),0.27003185
+Philippines,all,05.3.1.2 - Major laundry appliances (D),0.14413553
+Philippines,all,"05.3.1.3 - Heaters, air conditioners (D)",0.08101312
+Philippines,all,05.3.2 - Small household appliances (SD),0.09657545
+Philippines,all,05.3.2.1 - Small appliances for cooking and processing of food (SD),0.02333431
+Philippines,all,05.3.2.9 - Other small household appliances (SD),0.07324114
+Philippines,all,"05.3.3 - Repair, installation and hire of household appliances (S)",0.00590823
+Philippines,all,"05.3.3.0 - Repair, installation and hire of household appliances (S)",0.00590823
+Philippines,all,"05.4 - GLASSWARE, TABLEWARE AND HOUSEHOLD UTENSILS",0.02625409
+Philippines,all,"05.4.0 - Glassware, tableware and household utensils (SD)",0.02625409
+Philippines,all,"05.4.0.1 - Glassware, crystal-ware, ceramic ware and chinaware (SD)",0.01457374
+Philippines,all,"05.4.0.2 - Cutlery, flatware and silverware (SD)",0.00396138
+Philippines,all,05.4.0.3 - Kitchen utensils and articles (SD),0.00771897
+Philippines,all,05.5 - TOOLS AND EQUIPMENT FOR HOUSE AND GARDEN,0.02157618
+Philippines,all,05.5.1 - Motorized tools and equipment (D),0.00507601
+Philippines,all,05.5.1.0 - Motorized tools and equipment (D),0.00507601
+Philippines,all,05.5.2 - Non-motorized tools and miscellaneous accessories (SD),0.01650017
+Philippines,all,05.5.2.1 - Non-motorized tools (SD),0.00716042
+Philippines,all,05.5.2.2 - Miscellaneous accessories (SD),0.00933975
+Philippines,all,05.6 - GOODS AND SERVICES FOR ROUTINE HOUSEHOLD MAINTENANCE,2.20805111
+Philippines,all,05.6.1 - Non-durable household goods (ND),1.43987092
+Philippines,all,05.6.1.1 - Household cleaning and maintenance products (ND),0.37421225
+Philippines,all,05.6.1.9 - Other non-durable household goods (ND),1.06565867
+Philippines,all,05.6.2 - Domestic services and household services (S),0.76818019
+Philippines,all,05.6.2.1 - Domestic services by paid staff (S),0.76818019
+Philippines,all,06 - HEALTH,2.88592085
+Philippines,all,06.1 - MEDICINES AND HEALTH PRODUCTS,1.82823563
+Philippines,all,06.1.1 - Medicines (ND),1.73692439
+Philippines,all,"06.1.1.1 - Medicines, vaccines and other pharmaceutical preparations (ND)",1.73692439
+Philippines,all,06.1.2 - Medical products (ND),0.02090746
+Philippines,all,06.1.2.1 - Medical diagnostic products (ND),0.00637844
+Philippines,all,06.1.2.2 - Prevention and protective devices (ND),0.00738524
+Philippines,all,06.1.2.3 - Treatment devices for personal use (ND),0.00714378
+Philippines,all,06.1.3 - Assistive products (D),0.07040378
+Philippines,all,06.1.3.1 - Assistive products for vision (D),0.07040378
+Philippines,all,06.2 - OUTPATIENT CARE SERVICES,0.4615606
+Philippines,all,06.2.1 - Preventive care services (S),0.30339994
+Philippines,all,06.2.1.9 - Other preventive services (S),0.30339994
+Philippines,all,06.2.2 - Outpatient dental services (S),0.15815021
+Philippines,all,06.2.2.1 - Dental preventive services (S),0.15815021
+Philippines,all,06.2.3 - Other outpatient care services (S),1.045e-05
+Philippines,all,06.2.3.1 - Outpatient curative and rehabilitative services (S),1.045e-05
+Philippines,all,06.3 - INPATIENT CARE SERVICES,0.57391163
+Philippines,all,06.3.1 - Inpatient curative and rehabilitative services (S),0.57391163
+Philippines,all,06.3.1.0 - Inpatient curative and rehabilitative services (S),0.57391163
+Philippines,all,06.4 - OTHER HEALTH SERVICES,0.02221299
+Philippines,all,06.4.1 - Diagnostic imaging services and medical laboratory services (S),0.02221299
+Philippines,all,06.4.1.0 - Diagnostic imaging services and medical laboratory services (S),0.02221299
+Philippines,all,07 - TRANSPORT,9.03222217
+Philippines,all,07.1 - PURCHASE OF VEHICLES,1.68140097
+Philippines,all,07.1.1 - Motor cars (D),0.47574276
+Philippines,all,07.1.1.1 - New motor cars (D),0.47574276
+Philippines,all,07.1.2 - Motorcycles (D),0.92094857
+Philippines,all,07.1.2.0 - Motorcycles (D),0.92094857
+Philippines,all,07.1.3 - Bicycles (D),0.28470964
+Philippines,all,07.1.3.0 - Bicycles (D),0.28470964
+Philippines,all,07.2 - OPERATION OF PERSONAL TRANSPORT EQUIPMENT,2.80796396
+Philippines,all,07.2.1 - Parts and accessories for personal transport equipment (SD),0.21190172
+Philippines,all,07.2.1.1 - Tires (SD),0.1019184
+Philippines,all,07.2.1.2 - Parts for personal transport equipment (SD),0.1099676
+Philippines,all,07.2.1.3 - Accessories for personal transport equipment (SD),1.572e-05
+Philippines,all,07.2.2 - Fuels and lubricants for personal transport equipment (ND),2.39038551
+Philippines,all,07.2.2.1 - Diesel (ND),0.5976063
+Philippines,all,07.2.2.2 - Gasoline (ND),1.76639102
+Philippines,all,07.2.2.3 - Other fuels for personal transport equipment (ND),0.00416976
+Philippines,all,07.2.2.4 - Lubricants (ND),0.02221843
+Philippines,all,07.2.3 - Maintenance and repair of personal transport equipment (S),0.15165987
+Philippines,all,07.2.3.0 - Maintenance and repair of personal transport equipment (S),0.15165987
+Philippines,all,07.2.4 - Other services in respect of personal transport equipment (S),0.05401686
+Philippines,all,07.2.4.2 - Toll facilities (S),0.04882824
+Philippines,all,"07.2.4.3 - Driving lessons, tests, licences, and road worthiness tests (S)",0.00518862
+Philippines,all,07.3 - PASSENGER TRANSPORT SERVICES,4.53850678
+Philippines,all,07.3.1 - Passenger transport by railway (S),0.04637951
+Philippines,all,07.3.1.1 - Passenger transport by train (S),0.02318976
+Philippines,all,07.3.1.2 - Passenger transport by rapid transit and tram (S),0.02318975
+Philippines,all,07.3.2 - Passenger transport by road (S),4.29121513
+Philippines,all,07.3.2.1 - Passenger transport by bus and coach (S),0.65201768
+Philippines,all,07.3.2.2 - Passenger transport by taxi and hired car with driver (S),0.15178106
+Philippines,all,07.3.2.9 - Other passenger transport by road (S),3.48741639
+Philippines,all,07.3.3 - Passenger transport by air (S),0.083944
+Philippines,all,"07.3.3.1 - Passenger transport by air, domestic (S)",0.083944
+Philippines,all,07.3.4 - Passenger transport by sea and inland waterway (S),0.11696814
+Philippines,all,07.3.4.0 - Passenger transport by sea and inland waterway (S),0.11696814
+Philippines,all,07.4 - TRANSPORT SERVICES OF GOODS,0.00435046
+Philippines,all,07.4.1 - Postal and courier services (S),0.00435046
+Philippines,all,07.4.1.1 - Letter handling services (S),0.0029912
+Philippines,all,07.4.1.2 - Courier and parcel delivery services (S),0.00135926
+Philippines,all,08 - INFORMATION AND COMMUNICATION,3.41094884
+Philippines,all,08.1 - INFORMATION AND COMMUNICATION EQUIPMENT,1.11968748
+Philippines,all,08.1.1 - Fixed telephone equipment (D),0.00077268
+Philippines,all,08.1.1.0 - Fixed telephone equipment (D),0.00077268
+Philippines,all,08.1.2 - Mobile telephone equipment (D),0.29807334
+Philippines,all,08.1.2.0 - Mobile telephone equipment (D),0.29807334
+Philippines,all,08.1.3 - Information processing equipment (D),0.26811946
+Philippines,all,"08.1.3.1 - Computers, laptops and tablets (D)",0.22918807
+Philippines,all,08.1.3.2 - Peripheral equipment and its consumable components (D),0.03893139
+Philippines,all,"08.1.4 - Equipment for the reception, recording and reproduction of sound and vision (D)",0.51858558
+Philippines,all,"08.1.4.0 - Equipment for the reception, recording and reproduction of sound and vision (D)",0.51858558
+Philippines,all,08.1.5 - Unrecorded recording media (SD),0.03413642
+Philippines,all,08.1.5.0 - Unrecorded recording media (SD),0.03413642
+Philippines,all,08.3 - INFORMATION AND COMMUNICATION SERVICES,2.29126136
+Philippines,all,08.3.1 - Fixed communication services (S),0.0707288
+Philippines,all,08.3.1.0 - Fixed communication services (S),0.0707288
+Philippines,all,08.3.2 - Mobile communication services (S),1.9164897
+Philippines,all,08.3.2.0 - Mobile communication services (S),1.9164897
+Philippines,all,08.3.3 - Internet access provision services and net storage services (S),0.30369858
+Philippines,all,08.3.3.0 - Internet access provision services and net storage services (S),0.30369858
+Philippines,all,08.3.5 - Repair and rental of information and communication equipment (S),0.00034428
+Philippines,all,08.3.5.0 - Repair and rental of information and communication equipment (S),0.00034428
+Philippines,all,"09 - RECREATION, SPORT AND CULTURE",0.96143308
+Philippines,all,09.1 - RECREATIONAL DURABLES,0.00868859
+Philippines,all,09.1.1 - Photographic and cinematographic equipment and optical instruments (D),0.00868859
+Philippines,all,09.1.1.1 - Cameras (D),0.00868859
+Philippines,all,09.2 - OTHER RECREATIONAL GOODS,0.15241773
+Philippines,all,"09.2.1 - Games, toys and hobbies (SD)",0.14801443
+Philippines,all,"09.2.1.2 - Other games, toys and hobbies (SD)",0.14801443
+Philippines,all,"09.2.2 - Equipment for sport, camping and open-air recreation (SD)",0.0044033
+Philippines,all,09.2.2.1 - Equipment for sport (SD),0.0043756
+Philippines,all,09.2.2.2 - Equipment for camping and open-air recreation (SD),2.77e-05
+Philippines,all,09.3 - GARDEN PRODUCTS AND PETS,0.12383354
+Philippines,all,"09.3.1 - Garden products, plants and flowers (ND)",0.05930045
+Philippines,all,09.3.1.1 - Garden products (ND),0.03057637
+Philippines,all,"09.3.1.2 - Plants, seeds and flowers (ND)",0.02872408
+Philippines,all,09.3.2 - Pets and products for pets (ND),0.06453309
+Philippines,all,09.3.2.2 - Products for pets and other household animals (ND),0.06453309
+Philippines,all,09.4 - RECREATIONAL SERVICES,0.1392517
+Philippines,all,09.4.6 - Recreational and sporting services (S),0.00216354
+Philippines,all,09.4.6.2 - Sporting services - practice (S),0.00216354
+Philippines,all,09.4.7 - Games of chance (S),0.13708816
+Philippines,all,09.4.7.0 - Games of chance (S),0.13708816
+Philippines,all,09.5 - CULTURAL GOODS,0.00606089
+Philippines,all,09.5.1 - Musical instruments (D),0.00606089
+Philippines,all,09.5.1.0 - Musical instruments (D),0.00606089
+Philippines,all,09.6 - CULTURAL SERVICES,0.07450299
+Philippines,all,"09.6.1 - Services provided by cinemas, theatres and concert venues (S)",0.0309013
+Philippines,all,"09.6.1.0 - Services provided by cinemas, theatres and concert venues (S)",0.0309013
+Philippines,all,09.6.3 - Photographic services (S),5.499e-05
+Philippines,all,09.6.3.0 - Photographic services (S),5.499e-05
+Philippines,all,09.6.9 - Other cultural services (S),0.0435467
+Philippines,all,09.6.9.0 - Other cultural services (S),0.0435467
+Philippines,all,"09.7 - NEWSPAPERS, BOOKS AND STATIONERY",0.40141845
+Philippines,all,09.7.1 - Books (SD),0.09687052
+Philippines,all,09.7.1.1 - Educational and textbooks in printed or electronic copy (SD),0.06603941
+Philippines,all,09.7.1.9 - Other books (SD) in printed or electronic copy,0.03083111
+Philippines,all,09.7.2 - Newspapers and periodicals (ND),0.0096683
+Philippines,all,09.7.2.1 - Newspapers (ND),0.00553145
+Philippines,all,09.7.2.2 - Magazines and periodicals (ND),0.00413685
+Philippines,all,09.7.4 - Stationery and drawing materials (ND),0.29487963
+Philippines,all,09.7.4.0 - Stationery and drawing materials (ND),0.29487963
+Philippines,all,09.8 - PACKAGE HOLIDAYS (S),0.05525919
+Philippines,all,09.8.0 - Package holidays (S),0.05525919
+Philippines,all,09.8.0.0 - Package holidays (S),0.05525919
+Philippines,all,10 - EDUCATION SERVICES,1.95796832
+Philippines,all,10.1 - EARLY CHILDHOOD AND PRIMARY EDUCATION,0.57396555
+Philippines,all,10.1.0 - Early chilhood and primary education (S),0.57396555
+Philippines,all,10.1.0.1 - Early childhood education services (S),0.16113449
+Philippines,all,10.1.0.2 - Primary education (S),0.41283106
+Philippines,all,10.2 - SECONDARY EDUCATION  (S),0.57810696
+Philippines,all,10.2.0 - Secondary education (S),0.57810696
+Philippines,all,10.2.0.1 - Lower secondary general education services,0.40414764
+Philippines,all,10.2.0.2 - Lower secondary technical-vocational livelihood programs services,0.17395932
+Philippines,all,10.4 - TERTIARY EDUCATION (S),0.78971172
+Philippines,all,10.4.0 - Tertiary education (s),0.78971172
+Philippines,all,10.4.0.0 - Tertiary education (s),0.78971172
+Philippines,all,10.5 - EDUCATION NOT DEFINED BY LEVEL (S),0.01618409
+Philippines,all,10.5.0 - Education not defined by level (s),0.01618409
+Philippines,all,10.5.0.2 - Review classes for professional and licensure examination (S),0.01390825
+Philippines,all,10.5.0.9 - Other education not defined by level (S),0.00227584
+Philippines,all,11 - RESTAURANTS AND ACCOMMODATION SERVICES,9.61733058
+Philippines,all,11.1 - FOOD AND BEVERAGE SERVING SERVICES,9.46771106
+Philippines,all,"11.1.1 - Restaurants, café and the like (S)",9.46771106
+Philippines,all,"11.1.1.1 - Restaurants, café and the like - with full service (S)",9.46771106
+Philippines,all,11.2 - ACCOMMODATION SERVICES,0.14961952
+Philippines,all,11.2.0 - Accommodation services (S),0.14961952
+Philippines,all,"11.2.0.1 - Hotels, motels, inns and similar accommodation services (S)",0.14961952
+Philippines,all,12 - FINANCIAL SERVICES,0.03386201
+Philippines,all,12.2 - FINANCIAL SERVICES,0.03386201
+Philippines,all,12.2.1 - Financial intermediation services indirectly measured (S),0.03127442
+Philippines,all,12.2.1.0 - Financial intermediation services indirectly measured (S),0.03127442
+Philippines,all,12.2.9 - Other financial services (S),0.00258759
+Philippines,all,12.2.9.1 - Remittances fees (S),0.00258759
+Philippines,all,"13 - PERSONAL CARE, AND MISCELLANEOUS GOODS AND SERVICES",4.45917839
+Philippines,all,13.1 - PERSONAL CARE,3.91417836
+Philippines,all,13.1.1 - Electric appliances for personal care (SD),0.0016845
+Philippines,all,13.1.1.1 - Electric appliances for personal care (SD),0.0016845
+Philippines,all,"13.1.2 - Other appliances, articles and products for personal care (ND)",3.37350604
+Philippines,all,"13.1.2.0 - Other appliances, articles and products for personal care (ND)",3.37350604
+Philippines,all,13.1.3 - Hairdressing salons and personal grooming establishments (S),0.53898782
+Philippines,all,13.1.3.1 - Hairdressing (S),0.27369395
+Philippines,all,13.1.3.2 - Personal grooming treatments (S),0.26529387
+Philippines,all,13.2 - OTHER PERSONAL EFFECTS,0.50986402
+Philippines,all,13.2.1 - Jewellery and watches (D),0.11085901
+Philippines,all,13.2.1.1 - Jewellery and watches (D),0.07637043
+Philippines,all,"13.2.1.2 - Repair and hire of jewellery, clocks and watches (S)",0.03448858
+Philippines,all,13.2.9 - Other personal effects n.e.c. (SD),0.39900501
+Philippines,all,13.2.9.1 - Travel goods and articles for babies and other personal effects n.e.c. (SD),0.39900501
+Philippines,all,13.9 - OTHER SERVICES,0.03513601
+Philippines,all,13.9.0 - Other services (S),0.03513601
+Philippines,all,13.9.0.9 - Other services n.e.c. (S),0.03513601
+Cebu City,all,0 - ALL ITEMS,1.07652977
+Cebu City,all,01 - FOOD AND NON-ALCOHOLIC BEVERAGES,0.35231091
+Cebu City,all,01.1 - FOOD,0.32038891
+Cebu City,all,01.1.1 - Cereals and cereal products (ND),0.11887005
+Cebu City,all,01.1.1.1 - Cereals (ND),0.09062925
+Cebu City,all,01.1.1.12 - Rice,0.0846167
+Cebu City,all,01.1.1.16 - Corn,0.00601255
+Cebu City,all,"01.1.1.20 - Flour, Bread and Other Bakery Products, Pasta Products,  and Other Cereals",0.0282408
+Cebu City,all,01.1.1.2 - Flour of cereals (ND),0.00033631
+Cebu City,all,01.1.1.3 - Bread and bakery products (ND),0.01890671
+Cebu City,all,01.1.1.4 - Breakfast cereals (ND),0.00053713
+Cebu City,all,"01.1.1.5 - Macaroni, noodles, couscous and similar pasta products (ND)",0.00543745
+Cebu City,all,01.1.1.9 - Other cereal and grain mill products (ND),0.0030232
+Cebu City,all,01.1.2 - Meat and other parts of slaughtered land animals (ND),0.06460384
+Cebu City,all,"01.1.2.2 - Meat, fresh, chilled or frozen (ND)",0.04943444
+Cebu City,all,"01.1.2.3 - Meat, dried, salted, in brine or smoked (ND)",0.0009783
+Cebu City,all,"01.1.2.4 - Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked (ND)",0.00074987
+Cebu City,all,"01.1.2.5 - Meat, offal, blood and other parts of slaughtered animals' preparations (ND)",0.01344123
+Cebu City,all,01.1.3 - Fish and other seafood (ND),0.04854334
+Cebu City,all,"01.1.3.1 - Fish, live, fresh, chilled or frozen (ND)",0.03660162
+Cebu City,all,"01.1.3.2 - Fish, dried, salted, in brine or smoked (ND)",0.00336185
+Cebu City,all,01.1.3.3 - Fish preparations (ND),0.00445431
+Cebu City,all,"01.1.3.4 - Other seafood, live, fresh, chilled or frozen (ND)",0.00410613
+Cebu City,all,01.1.3.6 - Other seafood preparations (ND),1.943e-05
+Cebu City,all,"01.1.4 - Milk, other dairy products and eggs (ND)",0.03219834
+Cebu City,all,01.1.4.3 - Other milk and cream (ND),0.01947055
+Cebu City,all,01.1.4.5 - Cheese (ND),0.00077702
+Cebu City,all,01.1.4.8 - Eggs (ND),0.01195077
+Cebu City,all,01.1.5 - Oils and fats (ND),0.00408753
+Cebu City,all,01.1.5.1 - Vegetable oils (ND),0.00304395
+Cebu City,all,01.1.5.2 - Butter and other fats and oils derived from milk (ND),0.00016863
+Cebu City,all,01.1.5.3 - Margarine and similar preparations (ND),0.00087495
+Cebu City,all,01.1.6 - Fruits and nuts (ND),0.01533616
+Cebu City,all,"01.1.6.1 - Dates, figs and tropical fruits, fresh (ND)",0.01379274
+Cebu City,all,"01.1.6.2 - Citrus fruits, fresh (ND)",0.00012763
+Cebu City,all,"01.1.6.3 - Stone fruits and pome fruits, fresh (ND)",0.00012763
+Cebu City,all,"01.1.6.7 - Fruit, dried and dehydrated (ND)",0.00011631
+Cebu City,all,"01.1.6.8 - Nuts, in shell or shelled (ND)",0.00041106
+Cebu City,all,01.1.6.9 - Fruit and nuts ground and other preparations (ND),0.00076079
+Cebu City,all,"01.1.7 - Vegetables, tubers, plantains, cooking bananas and pulses (ND)",0.01771222
+Cebu City,all,"01.1.7.1 - Leafy or stem vegetables, fresh or chilled (ND)",0.0042966
+Cebu City,all,"01.1.7.2 - Fruit-bearing vegetables, fresh or chilled (ND)",0.00639123
+Cebu City,all,"01.1.7.3 - Green leguminous vegetables, fresh or chilled (ND)",5.688e-05
+Cebu City,all,"01.1.7.4 - Other vegetables, fresh or chilled (ND)",0.00492209
+Cebu City,all,"01.1.7.5 - Tubers, plantains and cooking bananas (ND)",0.00189168
+Cebu City,all,"01.1.7.9 - Vegetables, tubers, plantains, cooking bananas and pulses ground and other preparations (ND)",0.00015374
+Cebu City,all,"01.1.8 - Sugar, confectionery and desserts (ND)",0.00795612
+Cebu City,all,01.1.8.1 - Cane and beet sugar (ND),0.00256555
+Cebu City,all,"01.1.8.3 - Jams, fruit jellies, marmalades, fruit purée and pastes, honey (ND)",0.00012429
+Cebu City,all,"01.1.8.4 - Nut purée, nut butter and nut pastes (ND)",0.00085536
+Cebu City,all,"01.1.8.5 - Chocolate, cocoa, and cocoa-based food products (ND)",0.00050323
+Cebu City,all,"01.1.8.6 - Ice, ice cream and sorbet (ND)",0.00364498
+Cebu City,all,01.1.8.9 - Other sugar confectionery and desserts n.e.c. (ND),0.00026271
+Cebu City,all,01.1.9 - Ready-made food and other food products n.e.c. (ND),0.01108131
+Cebu City,all,01.1.9.2 - Baby food (ND),0.00469265
+Cebu City,all,"01.1.9.3 - Salt, condiments and sauces (ND)",0.00465862
+Cebu City,all,"01.1.9.4 - Spices, culinary herbs and seeds (ND)",0.00164115
+Cebu City,all,01.1.9.9 - Other food products n.e.c. (ND),8.889e-05
+Cebu City,all,01.2 - NON-ALCOHOLIC BEVERAGES,0.031922
+Cebu City,all,01.2.1 - Fruit and vegetable juices (ND),0.00290017
+Cebu City,all,01.2.1.0 - Fruit and vegetable juices (ND),0.00290017
+Cebu City,all,01.2.2 - Coffee and coffee substitutes (ND),0.01091985
+Cebu City,all,01.2.2.0 - Coffee and coffee substitutes (ND),0.01091985
+Cebu City,all,"01.2.3 - Tea, maté and other plant products for infusion (ND)",0.0004106
+Cebu City,all,"01.2.3.0 - Tea, maté and other plant products for infusion (ND)",0.0004106
+Cebu City,all,01.2.4 - Cocoa drinks (ND),0.00358107
+Cebu City,all,01.2.4.0 - Cocoa drinks (ND),0.00358107
+Cebu City,all,01.2.5 - Water (ND),0.00863486
+Cebu City,all,01.2.5.0 - Water (ND),0.00863486
+Cebu City,all,01.2.6 - Soft drinks (ND),0.00534017
+Cebu City,all,01.2.6.0 - Soft drinks (ND),0.00534017
+Cebu City,all,01.2.9 - Other non-alcoholic beverages (ND),0.00013528
+Cebu City,all,01.2.9.0 - Other non-alcoholic beverages (ND),0.00013528
+Cebu City,all,02 - ALCOHOLIC BEVERAGES AND TOBACCO,0.01751326
+Cebu City,all,02.1 - ALCOHOLIC BEVERAGES,0.00961889
+Cebu City,all,02.1.1 - Spirits and liquors (ND),0.00191429
+Cebu City,all,02.1.1.0 - Spirits and liquors (ND),0.00191429
+Cebu City,all,02.1.2 - Wine (ND),0.00044906
+Cebu City,all,02.1.2.1 - Wine from grapes (ND),0.00016728
+Cebu City,all,02.1.2.2 - Wine from other sources (ND),0.00028178
+Cebu City,all,02.1.3 - Beer (ND),0.00725554
+Cebu City,all,02.1.3.0 - Beer (ND),0.00725554
+Cebu City,all,02.3 - TOBACCO,0.00789437
+Cebu City,all,02.3.0 - Tobacco (ND),0.00789437
+Cebu City,all,02.3.0.1 - Cigarettes (ND),0.00783185
+Cebu City,all,02.3.0.9 - Other tobacco products (ND),6.252e-05
+Cebu City,all,02.900 - NON-FOOD,0.7067056
+Cebu City,all,03 - CLOTHING AND FOOTWEAR,0.02825556
+Cebu City,all,03.1 - CLOTHING,0.02050904
+Cebu City,all,03.1.1 - Clothing materials (SD),8.077e-05
+Cebu City,all,03.1.1.0 - Clothing materials (SD),8.077e-05
+Cebu City,all,03.1.2 - Garments (SD),0.01937929
+Cebu City,all,03.1.2.1 - Garments for men or boys (SD),0.00988908
+Cebu City,all,03.1.2.2 - Garments for women or girls (SD),0.00949021
+Cebu City,all,03.1.3 - Other articles of clothing and clothing accessories (SD),6.016e-05
+Cebu City,all,03.1.3.1 - Other articles of clothing (SD),5.278e-05
+Cebu City,all,03.1.3.2 - Clothing accessories (SD),7.38e-06
+Cebu City,all,"03.1.4 - Cleaning, repair, tailoring and hire of clothing (S)",0.00098882
+Cebu City,all,"03.1.4.2 - Repair, tailoring and hire of clothing (S)",0.00098882
+Cebu City,all,03.2 - FOOTWEAR,0.00774652
+Cebu City,all,03.2.1 - Shoes and other footwear (SD),0.00774652
+Cebu City,all,03.2.1.1 - Footwear for men (SD),0.00499278
+Cebu City,all,03.2.1.3 - Footwear for infants and children (SD),0.00275374
+Cebu City,all,"04 - HOUSING, WATER, ELECTRICITY, GAS, AND OTHER FUELS",0.27869298
+Cebu City,all,04.1 - ACTUAL RENTALS FOR HOUSING,0.18551308
+Cebu City,all,04.1.1 - Actual rentals paid by tenants for main residence (S),0.18551308
+Cebu City,all,04.1.1.0 - Actual rentals paid by tenants for main residence (S),0.18551308
+Cebu City,all,"04.3 - MAINTENANCE, REPAIR AND SECURITY OF THE DWELLING",0.00579682
+Cebu City,all,04.3.1 - Security equipment and materials for the maintenance and repair of the dwelling (ND),0.00436564
+Cebu City,all,04.3.1.1 - Materials for the maintenance and repair of the dwelling (ND),0.00436564
+Cebu City,all,"04.3.2 - Services for the maintenance, repair and security of the dwelling (S)",0.00143118
+Cebu City,all,"04.3.2.0 - Services for the maintenance, repair and security of the dwelling (S)",0.00143118
+Cebu City,all,04.4 - WATER SUPPLY AND MISCELLANEOUS SERVICES RELATING TO THE DWELLING,0.01613566
+Cebu City,all,04.4.1 - Water supply (ND),0.01613566
+Cebu City,all,04.4.1.1 - Water supply through network systems (ND),0.01613566
+Cebu City,all,"04.5 - ELECTRICITY, GAS AND OTHER FUELS",0.07124742
+Cebu City,all,04.5.1 - Electricity (ND),0.05275329
+Cebu City,all,04.5.1.0 - Electricity (ND),0.05275329
+Cebu City,all,04.5.2 - Gas (ND),0.01595451
+Cebu City,all,04.5.2.2 - Liquefied hydrocarbons (ND),0.01595451
+Cebu City,all,04.5.3 - Liquid fuels (ND),0.00035605
+Cebu City,all,04.5.3.0 - Liquid fuels (ND),0.00035605
+Cebu City,all,04.5.4 - Solid fuels (ND),0.00218357
+Cebu City,all,"04.5.4.2 - Wood fuel, including pellets and briquettes (ND)",0.001988
+Cebu City,all,04.5.4.3 - Charcoal (ND),0.00019557
+Cebu City,all,"05 - FURNISHINGS, HOUSEHOLD EQUIPMENT AND ROUTINE HOUSEHOLD MAINTENANCE",0.0311725
+Cebu City,all,"05.1 - FURNITURE, FURNISHINGS, AND LOOSE CARPETS",0.00123606
+Cebu City,all,"05.1.1 - Furniture, furnishings and loose carpets (D)",0.00123606
+Cebu City,all,05.1.1.1 - Household furniture (D),0.00098187
+Cebu City,all,05.1.1.3 - Lighting equipment (D),9.8e-05
+Cebu City,all,"05.1.1.4 - Furnishings, loose carpets and rugs (D)",0.00015619
+Cebu City,all,05.2 - HOUSEHOLD TEXTILES,0.00067062
+Cebu City,all,05.2.1 - Household textiles (SD),0.00067062
+Cebu City,all,05.2.1.1 - Furnishing fabrics and curtains (SD),0.00018984
+Cebu City,all,05.2.1.2 - Bed linen and bedding (SD),0.00043982
+Cebu City,all,05.2.1.3 - Table linen and bathroom linen (SD),2.048e-05
+Cebu City,all,05.2.1.9 - Other household textiles (SD),2.048e-05
+Cebu City,all,05.3 - HOUSEHOLD APPLIANCES,0.00418178
+Cebu City,all,"05.3.1 - Major household appliances, whether electric or not (D)",0.00362529
+Cebu City,all,05.3.1.1 - Major kitchen appliances (D),0.00233834
+Cebu City,all,05.3.1.2 - Major laundry appliances (D),0.00054847
+Cebu City,all,"05.3.1.3 - Heaters, air conditioners (D)",0.00073848
+Cebu City,all,05.3.2 - Small household appliances (SD),0.00053255
+Cebu City,all,05.3.2.1 - Small appliances for cooking and processing of food (SD),0.00020624
+Cebu City,all,05.3.2.9 - Other small household appliances (SD),0.00032631
+Cebu City,all,"05.3.3 - Repair, installation and hire of household appliances (S)",2.394e-05
+Cebu City,all,"05.3.3.0 - Repair, installation and hire of household appliances (S)",2.394e-05
+Cebu City,all,"05.4 - GLASSWARE, TABLEWARE AND HOUSEHOLD UTENSILS",0.00025802
+Cebu City,all,"05.4.0 - Glassware, tableware and household utensils (SD)",0.00025802
+Cebu City,all,"05.4.0.1 - Glassware, crystal-ware, ceramic ware and chinaware (SD)",0.00014744
+Cebu City,all,"05.4.0.2 - Cutlery, flatware and silverware (SD)",3.686e-05
+Cebu City,all,05.4.0.3 - Kitchen utensils and articles (SD),7.372e-05
+Cebu City,all,05.5 - TOOLS AND EQUIPMENT FOR HOUSE AND GARDEN,0.00037648
+Cebu City,all,05.5.1 - Motorized tools and equipment (D),0.00016103
+Cebu City,all,05.5.1.0 - Motorized tools and equipment (D),0.00016103
+Cebu City,all,05.5.2 - Non-motorized tools and miscellaneous accessories (SD),0.00021545
+Cebu City,all,05.5.2.1 - Non-motorized tools (SD),8.618e-05
+Cebu City,all,05.5.2.2 - Miscellaneous accessories (SD),0.00012927
+Cebu City,all,05.6 - GOODS AND SERVICES FOR ROUTINE HOUSEHOLD MAINTENANCE,0.02444954
+Cebu City,all,05.6.1 - Non-durable household goods (ND),0.01420448
+Cebu City,all,05.6.1.1 - Household cleaning and maintenance products (ND),0.00355112
+Cebu City,all,05.6.1.9 - Other non-durable household goods (ND),0.01065336
+Cebu City,all,05.6.2 - Domestic services and household services (S),0.01024506
+Cebu City,all,05.6.2.1 - Domestic services by paid staff (S),0.01024506
+Cebu City,all,06 - HEALTH,0.03275917
+Cebu City,all,06.1 - MEDICINES AND HEALTH PRODUCTS,0.02246276
+Cebu City,all,06.1.1 - Medicines (ND),0.02158988
+Cebu City,all,"06.1.1.1 - Medicines, vaccines and other pharmaceutical preparations (ND)",0.02158988
+Cebu City,all,06.1.2 - Medical products (ND),0.00048483
+Cebu City,all,06.1.2.1 - Medical diagnostic products (ND),0.00016161
+Cebu City,all,06.1.2.2 - Prevention and protective devices (ND),0.00016161
+Cebu City,all,06.1.2.3 - Treatment devices for personal use (ND),0.00016161
+Cebu City,all,06.1.3 - Assistive products (D),0.00038805
+Cebu City,all,06.1.3.1 - Assistive products for vision (D),0.00038805
+Cebu City,all,06.2 - OUTPATIENT CARE SERVICES,0.00483491
+Cebu City,all,06.2.1 - Preventive care services (S),0.00409963
+Cebu City,all,06.2.1.9 - Other preventive services (S),0.00409963
+Cebu City,all,06.2.2 - Outpatient dental services (S),0.00073528
+Cebu City,all,06.2.2.1 - Dental preventive services (S),0.00073528
+Cebu City,all,06.3 - INPATIENT CARE SERVICES,0.00536952
+Cebu City,all,06.3.1 - Inpatient curative and rehabilitative services (S),0.00536952
+Cebu City,all,06.3.1.0 - Inpatient curative and rehabilitative services (S),0.00536952
+Cebu City,all,06.4 - OTHER HEALTH SERVICES,9.198e-05
+Cebu City,all,06.4.1 - Diagnostic imaging services and medical laboratory services (S),9.198e-05
+Cebu City,all,06.4.1.0 - Diagnostic imaging services and medical laboratory services (S),9.198e-05
+Cebu City,all,07 - TRANSPORT,0.08469402
+Cebu City,all,07.1 - PURCHASE OF VEHICLES,0.0166392
+Cebu City,all,07.1.2 - Motorcycles (D),0.01660405
+Cebu City,all,07.1.2.0 - Motorcycles (D),0.01660405
+Cebu City,all,07.1.3 - Bicycles (D),3.515e-05
+Cebu City,all,07.1.3.0 - Bicycles (D),3.515e-05
+Cebu City,all,07.2 - OPERATION OF PERSONAL TRANSPORT EQUIPMENT,0.02653087
+Cebu City,all,07.2.1 - Parts and accessories for personal transport equipment (SD),0.00141193
+Cebu City,all,07.2.1.1 - Tires (SD),0.00141193
+Cebu City,all,07.2.2 - Fuels and lubricants for personal transport equipment (ND),0.02511894
+Cebu City,all,07.2.2.1 - Diesel (ND),0.00510546
+Cebu City,all,07.2.2.2 - Gasoline (ND),0.01976865
+Cebu City,all,07.2.2.4 - Lubricants (ND),0.00024483
+Cebu City,all,07.3 - PASSENGER TRANSPORT SERVICES,0.04149007
+Cebu City,all,07.3.2 - Passenger transport by road (S),0.03979103
+Cebu City,all,07.3.2.1 - Passenger transport by bus and coach (S),0.00078163
+Cebu City,all,07.3.2.2 - Passenger transport by taxi and hired car with driver (S),0.0031953
+Cebu City,all,07.3.2.9 - Other passenger transport by road (S),0.0358141
+Cebu City,all,07.3.3 - Passenger transport by air (S),0.00065717
+Cebu City,all,"07.3.3.1 - Passenger transport by air, domestic (S)",0.00065717
+Cebu City,all,07.3.4 - Passenger transport by sea and inland waterway (S),0.00104187
+Cebu City,all,07.3.4.0 - Passenger transport by sea and inland waterway (S),0.00104187
+Cebu City,all,07.4 - TRANSPORT SERVICES OF GOODS,3.388e-05
+Cebu City,all,07.4.1 - Postal and courier services (S),3.388e-05
+Cebu City,all,07.4.1.1 - Letter handling services (S),2.541e-05
+Cebu City,all,07.4.1.2 - Courier and parcel delivery services (S),8.47e-06
+Cebu City,all,08 - INFORMATION AND COMMUNICATION,0.03764115
+Cebu City,all,08.1 - INFORMATION AND COMMUNICATION EQUIPMENT,0.00973189
+Cebu City,all,08.1.2 - Mobile telephone equipment (D),0.00442917
+Cebu City,all,08.1.2.0 - Mobile telephone equipment (D),0.00442917
+Cebu City,all,08.1.3 - Information processing equipment (D),0.0015636
+Cebu City,all,"08.1.3.1 - Computers, laptops and tablets (D)",0.00120175
+Cebu City,all,08.1.3.2 - Peripheral equipment and its consumable components (D),0.00036185
+Cebu City,all,"08.1.4 - Equipment for the reception, recording and reproduction of sound and vision (D)",0.00356592
+Cebu City,all,"08.1.4.0 - Equipment for the reception, recording and reproduction of sound and vision (D)",0.00356592
+Cebu City,all,08.1.5 - Unrecorded recording media (SD),0.0001732
+Cebu City,all,08.1.5.0 - Unrecorded recording media (SD),0.0001732
+Cebu City,all,08.3 - INFORMATION AND COMMUNICATION SERVICES,0.02790926
+Cebu City,all,08.3.1 - Fixed communication services (S),0.00569041
+Cebu City,all,08.3.1.0 - Fixed communication services (S),0.00569041
+Cebu City,all,08.3.2 - Mobile communication services (S),0.02002258
+Cebu City,all,08.3.2.0 - Mobile communication services (S),0.02002258
+Cebu City,all,08.3.3 - Internet access provision services and net storage services (S),0.00219101
+Cebu City,all,08.3.3.0 - Internet access provision services and net storage services (S),0.00219101
+Cebu City,all,08.3.5 - Repair and rental of information and communication equipment (S),5.26e-06
+Cebu City,all,08.3.5.0 - Repair and rental of information and communication equipment (S),5.26e-06
+Cebu City,all,"09 - RECREATION, SPORT AND CULTURE",0.00878787
+Cebu City,all,09.1 - RECREATIONAL DURABLES,6.802e-05
+Cebu City,all,09.1.1 - Photographic and cinematographic equipment and optical instruments (D),6.802e-05
+Cebu City,all,09.1.1.1 - Cameras (D),6.802e-05
+Cebu City,all,09.2 - OTHER RECREATIONAL GOODS,0.0012599
+Cebu City,all,"09.2.1 - Games, toys and hobbies (SD)",0.0011114
+Cebu City,all,"09.2.1.2 - Other games, toys and hobbies (SD)",0.0011114
+Cebu City,all,"09.2.2 - Equipment for sport, camping and open-air recreation (SD)",0.0001485
+Cebu City,all,09.2.2.1 - Equipment for sport (SD),0.0001485
+Cebu City,all,09.3 - GARDEN PRODUCTS AND PETS,0.00091398
+Cebu City,all,"09.3.1 - Garden products, plants and flowers (ND)",0.0002391
+Cebu City,all,09.3.1.1 - Garden products (ND),0.00011955
+Cebu City,all,"09.3.1.2 - Plants, seeds and flowers (ND)",0.00011955
+Cebu City,all,09.3.2 - Pets and products for pets (ND),0.00067488
+Cebu City,all,09.3.2.2 - Products for pets and other household animals (ND),0.00067488
+Cebu City,all,09.4 - RECREATIONAL SERVICES,0.00067817
+Cebu City,all,09.4.6 - Recreational and sporting services (S),1.25e-06
+Cebu City,all,09.4.6.2 - Sporting services - practice (S),1.25e-06
+Cebu City,all,09.4.7 - Games of chance (S),0.00067692
+Cebu City,all,09.4.7.0 - Games of chance (S),0.00067692
+Cebu City,all,09.5 - CULTURAL GOODS,1.036e-05
+Cebu City,all,09.5.1 - Musical instruments (D),1.036e-05
+Cebu City,all,09.5.1.0 - Musical instruments (D),1.036e-05
+Cebu City,all,09.6 - CULTURAL SERVICES,0.00044037
+Cebu City,all,"09.6.1 - Services provided by cinemas, theatres and concert venues (S)",0.00044037
+Cebu City,all,"09.6.1.0 - Services provided by cinemas, theatres and concert venues (S)",0.00044037
+Cebu City,all,"09.7 - NEWSPAPERS, BOOKS AND STATIONERY",0.00541707
+Cebu City,all,09.7.1 - Books (SD),0.00259758
+Cebu City,all,09.7.1.1 - Educational and textbooks in printed or electronic copy (SD),0.00129879
+Cebu City,all,09.7.1.9 - Other books (SD) in printed or electronic copy,0.00129879
+Cebu City,all,09.7.2 - Newspapers and periodicals (ND),0.00037662
+Cebu City,all,09.7.2.1 - Newspapers (ND),0.00018831
+Cebu City,all,09.7.2.2 - Magazines and periodicals (ND),0.00018831
+Cebu City,all,09.7.4 - Stationery and drawing materials (ND),0.00244287
+Cebu City,all,09.7.4.0 - Stationery and drawing materials (ND),0.00244287
+Cebu City,all,10 - EDUCATION SERVICES,0.02812223
+Cebu City,all,10.1 - EARLY CHILDHOOD AND PRIMARY EDUCATION,0.00859109
+Cebu City,all,10.1.0 - Early chilhood and primary education (S),0.00859109
+Cebu City,all,10.1.0.1 - Early childhood education services (S),0.0021285
+Cebu City,all,10.1.0.2 - Primary education (S),0.00646259
+Cebu City,all,10.2 - SECONDARY EDUCATION  (S),0.00966619
+Cebu City,all,10.2.0 - Secondary education (S),0.00966619
+Cebu City,all,10.2.0.1 - Lower secondary general education services,0.00966619
+Cebu City,all,10.4 - TERTIARY EDUCATION (S),0.00986495
+Cebu City,all,10.4.0 - Tertiary education (s),0.00986495
+Cebu City,all,10.4.0.0 - Tertiary education (s),0.00986495
+Cebu City,all,11 - RESTAURANTS AND ACCOMMODATION SERVICES,0.13293062
+Cebu City,all,11.1 - FOOD AND BEVERAGE SERVING SERVICES,0.1326195
+Cebu City,all,"11.1.1 - Restaurants, café and the like (S)",0.1326195
+Cebu City,all,"11.1.1.1 - Restaurants, café and the like - with full service (S)",0.1326195
+Cebu City,all,11.2 - ACCOMMODATION SERVICES,0.00031112
+Cebu City,all,11.2.0 - Accommodation services (S),0.00031112
+Cebu City,all,"11.2.0.1 - Hotels, motels, inns and similar accommodation services (S)",0.00031112
+Cebu City,all,12 - FINANCIAL SERVICES,7.223e-05
+Cebu City,all,12.2 - FINANCIAL SERVICES,7.223e-05
+Cebu City,all,12.2.1 - Financial intermediation services indirectly measured (S),6.94e-05
+Cebu City,all,12.2.1.0 - Financial intermediation services indirectly measured (S),6.94e-05
+Cebu City,all,12.2.9 - Other financial services (S),2.83e-06
+Cebu City,all,12.2.9.1 - Remittances fees (S),2.83e-06
+Cebu City,all,"13 - PERSONAL CARE, AND MISCELLANEOUS GOODS AND SERVICES",0.04357727
+Cebu City,all,13.1 - PERSONAL CARE,0.0405784
+Cebu City,all,"13.1.2 - Other appliances, articles and products for personal care (ND)",0.0355723
+Cebu City,all,"13.1.2.0 - Other appliances, articles and products for personal care (ND)",0.0355723
+Cebu City,all,13.1.3 - Hairdressing salons and personal grooming establishments (S),0.0050061
+Cebu City,all,13.1.3.1 - Hairdressing (S),0.00250305
+Cebu City,all,13.1.3.2 - Personal grooming treatments (S),0.00250305
+Cebu City,all,13.2 - OTHER PERSONAL EFFECTS,0.0029288
+Cebu City,all,13.2.1 - Jewellery and watches (D),0.00100344
+Cebu City,all,13.2.1.1 - Jewellery and watches (D),0.00066896
+Cebu City,all,"13.2.1.2 - Repair and hire of jewellery, clocks and watches (S)",0.00033448
+Cebu City,all,13.2.9 - Other personal effects n.e.c. (SD),0.00192536
+Cebu City,all,13.2.9.1 - Travel goods and articles for babies and other personal effects n.e.c. (SD),0.00192536
+Cebu City,all,13.9 - OTHER SERVICES,7.007e-05
+Cebu City,all,13.9.0 - Other services (S),7.007e-05
+Cebu City,all,13.9.0.9 - Other services n.e.c. (S),7.007e-05
+Philippines,bottom30,0 - ALL ITEMS,100.0
+Philippines,bottom30,01 - FOOD AND NON-ALCOHOLIC BEVERAGES,54.93042363
+Philippines,bottom30,01.1 - FOOD,51.38033314
+Philippines,bottom30,01.1.1 - Cereals and cereal products (ND),23.64338525
+Philippines,bottom30,01.1.1.1 - Cereals (ND),19.61642771
+Philippines,bottom30,01.1.1.12 - Rice,17.86845492
+Philippines,bottom30,01.1.1.16 - Corn,1.74797279
+Philippines,bottom30,"01.1.1.20 - Flour, Bread and Other Bakery Products, Pasta Products,  and Other Cereals",4.02695754
+Philippines,bottom30,01.1.1.2 - Flour of cereals (ND),0.11773421
+Philippines,bottom30,01.1.1.3 - Bread and bakery products (ND),2.35864647
+Philippines,bottom30,01.1.1.4 - Breakfast cereals (ND),0.00841155
+Philippines,bottom30,"01.1.1.5 - Macaroni, noodles, couscous and similar pasta products (ND)",1.00301718
+Philippines,bottom30,01.1.1.9 - Other cereal and grain mill products (ND),0.53914813
+Philippines,bottom30,01.1.2 - Meat and other parts of slaughtered land animals (ND),6.1484831
+Philippines,bottom30,"01.1.2.2 - Meat, fresh, chilled or frozen (ND)",4.60550681
+Philippines,bottom30,"01.1.2.3 - Meat, dried, salted, in brine or smoked (ND)",0.01194945
+Philippines,bottom30,"01.1.2.4 - Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked (ND)",0.13389738
+Philippines,bottom30,"01.1.2.5 - Meat, offal, blood and other parts of slaughtered animals' preparations (ND)",1.39712946
+Philippines,bottom30,01.1.3 - Fish and other seafood (ND),8.49609019
+Philippines,bottom30,"01.1.3.1 - Fish, live, fresh, chilled or frozen (ND)",6.28855605
+Philippines,bottom30,"01.1.3.2 - Fish, dried, salted, in brine or smoked (ND)",0.9517208
+Philippines,bottom30,01.1.3.3 - Fish preparations (ND),0.78852721
+Philippines,bottom30,"01.1.3.4 - Other seafood, live, fresh, chilled or frozen (ND)",0.45952842
+Philippines,bottom30,01.1.3.6 - Other seafood preparations (ND),0.00775771
+Philippines,bottom30,"01.1.4 - Milk, other dairy products and eggs (ND)",3.35364483
+Philippines,bottom30,01.1.4.1 - Raw and whole milk (ND),0.00688637
+Philippines,bottom30,01.1.4.3 - Other milk and cream (ND),1.62345723
+Philippines,bottom30,01.1.4.4 - Non-animal milk (ND),0.00149037
+Philippines,bottom30,01.1.4.5 - Cheese (ND),0.041773
+Philippines,bottom30,01.1.4.6 - Yoghurt and similar products (ND),0.00099862
+Philippines,bottom30,01.1.4.7 - Milk-based dessert and beverages (ND),0.01746278
+Philippines,bottom30,01.1.4.8 - Eggs (ND),1.66157646
+Philippines,bottom30,01.1.5 - Oils and fats (ND),0.67040273
+Philippines,bottom30,01.1.5.1 - Vegetable oils (ND),0.56742811
+Philippines,bottom30,01.1.5.2 - Butter and other fats and oils derived from milk (ND),0.00226548
+Philippines,bottom30,01.1.5.3 - Margarine and similar preparations (ND),0.09854041
+Philippines,bottom30,01.1.5.9 - Other animal oils and fats (ND),0.00216873
+Philippines,bottom30,01.1.6 - Fruits and nuts (ND),1.72921001
+Philippines,bottom30,"01.1.6.1 - Dates, figs and tropical fruits, fresh (ND)",1.64855165
+Philippines,bottom30,"01.1.6.2 - Citrus fruits, fresh (ND)",0.01740332
+Philippines,bottom30,"01.1.6.7 - Fruit, dried and dehydrated (ND)",0.00048071
+Philippines,bottom30,"01.1.6.8 - Nuts, in shell or shelled (ND)",0.03690652
+Philippines,bottom30,01.1.6.9 - Fruit and nuts ground and other preparations (ND),0.02586781
+Philippines,bottom30,"01.1.7 - Vegetables, tubers, plantains, cooking bananas and pulses (ND)",4.00641566
+Philippines,bottom30,"01.1.7.1 - Leafy or stem vegetables, fresh or chilled (ND)",1.24674292
+Philippines,bottom30,"01.1.7.2 - Fruit-bearing vegetables, fresh or chilled (ND)",1.34968663
+Philippines,bottom30,"01.1.7.4 - Other vegetables, fresh or chilled (ND)",0.960745
+Philippines,bottom30,"01.1.7.5 - Tubers, plantains and cooking bananas (ND)",0.40780468
+Philippines,bottom30,"01.1.7.9 - Vegetables, tubers, plantains, cooking bananas and pulses ground and other preparations (ND)",0.04143643
+Philippines,bottom30,"01.1.8 - Sugar, confectionery and desserts (ND)",1.40394356
+Philippines,bottom30,01.1.8.1 - Cane and beet sugar (ND),0.78700386
+Philippines,bottom30,"01.1.8.3 - Jams, fruit jellies, marmalades, fruit purée and pastes, honey (ND)",0.00451551
+Philippines,bottom30,"01.1.8.4 - Nut purée, nut butter and nut pastes (ND)",0.10508879
+Philippines,bottom30,"01.1.8.5 - Chocolate, cocoa, and cocoa-based food products (ND)",0.06946922
+Philippines,bottom30,"01.1.8.6 - Ice, ice cream and sorbet (ND)",0.27820696
+Philippines,bottom30,01.1.8.9 - Other sugar confectionery and desserts n.e.c. (ND),0.15965922
+Philippines,bottom30,01.1.9 - Ready-made food and other food products n.e.c. (ND),1.92875781
+Philippines,bottom30,01.1.9.2 - Baby food (ND),0.33892674
+Philippines,bottom30,"01.1.9.3 - Salt, condiments and sauces (ND)",1.01819185
+Philippines,bottom30,"01.1.9.4 - Spices, culinary herbs and seeds (ND)",0.48266501
+Philippines,bottom30,01.1.9.9 - Other food products n.e.c. (ND),0.08897421
+Philippines,bottom30,01.2 - NON-ALCOHOLIC BEVERAGES,3.55009049
+Philippines,bottom30,01.2.1 - Fruit and vegetable juices (ND),0.28155149
+Philippines,bottom30,01.2.1.0 - Fruit and vegetable juices (ND),0.28155149
+Philippines,bottom30,01.2.2 - Coffee and coffee substitutes (ND),1.62803515
+Philippines,bottom30,01.2.2.0 - Coffee and coffee substitutes (ND),1.62803515
+Philippines,bottom30,"01.2.3 - Tea, maté and other plant products for infusion (ND)",0.00801413
+Philippines,bottom30,"01.2.3.0 - Tea, maté and other plant products for infusion (ND)",0.00801413
+Philippines,bottom30,01.2.4 - Cocoa drinks (ND),0.53707906
+Philippines,bottom30,01.2.4.0 - Cocoa drinks (ND),0.53707906
+Philippines,bottom30,01.2.5 - Water (ND),0.52971074
+Philippines,bottom30,01.2.5.0 - Water (ND),0.52971074
+Philippines,bottom30,01.2.6 - Soft drinks (ND),0.52118367
+Philippines,bottom30,01.2.6.0 - Soft drinks (ND),0.52118367
+Philippines,bottom30,01.2.9 - Other non-alcoholic beverages (ND),0.04451625
+Philippines,bottom30,01.2.9.0 - Other non-alcoholic beverages (ND),0.04451625
+Philippines,bottom30,02 - ALCOHOLIC BEVERAGES AND TOBACCO,2.62780963
+Philippines,bottom30,02.1 - ALCOHOLIC BEVERAGES,0.81039765
+Philippines,bottom30,02.1.1 - Spirits and liquors (ND),0.51591693
+Philippines,bottom30,02.1.1.0 - Spirits and liquors (ND),0.51591693
+Philippines,bottom30,02.1.2 - Wine (ND),0.09690494
+Philippines,bottom30,02.1.2.2 - Wine from other sources (ND),0.09690494
+Philippines,bottom30,02.1.3 - Beer (ND),0.19757578
+Philippines,bottom30,02.1.3.0 - Beer (ND),0.19757578
+Philippines,bottom30,02.3 - TOBACCO,1.8041032
+Philippines,bottom30,02.3.0 - Tobacco (ND),1.8041032
+Philippines,bottom30,02.3.0.1 - Cigarettes (ND),1.7641941
+Philippines,bottom30,02.3.0.2 - Cigars (ND),0.0048011
+Philippines,bottom30,02.3.0.9 - Other tobacco products (ND),0.035108
+Philippines,bottom30,02.4 - OTHER VEGETABLE-BASED TOBACCO PRODUCTS,0.01330878
+Philippines,bottom30,02.4.0 - Other vegetable-based tobacco products (ND),0.01330878
+Philippines,bottom30,02.4.0.0 - Other vegetable-based tobacco products (ND),0.01330878
+Philippines,bottom30,02.900 - NON-FOOD,42.44176674
+Philippines,bottom30,03 - CLOTHING AND FOOTWEAR,2.53245126
+Philippines,bottom30,03.1 - CLOTHING,2.05820935
+Philippines,bottom30,03.1.1 - Clothing materials (SD),0.00638271
+Philippines,bottom30,03.1.1.0 - Clothing materials (SD),0.00638271
+Philippines,bottom30,03.1.2 - Garments (SD),2.03804346
+Philippines,bottom30,03.1.2.1 - Garments for men or boys (SD),1.05441758
+Philippines,bottom30,03.1.2.2 - Garments for women or girls (SD),0.95194945
+Philippines,bottom30,03.1.2.3 - Garments for infants (0 to under 2 years) (SD),0.03167643
+Philippines,bottom30,03.1.3 - Other articles of clothing and clothing accessories (SD),0.01249156
+Philippines,bottom30,03.1.3.1 - Other articles of clothing (SD),0.01061481
+Philippines,bottom30,03.1.3.2 - Clothing accessories (SD),0.00187675
+Philippines,bottom30,"03.1.4 - Cleaning, repair, tailoring and hire of clothing (S)",0.00129162
+Philippines,bottom30,03.1.4.1 - Cleaning of clothing (S),0.0002157
+Philippines,bottom30,"03.1.4.2 - Repair, tailoring and hire of clothing (S)",0.00107592
+Philippines,bottom30,03.2 - FOOTWEAR,0.47424191
+Philippines,bottom30,03.2.1 - Shoes and other footwear (SD),0.47360072
+Philippines,bottom30,03.2.1.1 - Footwear for men (SD),0.27323197
+Philippines,bottom30,03.2.1.2 - Footwear for women (SD),0.20036875
+Philippines,bottom30,"03.2.2 - Cleaning, repair, and hire of footwear (S)",0.00064119
+Philippines,bottom30,"03.2.2.0 - Cleaning, repair, and hire of footwear (S)",0.00064119
+Philippines,bottom30,"04 - HOUSING, WATER, ELECTRICITY, GAS, AND OTHER FUELS",15.51595402
+Philippines,bottom30,04.1 - ACTUAL RENTALS FOR HOUSING,4.014102
+Philippines,bottom30,04.1.1 - Actual rentals paid by tenants for main residence (S),4.014102
+Philippines,bottom30,04.1.1.0 - Actual rentals paid by tenants for main residence (S),4.014102
+Philippines,bottom30,"04.3 - MAINTENANCE, REPAIR AND SECURITY OF THE DWELLING",0.45844723
+Philippines,bottom30,04.3.1 - Security equipment and materials for the maintenance and repair of the dwelling (ND),0.36827243
+Philippines,bottom30,04.3.1.1 - Materials for the maintenance and repair of the dwelling (ND),0.36827243
+Philippines,bottom30,"04.3.2 - Services for the maintenance, repair and security of the dwelling (S)",0.0901748
+Philippines,bottom30,"04.3.2.0 - Services for the maintenance, repair and security of the dwelling (S)",0.0901748
+Philippines,bottom30,04.4 - WATER SUPPLY AND MISCELLANEOUS SERVICES RELATING TO THE DWELLING,0.93256752
+Philippines,bottom30,04.4.1 - Water supply (ND),0.93256752
+Philippines,bottom30,04.4.1.1 - Water supply through network systems (ND),0.93256752
+Philippines,bottom30,"04.5 - ELECTRICITY, GAS AND OTHER FUELS",10.11083727
+Philippines,bottom30,04.5.1 - Electricity (ND),4.48666417
+Philippines,bottom30,04.5.1.0 - Electricity (ND),4.48666417
+Philippines,bottom30,04.5.2 - Gas (ND),1.33121292
+Philippines,bottom30,04.5.2.2 - Liquefied hydrocarbons (ND),1.33121292
+Philippines,bottom30,04.5.3 - Liquid fuels (ND),0.269872
+Philippines,bottom30,04.5.3.0 - Liquid fuels (ND),0.269872
+Philippines,bottom30,04.5.4 - Solid fuels (ND),4.02308818
+Philippines,bottom30,"04.5.4.2 - Wood fuel, including pellets and briquettes (ND)",3.22500619
+Philippines,bottom30,04.5.4.3 - Charcoal (ND),0.79808199
+Philippines,bottom30,"05 - FURNISHINGS, HOUSEHOLD EQUIPMENT AND ROUTINE HOUSEHOLD MAINTENANCE",2.35083112
+Philippines,bottom30,"05.1 - FURNITURE, FURNISHINGS, AND LOOSE CARPETS",0.05889946
+Philippines,bottom30,"05.1.1 - Furniture, furnishings and loose carpets (D)",0.05889946
+Philippines,bottom30,05.1.1.1 - Household furniture (D),0.05564988
+Philippines,bottom30,"05.1.1.4 - Furnishings, loose carpets and rugs (D)",0.00324958
+Philippines,bottom30,05.2 - HOUSEHOLD TEXTILES,0.1044134
+Philippines,bottom30,05.2.1 - Household textiles (SD),0.1044134
+Philippines,bottom30,05.2.1.1 - Furnishing fabrics and curtains (SD),0.02196051
+Philippines,bottom30,05.2.1.2 - Bed linen and bedding (SD),0.07946565
+Philippines,bottom30,05.2.1.9 - Other household textiles (SD),0.00298724
+Philippines,bottom30,05.3 - HOUSEHOLD APPLIANCES,0.24657256
+Philippines,bottom30,"05.3.1 - Major household appliances, whether electric or not (D)",0.14911952
+Philippines,bottom30,05.3.1.1 - Major kitchen appliances (D),0.08789263
+Philippines,bottom30,05.3.1.2 - Major laundry appliances (D),0.06122689
+Philippines,bottom30,05.3.2 - Small household appliances (SD),0.09087811
+Philippines,bottom30,05.3.2.1 - Small appliances for cooking and processing of food (SD),0.01887901
+Philippines,bottom30,05.3.2.9 - Other small household appliances (SD),0.0719991
+Philippines,bottom30,"05.3.3 - Repair, installation and hire of household appliances (S)",0.00657493
+Philippines,bottom30,"05.3.3.0 - Repair, installation and hire of household appliances (S)",0.00657493
+Philippines,bottom30,"05.4 - GLASSWARE, TABLEWARE AND HOUSEHOLD UTENSILS",0.05235798
+Philippines,bottom30,"05.4.0 - Glassware, tableware and household utensils (SD)",0.05235798
+Philippines,bottom30,"05.4.0.1 - Glassware, crystal-ware, ceramic ware and chinaware (SD)",0.05235798
+Philippines,bottom30,05.5 - TOOLS AND EQUIPMENT FOR HOUSE AND GARDEN,0.00930504
+Philippines,bottom30,05.5.2 - Non-motorized tools and miscellaneous accessories (SD),0.00930504
+Philippines,bottom30,05.5.2.1 - Non-motorized tools (SD),0.00503997
+Philippines,bottom30,05.5.2.2 - Miscellaneous accessories (SD),0.00426507
+Philippines,bottom30,05.6 - GOODS AND SERVICES FOR ROUTINE HOUSEHOLD MAINTENANCE,1.87928268
+Philippines,bottom30,05.6.1 - Non-durable household goods (ND),1.87928268
+Philippines,bottom30,05.6.1.1 - Household cleaning and maintenance products (ND),0.66350851
+Philippines,bottom30,05.6.1.9 - Other non-durable household goods (ND),1.21577417
+Philippines,bottom30,06 - HEALTH,1.43723043
+Philippines,bottom30,06.1 - MEDICINES AND HEALTH PRODUCTS,1.20934826
+Philippines,bottom30,06.1.1 - Medicines (ND),1.17731768
+Philippines,bottom30,"06.1.1.1 - Medicines, vaccines and other pharmaceutical preparations (ND)",1.17731768
+Philippines,bottom30,06.1.2 - Medical products (ND),0.01824756
+Philippines,bottom30,06.1.2.1 - Medical diagnostic products (ND),0.00401696
+Philippines,bottom30,06.1.2.2 - Prevention and protective devices (ND),0.01091944
+Philippines,bottom30,06.1.2.3 - Treatment devices for personal use (ND),0.00331116
+Philippines,bottom30,06.1.3 - Assistive products (D),0.01378302
+Philippines,bottom30,06.1.3.1 - Assistive products for vision (D),0.01378302
+Philippines,bottom30,06.2 - OUTPATIENT CARE SERVICES,0.10110014
+Philippines,bottom30,06.2.1 - Preventive care services (S),0.09071582
+Philippines,bottom30,06.2.1.9 - Other preventive services (S),0.09071582
+Philippines,bottom30,06.2.2 - Outpatient dental services (S),0.01038432
+Philippines,bottom30,06.2.2.1 - Dental preventive services (S),0.01038432
+Philippines,bottom30,06.3 - INPATIENT CARE SERVICES,0.10754704
+Philippines,bottom30,06.3.1 - Inpatient curative and rehabilitative services (S),0.10754704
+Philippines,bottom30,06.3.1.0 - Inpatient curative and rehabilitative services (S),0.10754704
+Philippines,bottom30,06.4 - OTHER HEALTH SERVICES,0.01923499
+Philippines,bottom30,06.4.1 - Diagnostic imaging services and medical laboratory services (S),0.01923499
+Philippines,bottom30,06.4.1.0 - Diagnostic imaging services and medical laboratory services (S),0.01923499
+Philippines,bottom30,07 - TRANSPORT,6.12251695
+Philippines,bottom30,07.1 - PURCHASE OF VEHICLES,0.6737213
+Philippines,bottom30,07.1.2 - Motorcycles (D),0.66806488
+Philippines,bottom30,07.1.2.0 - Motorcycles (D),0.66806488
+Philippines,bottom30,07.1.3 - Bicycles (D),0.00565642
+Philippines,bottom30,07.1.3.0 - Bicycles (D),0.00565642
+Philippines,bottom30,07.2 - OPERATION OF PERSONAL TRANSPORT EQUIPMENT,1.73105329
+Philippines,bottom30,07.2.1 - Parts and accessories for personal transport equipment (SD),0.06053212
+Philippines,bottom30,07.2.1.1 - Tires (SD),0.05644106
+Philippines,bottom30,07.2.1.2 - Parts for personal transport equipment (SD),0.00409106
+Philippines,bottom30,07.2.2 - Fuels and lubricants for personal transport equipment (ND),1.5929957
+Philippines,bottom30,07.2.2.1 - Diesel (ND),0.05931721
+Philippines,bottom30,07.2.2.2 - Gasoline (ND),1.519208
+Philippines,bottom30,07.2.2.4 - Lubricants (ND),0.01447049
+Philippines,bottom30,07.2.3 - Maintenance and repair of personal transport equipment (S),0.07690527
+Philippines,bottom30,07.2.3.0 - Maintenance and repair of personal transport equipment (S),0.07690527
+Philippines,bottom30,07.2.4 - Other services in respect of personal transport equipment (S),0.0006202
+Philippines,bottom30,07.2.4.2 - Toll facilities (S),0.0006202
+Philippines,bottom30,07.3 - PASSENGER TRANSPORT SERVICES,3.71699431
+Philippines,bottom30,07.3.1 - Passenger transport by railway (S),0.00246069
+Philippines,bottom30,07.3.1.2 - Passenger transport by rapid transit and tram (S),0.00246069
+Philippines,bottom30,07.3.2 - Passenger transport by road (S),3.49616085
+Philippines,bottom30,07.3.2.1 - Passenger transport by bus and coach (S),0.31017056
+Philippines,bottom30,07.3.2.2 - Passenger transport by taxi and hired car with driver (S),0.022581
+Philippines,bottom30,07.3.2.9 - Other passenger transport by road (S),3.16340929
+Philippines,bottom30,07.3.3 - Passenger transport by air (S),0.04998547
+Philippines,bottom30,"07.3.3.1 - Passenger transport by air, domestic (S)",0.04998547
+Philippines,bottom30,07.3.4 - Passenger transport by sea and inland waterway (S),0.1683873
+Philippines,bottom30,07.3.4.0 - Passenger transport by sea and inland waterway (S),0.1683873
+Philippines,bottom30,07.4 - TRANSPORT SERVICES OF GOODS,0.00074805
+Philippines,bottom30,07.4.1 - Postal and courier services (S),0.00074805
+Philippines,bottom30,07.4.1.1 - Letter handling services (S),0.00035398
+Philippines,bottom30,07.4.1.2 - Courier and parcel delivery services (S),0.00039407
+Philippines,bottom30,08 - INFORMATION AND COMMUNICATION,1.04502735
+Philippines,bottom30,08.1 - INFORMATION AND COMMUNICATION EQUIPMENT,0.0674495
+Philippines,bottom30,08.1.2 - Mobile telephone equipment (D),0.01073519
+Philippines,bottom30,08.1.2.0 - Mobile telephone equipment (D),0.01073519
+Philippines,bottom30,08.1.3 - Information processing equipment (D),0.00110483
+Philippines,bottom30,"08.1.3.1 - Computers, laptops and tablets (D)",0.00065135
+Philippines,bottom30,08.1.3.2 - Peripheral equipment and its consumable components (D),0.00045348
+Philippines,bottom30,"08.1.4 - Equipment for the reception, recording and reproduction of sound and vision (D)",0.04512652
+Philippines,bottom30,"08.1.4.0 - Equipment for the reception, recording and reproduction of sound and vision (D)",0.04512652
+Philippines,bottom30,08.1.5 - Unrecorded recording media (SD),0.01048296
+Philippines,bottom30,08.1.5.0 - Unrecorded recording media (SD),0.01048296
+Philippines,bottom30,08.3 - INFORMATION AND COMMUNICATION SERVICES,0.97757785
+Philippines,bottom30,08.3.1 - Fixed communication services (S),0.00870157
+Philippines,bottom30,08.3.1.0 - Fixed communication services (S),0.00870157
+Philippines,bottom30,08.3.2 - Mobile communication services (S),0.92761273
+Philippines,bottom30,08.3.2.0 - Mobile communication services (S),0.92761273
+Philippines,bottom30,08.3.3 - Internet access provision services and net storage services (S),0.04126355
+Philippines,bottom30,08.3.3.0 - Internet access provision services and net storage services (S),0.04126355
+Philippines,bottom30,"09 - RECREATION, SPORT AND CULTURE",0.74401629
+Philippines,bottom30,09.2 - OTHER RECREATIONAL GOODS,0.04853137
+Philippines,bottom30,"09.2.1 - Games, toys and hobbies (SD)",0.04803238
+Philippines,bottom30,"09.2.1.2 - Other games, toys and hobbies (SD)",0.04803238
+Philippines,bottom30,"09.2.2 - Equipment for sport, camping and open-air recreation (SD)",0.00049899
+Philippines,bottom30,09.2.2.1 - Equipment for sport (SD),0.00049899
+Philippines,bottom30,09.3 - GARDEN PRODUCTS AND PETS,0.02401659
+Philippines,bottom30,"09.3.1 - Garden products, plants and flowers (ND)",0.00693406
+Philippines,bottom30,09.3.1.1 - Garden products (ND),0.00426461
+Philippines,bottom30,"09.3.1.2 - Plants, seeds and flowers (ND)",0.00266945
+Philippines,bottom30,09.3.2 - Pets and products for pets (ND),0.01708253
+Philippines,bottom30,09.3.2.2 - Products for pets and other household animals (ND),0.01708253
+Philippines,bottom30,09.4 - RECREATIONAL SERVICES,0.08810392
+Philippines,bottom30,09.4.6 - Recreational and sporting services (S),0.00041231
+Philippines,bottom30,09.4.6.2 - Sporting services - practice (S),0.00041231
+Philippines,bottom30,09.4.7 - Games of chance (S),0.08769161
+Philippines,bottom30,09.4.7.0 - Games of chance (S),0.08769161
+Philippines,bottom30,09.5 - CULTURAL GOODS,0.00012077
+Philippines,bottom30,09.5.1 - Musical instruments (D),0.00012077
+Philippines,bottom30,09.5.1.0 - Musical instruments (D),0.00012077
+Philippines,bottom30,09.6 - CULTURAL SERVICES,0.05605763
+Philippines,bottom30,09.6.9 - Other cultural services (S),0.05605763
+Philippines,bottom30,09.6.9.0 - Other cultural services (S),0.05605763
+Philippines,bottom30,"09.7 - NEWSPAPERS, BOOKS AND STATIONERY",0.52701896
+Philippines,bottom30,09.7.1 - Books (SD),0.00112793
+Philippines,bottom30,09.7.1.1 - Educational and textbooks in printed or electronic copy (SD),0.0008053
+Philippines,bottom30,09.7.1.9 - Other books (SD) in printed or electronic copy,0.00032263
+Philippines,bottom30,09.7.2 - Newspapers and periodicals (ND),0.00057351
+Philippines,bottom30,09.7.2.1 - Newspapers (ND),0.00057351
+Philippines,bottom30,09.7.4 - Stationery and drawing materials (ND),0.52531752
+Philippines,bottom30,09.7.4.0 - Stationery and drawing materials (ND),0.52531752
+Philippines,bottom30,09.8 - PACKAGE HOLIDAYS (S),0.00016705
+Philippines,bottom30,09.8.0 - Package holidays (S),0.00016705
+Philippines,bottom30,09.8.0.0 - Package holidays (S),0.00016705
+Philippines,bottom30,10 - EDUCATION SERVICES,0.36570157
+Philippines,bottom30,10.1 - EARLY CHILDHOOD AND PRIMARY EDUCATION,0.0827406
+Philippines,bottom30,10.1.0 - Early chilhood and primary education (S),0.0827406
+Philippines,bottom30,10.1.0.1 - Early childhood education services (S),0.02166032
+Philippines,bottom30,10.1.0.2 - Primary education (S),0.06108028
+Philippines,bottom30,10.2 - SECONDARY EDUCATION  (S),0.13041701
+Philippines,bottom30,10.2.0 - Secondary education (S),0.13041701
+Philippines,bottom30,10.2.0.1 - Lower secondary general education services,0.12136505
+Philippines,bottom30,10.2.0.2 - Lower secondary technical-vocational livelihood programs services,0.00905196
+Philippines,bottom30,10.4 - TERTIARY EDUCATION (S),0.15254396
+Philippines,bottom30,10.4.0 - Tertiary education (s),0.15254396
+Philippines,bottom30,10.4.0.0 - Tertiary education (s),0.15254396
+Philippines,bottom30,11 - RESTAURANTS AND ACCOMMODATION SERVICES,7.48386807
+Philippines,bottom30,11.1 - FOOD AND BEVERAGE SERVING SERVICES,7.48008547
+Philippines,bottom30,"11.1.1 - Restaurants, café and the like (S)",7.48008547
+Philippines,bottom30,"11.1.1.1 - Restaurants, café and the like - with full service (S)",7.48008547
+Philippines,bottom30,11.2 - ACCOMMODATION SERVICES,0.0037826
+Philippines,bottom30,11.2.0 - Accommodation services (S),0.0037826
+Philippines,bottom30,"11.2.0.1 - Hotels, motels, inns and similar accommodation services (S)",0.0037826
+Philippines,bottom30,12 - FINANCIAL SERVICES,0.00027693
+Philippines,bottom30,12.2 - FINANCIAL SERVICES,0.00027693
+Philippines,bottom30,12.2.1 - Financial intermediation services indirectly measured (S),0.0002731
+Philippines,bottom30,12.2.1.0 - Financial intermediation services indirectly measured (S),0.0002731
+Philippines,bottom30,12.2.9 - Other financial services (S),3.83e-06
+Philippines,bottom30,12.2.9.1 - Remittances fees (S),3.83e-06
+Philippines,bottom30,"13 - PERSONAL CARE, AND MISCELLANEOUS GOODS AND SERVICES",4.84389275
+Philippines,bottom30,13.1 - PERSONAL CARE,4.43316486
+Philippines,bottom30,13.1.1 - Electric appliances for personal care (SD),3.8e-05
+Philippines,bottom30,13.1.1.1 - Electric appliances for personal care (SD),3.8e-05
+Philippines,bottom30,"13.1.2 - Other appliances, articles and products for personal care (ND)",3.89934108
+Philippines,bottom30,"13.1.2.0 - Other appliances, articles and products for personal care (ND)",3.89934108
+Philippines,bottom30,13.1.3 - Hairdressing salons and personal grooming establishments (S),0.53378578
+Philippines,bottom30,13.1.3.1 - Hairdressing (S),0.28972061
+Philippines,bottom30,13.1.3.2 - Personal grooming treatments (S),0.24406517
+Philippines,bottom30,13.2 - OTHER PERSONAL EFFECTS,0.34522277
+Philippines,bottom30,13.2.1 - Jewellery and watches (D),0.01128844
+Philippines,bottom30,13.2.1.1 - Jewellery and watches (D),0.01009185
+Philippines,bottom30,"13.2.1.2 - Repair and hire of jewellery, clocks and watches (S)",0.00119659
+Philippines,bottom30,13.2.9 - Other personal effects n.e.c. (SD),0.33393433
+Philippines,bottom30,13.2.9.1 - Travel goods and articles for babies and other personal effects n.e.c. (SD),0.33393433
+Philippines,bottom30,13.9 - OTHER SERVICES,0.06550512
+Philippines,bottom30,13.9.0 - Other services (S),0.06550512
+Philippines,bottom30,13.9.0.9 - Other services n.e.c. (S),0.06550512
+Cebu City,bottom30,0 - ALL ITEMS,0.54628804
+Cebu City,bottom30,01 - FOOD AND NON-ALCOHOLIC BEVERAGES,0.25379655
+Cebu City,bottom30,01.1 - FOOD,0.23120656
+Cebu City,bottom30,01.1.1 - Cereals and cereal products (ND),0.11070005
+Cebu City,bottom30,01.1.1.1 - Cereals (ND),0.0900179
+Cebu City,bottom30,01.1.1.12 - Rice,0.08139579
+Cebu City,bottom30,01.1.1.16 - Corn,0.00862211
+Cebu City,bottom30,"01.1.1.20 - Flour, Bread and Other Bakery Products, Pasta Products,  and Other Cereals",0.02068215
+Cebu City,bottom30,01.1.1.2 - Flour of cereals (ND),0.00019904
+Cebu City,bottom30,01.1.1.3 - Bread and bakery products (ND),0.01301523
+Cebu City,bottom30,01.1.1.4 - Breakfast cereals (ND),0.0001752
+Cebu City,bottom30,"01.1.1.5 - Macaroni, noodles, couscous and similar pasta products (ND)",0.00478215
+Cebu City,bottom30,01.1.1.9 - Other cereal and grain mill products (ND),0.00251053
+Cebu City,bottom30,01.1.2 - Meat and other parts of slaughtered land animals (ND),0.03437669
+Cebu City,bottom30,"01.1.2.2 - Meat, fresh, chilled or frozen (ND)",0.0257939
+Cebu City,bottom30,"01.1.2.3 - Meat, dried, salted, in brine or smoked (ND)",0.00028815
+Cebu City,bottom30,"01.1.2.4 - Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked (ND)",0.00024605
+Cebu City,bottom30,"01.1.2.5 - Meat, offal, blood and other parts of slaughtered animals' preparations (ND)",0.00804859
+Cebu City,bottom30,01.1.3 - Fish and other seafood (ND),0.03343807
+Cebu City,bottom30,"01.1.3.1 - Fish, live, fresh, chilled or frozen (ND)",0.0251258
+Cebu City,bottom30,"01.1.3.2 - Fish, dried, salted, in brine or smoked (ND)",0.00307771
+Cebu City,bottom30,01.1.3.3 - Fish preparations (ND),0.00463671
+Cebu City,bottom30,"01.1.3.4 - Other seafood, live, fresh, chilled or frozen (ND)",0.00059785
+Cebu City,bottom30,"01.1.4 - Milk, other dairy products and eggs (ND)",0.018298
+Cebu City,bottom30,01.1.4.3 - Other milk and cream (ND),0.00938997
+Cebu City,bottom30,01.1.4.5 - Cheese (ND),0.00012672
+Cebu City,bottom30,01.1.4.8 - Eggs (ND),0.00878131
+Cebu City,bottom30,01.1.5 - Oils and fats (ND),0.00366054
+Cebu City,bottom30,01.1.5.1 - Vegetable oils (ND),0.00327981
+Cebu City,bottom30,01.1.5.2 - Butter and other fats and oils derived from milk (ND),5.42e-06
+Cebu City,bottom30,01.1.5.3 - Margarine and similar preparations (ND),0.00037531
+Cebu City,bottom30,01.1.6 - Fruits and nuts (ND),0.00674647
+Cebu City,bottom30,"01.1.6.1 - Dates, figs and tropical fruits, fresh (ND)",0.00656056
+Cebu City,bottom30,01.1.6.9 - Fruit and nuts ground and other preparations (ND),0.00018591
+Cebu City,bottom30,"01.1.7 - Vegetables, tubers, plantains, cooking bananas and pulses (ND)",0.01188518
+Cebu City,bottom30,"01.1.7.1 - Leafy or stem vegetables, fresh or chilled (ND)",0.00375155
+Cebu City,bottom30,"01.1.7.2 - Fruit-bearing vegetables, fresh or chilled (ND)",0.00398268
+Cebu City,bottom30,"01.1.7.4 - Other vegetables, fresh or chilled (ND)",0.00333969
+Cebu City,bottom30,"01.1.7.5 - Tubers, plantains and cooking bananas (ND)",0.00081126
+Cebu City,bottom30,"01.1.8 - Sugar, confectionery and desserts (ND)",0.00443454
+Cebu City,bottom30,01.1.8.1 - Cane and beet sugar (ND),0.00193269
+Cebu City,bottom30,"01.1.8.3 - Jams, fruit jellies, marmalades, fruit purée and pastes, honey (ND)",3.025e-05
+Cebu City,bottom30,"01.1.8.4 - Nut purée, nut butter and nut pastes (ND)",0.00014598
+Cebu City,bottom30,"01.1.8.5 - Chocolate, cocoa, and cocoa-based food products (ND)",0.00052003
+Cebu City,bottom30,"01.1.8.6 - Ice, ice cream and sorbet (ND)",0.00140349
+Cebu City,bottom30,01.1.8.9 - Other sugar confectionery and desserts n.e.c. (ND),0.0004021
+Cebu City,bottom30,01.1.9 - Ready-made food and other food products n.e.c. (ND),0.00766702
+Cebu City,bottom30,01.1.9.2 - Baby food (ND),0.00265768
+Cebu City,bottom30,"01.1.9.3 - Salt, condiments and sauces (ND)",0.00376578
+Cebu City,bottom30,"01.1.9.4 - Spices, culinary herbs and seeds (ND)",0.0012371
+Cebu City,bottom30,01.1.9.9 - Other food products n.e.c. (ND),6.46e-06
+Cebu City,bottom30,01.2 - NON-ALCOHOLIC BEVERAGES,0.02258999
+Cebu City,bottom30,01.2.1 - Fruit and vegetable juices (ND),0.00164632
+Cebu City,bottom30,01.2.1.0 - Fruit and vegetable juices (ND),0.00164632
+Cebu City,bottom30,01.2.2 - Coffee and coffee substitutes (ND),0.00818509
+Cebu City,bottom30,01.2.2.0 - Coffee and coffee substitutes (ND),0.00818509
+Cebu City,bottom30,"01.2.3 - Tea, maté and other plant products for infusion (ND)",5.697e-05
+Cebu City,bottom30,"01.2.3.0 - Tea, maté and other plant products for infusion (ND)",5.697e-05
+Cebu City,bottom30,01.2.4 - Cocoa drinks (ND),0.00289469
+Cebu City,bottom30,01.2.4.0 - Cocoa drinks (ND),0.00289469
+Cebu City,bottom30,01.2.5 - Water (ND),0.00622588
+Cebu City,bottom30,01.2.5.0 - Water (ND),0.00622588
+Cebu City,bottom30,01.2.6 - Soft drinks (ND),0.00343897
+Cebu City,bottom30,01.2.6.0 - Soft drinks (ND),0.00343897
+Cebu City,bottom30,01.2.9 - Other non-alcoholic beverages (ND),0.00014207
+Cebu City,bottom30,01.2.9.0 - Other non-alcoholic beverages (ND),0.00014207
+Cebu City,bottom30,02 - ALCOHOLIC BEVERAGES AND TOBACCO,0.0125083
+Cebu City,bottom30,02.1 - ALCOHOLIC BEVERAGES,0.00426892
+Cebu City,bottom30,02.1.1 - Spirits and liquors (ND),0.00087088
+Cebu City,bottom30,02.1.1.0 - Spirits and liquors (ND),0.00087088
+Cebu City,bottom30,02.1.2 - Wine (ND),0.00019478
+Cebu City,bottom30,02.1.2.2 - Wine from other sources (ND),0.00019478
+Cebu City,bottom30,02.1.3 - Beer (ND),0.00320326
+Cebu City,bottom30,02.1.3.0 - Beer (ND),0.00320326
+Cebu City,bottom30,02.3 - TOBACCO,0.00823938
+Cebu City,bottom30,02.3.0 - Tobacco (ND),0.00823938
+Cebu City,bottom30,02.3.0.1 - Cigarettes (ND),0.00816583
+Cebu City,bottom30,02.3.0.9 - Other tobacco products (ND),7.355e-05
+Cebu City,bottom30,02.900 - NON-FOOD,0.27998319
+Cebu City,bottom30,03 - CLOTHING AND FOOTWEAR,0.01073397
+Cebu City,bottom30,03.1 - CLOTHING,0.01073397
+Cebu City,bottom30,03.1.1 - Clothing materials (SD),1.029e-05
+Cebu City,bottom30,03.1.1.0 - Clothing materials (SD),1.029e-05
+Cebu City,bottom30,03.1.2 - Garments (SD),0.01068399
+Cebu City,bottom30,03.1.2.1 - Garments for men or boys (SD),0.00596046
+Cebu City,bottom30,03.1.2.2 - Garments for women or girls (SD),0.00472353
+Cebu City,bottom30,03.1.3 - Other articles of clothing and clothing accessories (SD),3.969e-05
+Cebu City,bottom30,03.1.3.1 - Other articles of clothing (SD),3.211e-05
+Cebu City,bottom30,03.1.3.2 - Clothing accessories (SD),7.58e-06
+Cebu City,bottom30,"04 - HOUSING, WATER, ELECTRICITY, GAS, AND OTHER FUELS",0.11107946
+Cebu City,bottom30,"04.3 - MAINTENANCE, REPAIR AND SECURITY OF THE DWELLING",0.00318774
+Cebu City,bottom30,04.3.1 - Security equipment and materials for the maintenance and repair of the dwelling (ND),0.00318774
+Cebu City,bottom30,04.3.1.1 - Materials for the maintenance and repair of the dwelling (ND),0.00318774
+Cebu City,bottom30,04.4 - WATER SUPPLY AND MISCELLANEOUS SERVICES RELATING TO THE DWELLING,0.00140844
+Cebu City,bottom30,04.4.1 - Water supply (ND),0.00140844
+Cebu City,bottom30,04.4.1.1 - Water supply through network systems (ND),0.00140844
+Cebu City,bottom30,"04.5 - ELECTRICITY, GAS AND OTHER FUELS",0.10648328
+Cebu City,bottom30,04.5.1 - Electricity (ND),0.00077679
+Cebu City,bottom30,04.5.1.0 - Electricity (ND),0.00077679
+Cebu City,bottom30,04.5.2 - Gas (ND),0.0971121
+Cebu City,bottom30,04.5.2.2 - Liquefied hydrocarbons (ND),0.0971121
+Cebu City,bottom30,04.5.3 - Liquid fuels (ND),0.00601806
+Cebu City,bottom30,04.5.3.0 - Liquid fuels (ND),0.00601806
+Cebu City,bottom30,04.5.4 - Solid fuels (ND),0.00257633
+Cebu City,bottom30,04.5.4.3 - Charcoal (ND),0.00257633
+Cebu City,bottom30,"05 - FURNISHINGS, HOUSEHOLD EQUIPMENT AND ROUTINE HOUSEHOLD MAINTENANCE",0.00454217
+Cebu City,bottom30,"05.1 - FURNITURE, FURNISHINGS, AND LOOSE CARPETS",0.00021345
+Cebu City,bottom30,"05.1.1 - Furniture, furnishings and loose carpets (D)",0.00021345
+Cebu City,bottom30,05.1.1.1 - Household furniture (D),0.00020896
+Cebu City,bottom30,"05.1.1.4 - Furnishings, loose carpets and rugs (D)",4.49e-06
+Cebu City,bottom30,05.2 - HOUSEHOLD TEXTILES,0.00018427
+Cebu City,bottom30,05.2.1 - Household textiles (SD),0.00018427
+Cebu City,bottom30,05.2.1.1 - Furnishing fabrics and curtains (SD),2.558e-05
+Cebu City,bottom30,05.2.1.2 - Bed linen and bedding (SD),0.00014262
+Cebu City,bottom30,05.2.1.9 - Other household textiles (SD),1.607e-05
+Cebu City,bottom30,05.3 - HOUSEHOLD APPLIANCES,0.00093329
+Cebu City,bottom30,"05.3.1 - Major household appliances, whether electric or not (D)",0.00078092
+Cebu City,bottom30,05.3.1.1 - Major kitchen appliances (D),0.00048735
+Cebu City,bottom30,05.3.1.2 - Major laundry appliances (D),0.00029357
+Cebu City,bottom30,05.3.2 - Small household appliances (SD),0.00015237
+Cebu City,bottom30,05.3.2.1 - Small appliances for cooking and processing of food (SD),3.69e-05
+Cebu City,bottom30,05.3.2.9 - Other small household appliances (SD),0.00011547
+Cebu City,bottom30,"05.4 - GLASSWARE, TABLEWARE AND HOUSEHOLD UTENSILS",0.00010318
+Cebu City,bottom30,"05.4.0 - Glassware, tableware and household utensils (SD)",0.00010318
+Cebu City,bottom30,"05.4.0.1 - Glassware, crystal-ware, ceramic ware and chinaware (SD)",0.00010318
+Cebu City,bottom30,05.6 - GOODS AND SERVICES FOR ROUTINE HOUSEHOLD MAINTENANCE,0.00310798
+Cebu City,bottom30,05.6.1 - Non-durable household goods (ND),0.00310798
+Cebu City,bottom30,05.6.1.1 - Household cleaning and maintenance products (ND),0.00310798
+Cebu City,bottom30,06 - HEALTH,0.00726848
+Cebu City,bottom30,06.1 - MEDICINES AND HEALTH PRODUCTS,0.00726848
+Cebu City,bottom30,06.1.1 - Medicines (ND),0.00708357
+Cebu City,bottom30,"06.1.1.1 - Medicines, vaccines and other pharmaceutical preparations (ND)",0.00708357
+Cebu City,bottom30,06.1.2 - Medical products (ND),0.00018437
+Cebu City,bottom30,06.1.2.2 - Prevention and protective devices (ND),0.00018437
+Cebu City,bottom30,06.1.3 - Assistive products (D),5.4e-07
+Cebu City,bottom30,06.1.3.1 - Assistive products for vision (D),5.4e-07
+Cebu City,bottom30,07 - TRANSPORT,0.03387633
+Cebu City,bottom30,07.1 - PURCHASE OF VEHICLES,0.00179112
+Cebu City,bottom30,07.1.2 - Motorcycles (D),0.00179112
+Cebu City,bottom30,07.1.2.0 - Motorcycles (D),0.00179112
+Cebu City,bottom30,07.2 - OPERATION OF PERSONAL TRANSPORT EQUIPMENT,0.00374465
+Cebu City,bottom30,07.2.2 - Fuels and lubricants for personal transport equipment (ND),0.00374465
+Cebu City,bottom30,07.2.2.1 - Diesel (ND),8.241e-05
+Cebu City,bottom30,07.2.2.2 - Gasoline (ND),0.00366224
+Cebu City,bottom30,07.3 - PASSENGER TRANSPORT SERVICES,0.02832833
+Cebu City,bottom30,07.3.2 - Passenger transport by road (S),0.02832833
+Cebu City,bottom30,07.3.2.1 - Passenger transport by bus and coach (S),0.0003369
+Cebu City,bottom30,07.3.2.2 - Passenger transport by taxi and hired car with driver (S),0.00030841
+Cebu City,bottom30,07.3.2.9 - Other passenger transport by road (S),0.02768302
+Cebu City,bottom30,07.4 - TRANSPORT SERVICES OF GOODS,1.223e-05
+Cebu City,bottom30,07.4.1 - Postal and courier services (S),1.223e-05
+Cebu City,bottom30,07.4.1.2 - Courier and parcel delivery services (S),1.223e-05
+Cebu City,bottom30,08 - INFORMATION AND COMMUNICATION,0.00791338
+Cebu City,bottom30,08.1 - INFORMATION AND COMMUNICATION EQUIPMENT,0.00149034
+Cebu City,bottom30,08.1.3 - Information processing equipment (D),1.404e-05
+Cebu City,bottom30,08.1.3.2 - Peripheral equipment and its consumable components (D),1.404e-05
+Cebu City,bottom30,"08.1.4 - Equipment for the reception, recording and reproduction of sound and vision (D)",0.0014763
+Cebu City,bottom30,"08.1.4.0 - Equipment for the reception, recording and reproduction of sound and vision (D)",0.0014763
+Cebu City,bottom30,08.3 - INFORMATION AND COMMUNICATION SERVICES,0.00642304
+Cebu City,bottom30,08.3.1 - Fixed communication services (S),0.00046231
+Cebu City,bottom30,08.3.1.0 - Fixed communication services (S),0.00046231
+Cebu City,bottom30,08.3.2 - Mobile communication services (S),0.00554628
+Cebu City,bottom30,08.3.2.0 - Mobile communication services (S),0.00554628
+Cebu City,bottom30,08.3.3 - Internet access provision services and net storage services (S),0.00041445
+Cebu City,bottom30,08.3.3.0 - Internet access provision services and net storage services (S),0.00041445
+Cebu City,bottom30,"09 - RECREATION, SPORT AND CULTURE",0.00091766
+Cebu City,bottom30,09.2 - OTHER RECREATIONAL GOODS,0.00016053
+Cebu City,bottom30,"09.2.1 - Games, toys and hobbies (SD)",0.00016053
+Cebu City,bottom30,"09.2.1.2 - Other games, toys and hobbies (SD)",0.00016053
+Cebu City,bottom30,"09.7 - NEWSPAPERS, BOOKS AND STATIONERY",0.00075713
+Cebu City,bottom30,09.7.2 - Newspapers and periodicals (ND),5.52e-06
+Cebu City,bottom30,09.7.2.1 - Newspapers (ND),5.52e-06
+Cebu City,bottom30,09.7.4 - Stationery and drawing materials (ND),0.00075161
+Cebu City,bottom30,09.7.4.0 - Stationery and drawing materials (ND),0.00075161
+Cebu City,bottom30,10 - EDUCATION SERVICES,0.00146151
+Cebu City,bottom30,10.1 - EARLY CHILDHOOD AND PRIMARY EDUCATION,6.406e-05
+Cebu City,bottom30,10.1.0 - Early chilhood and primary education (S),6.406e-05
+Cebu City,bottom30,10.1.0.1 - Early childhood education services (S),4.9e-05
+Cebu City,bottom30,10.1.0.2 - Primary education (S),1.506e-05
+Cebu City,bottom30,10.2 - SECONDARY EDUCATION  (S),0.0007092
+Cebu City,bottom30,10.2.0 - Secondary education (S),0.0007092
+Cebu City,bottom30,10.2.0.1 - Lower secondary general education services,0.0007092
+Cebu City,bottom30,10.4 - TERTIARY EDUCATION (S),0.00068825
+Cebu City,bottom30,10.4.0 - Tertiary education (s),0.00068825
+Cebu City,bottom30,10.4.0.0 - Tertiary education (s),0.00068825
+Cebu City,bottom30,11 - RESTAURANTS AND ACCOMMODATION SERVICES,0.07622689
+Cebu City,bottom30,11.1 - FOOD AND BEVERAGE SERVING SERVICES,0.07622689
+Cebu City,bottom30,"11.1.1 - Restaurants, café and the like (S)",0.07622689
+Cebu City,bottom30,"11.1.1.1 - Restaurants, café and the like - with full service (S)",0.07622689
+Cebu City,bottom30,12 - FINANCIAL SERVICES,2e-08
+Cebu City,bottom30,12.2 - FINANCIAL SERVICES,2e-08
+Cebu City,bottom30,12.2.1 - Financial intermediation services indirectly measured (S),2e-08
+Cebu City,bottom30,12.2.1.0 - Financial intermediation services indirectly measured (S),2e-08
+Cebu City,bottom30,"13 - PERSONAL CARE, AND MISCELLANEOUS GOODS AND SERVICES",0.02596332
+Cebu City,bottom30,13.1 - PERSONAL CARE,0.02553186
+Cebu City,bottom30,"13.1.2 - Other appliances, articles and products for personal care (ND)",0.02272998
+Cebu City,bottom30,"13.1.2.0 - Other appliances, articles and products for personal care (ND)",0.02272998
+Cebu City,bottom30,13.1.3 - Hairdressing salons and personal grooming establishments (S),0.00280188
+Cebu City,bottom30,13.1.3.1 - Hairdressing (S),0.00140094
+Cebu City,bottom30,13.1.3.2 - Personal grooming treatments (S),0.00140094
+Cebu City,bottom30,13.2 - OTHER PERSONAL EFFECTS,0.00043146
+Cebu City,bottom30,13.2.9 - Other personal effects n.e.c. (SD),0.00043146
+Cebu City,bottom30,13.2.9.1 - Travel goods and articles for babies and other personal effects n.e.c. (SD),0.00043146

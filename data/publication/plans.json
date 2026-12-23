@@ -1,0 +1,92 @@
+{
+ "url": "https://www.philstar.com/the-freeman/cebu-news/2026/01/08/2499546/mayor-archival-unveils-19-big-projects-2026",
+ "source": "The Freeman, 8 January 2026",
+ "plans": [
+  {
+   "id": "trash",
+   "title": "Sort the trash",
+   "promise": "Separate the city's waste and turn it into fertilizer.",
+   "state": "moving",
+   "now": "An Eco Station keeps around 30 of the city's 600 to 700 tons a day out of landfills.",
+   "source": "SunStar, December",
+   "url": "https://www.sunstar.com.ph/cebu/garbage-disposal-costs-hit-p1b-after-landfill-collapse"
+  },
+  {
+   "id": "hospital",
+   "title": "Finish the city hospital",
+   "promise": "Complete the Cebu City Medical Center by the end of the year.",
+   "state": "waiting",
+   "now": "Rooms are in place on three upper floors. In late November work was still going on, with no date for moving patients.",
+   "source": "SunStar, 24 November",
+   "url": "https://www.sunstar.com.ph/cebu/3-floors-prepared-for-patients"
+  },
+  {
+   "id": "housing",
+   "title": "Build three housing blocks",
+   "promise": "At least three medium-rise buildings for families who need homes.",
+   "state": "waiting",
+   "now": "The mayor signed for land in Pit-os on 10 December. We found no report of a building started.",
+   "source": "SunStar, 12 December",
+   "url": "https://www.sunstar.com.ph/cebu/cebu-revives-pit-os-housing-project"
+  },
+  {
+   "id": "lights",
+   "title": "Solar streetlights",
+   "promise": "Replace ordinary streetlights with solar lamps.",
+   "state": "moving",
+   "now": "Work began in June on 350 lights along one avenue, due by December. We found no report that it finished.",
+   "source": "The Freeman, 25 June",
+   "url": "https://www.philstar.com/cebu-news/2026/06/25/2537719/city-government-installing-solar-powered-street-lights"
+  },
+  {
+   "id": "water",
+   "title": "Lose less water",
+   "promise": "Cut the water that leaks or is stolen by a quarter.",
+   "state": "moving",
+   "now": "The water district said 30% was being lost in June and aimed for 27% by the end of the year. No final figure yet.",
+   "source": "The Freeman, 22 June",
+   "url": "https://www.philstar.com/the-freeman/cebu-news/2026/06/22/2536931/mcwd-launches-leak-pressure-monitoring-"
+  },
+  {
+   "id": "wires",
+   "title": "Bury the wires",
+   "promise": "Start putting lines underground along half of the Sinulog route.",
+   "state": "waiting",
+   "now": "In June the city revived a program to clear and bundle loose wires. We found no report of burying along the route.",
+   "source": "The Freeman, 10 June",
+   "url": "https://www.philstar.com/bansa/2026/06/10/2534195/city-revives-spaghetti-wire-eradication"
+  },
+  {
+   "id": "park",
+   "title": "A public park by the sea",
+   "promise": "Set up a public park at the South Road Properties.",
+   "state": "unknown",
+   "now": "We found no report that one was opened or begun.",
+   "source": "",
+   "url": ""
+  },
+  {
+   "id": "rain",
+   "title": "Catch the rain",
+   "promise": "Rainwater tanks at barangay gyms, against flooding.",
+   "state": "unknown",
+   "now": "We found no report of how many were installed.",
+   "source": "",
+   "url": ""
+  }
+ ],
+ "bus": {
+  "rating_url": "https://documents1.worldbank.org/curated/en/099093026094537032/pdf/P119343-457ef782-9c04-4074-9d62-e8009f7bd59b.pdf"
+ },
+ "cancelled_url": "https://documents1.worldbank.org/curated/en/099051426000554629/pdf/P119343-3d51f111-781a-42d5-b5c5-4b22d0092b56.pdf",
+ "flood": {
+  "ring_url": "https://www.philstar.com/the-freeman/cebu-news/2026/07/31/2546029/flooding-worse-tino-heavy-rains-swamp-metro",
+  "extent_url": "https://www.sunstar.com.ph/cebu/shrinking-rivers-fuel-city-floods"
+ },
+ "easement_url": "https://www.sunstar.com.ph/cebu/cebu-city-struggles-to-relocatefamilies-year-after-typhoon-tino",
+ "skate": {
+  "promise_url": "https://www.rappler.com/newsbreak/in-depth/cebu-city-promised-margielyn-didal-skatepark-nowhere-to-be-found/",
+  "again_url": "https://www.philstar.com/the-freeman/cebu-news/2023/09/26/2299114/cebus-skateboarders-thrive-proper-skate-park-remains-dream"
+ },
+ "free_runs_url": "https://www.sunstar.com.ph/superbalita-cebu/ecyy-community-run-mihiusa-sa-komunidad-sa-runners-sa-sugbo"
+}

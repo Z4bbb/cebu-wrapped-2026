@@ -1,0 +1,213 @@
+{
+ "updated": "2026-11-23",
+ "source": "Pickleballer.ph",
+ "url": "https://pickleballer.ph/courts/cebu-city",
+ "venues": 68,
+ "with_count": 49,
+ "courts": 155,
+ "spots": [
+  {
+   "place": "Kasambagan",
+   "psgc": "0730600037",
+   "venues": 6,
+   "courts": 22,
+   "uncounted": 0
+  },
+  {
+   "place": "Lahug",
+   "psgc": "0730600041",
+   "venues": 7,
+   "courts": 15,
+   "uncounted": 2
+  },
+  {
+   "place": "Guadalupe",
+   "psgc": "0730600029",
+   "venues": 8,
+   "courts": 11,
+   "uncounted": 3
+  },
+  {
+   "place": "Basak Pardo",
+   "psgc": "0730600005",
+   "venues": 3,
+   "courts": 11,
+   "uncounted": 1
+  },
+  {
+   "place": "Talamban",
+   "psgc": "0730600081",
+   "venues": 3,
+   "courts": 10,
+   "uncounted": 0
+  },
+  {
+   "place": "Cogon Pardo",
+   "psgc": "0730600024",
+   "venues": 3,
+   "courts": 9,
+   "uncounted": 2
+  },
+  {
+   "place": "Sawang Calero",
+   "psgc": "0730600071",
+   "venues": 1,
+   "courts": 8,
+   "uncounted": 0
+  },
+  {
+   "place": "Bulacao",
+   "psgc": "0730600015",
+   "venues": 1,
+   "courts": 8,
+   "uncounted": 0
+  },
+  {
+   "place": "Mabolo",
+   "psgc": "0730600046",
+   "venues": 6,
+   "courts": 6,
+   "uncounted": 3
+  },
+  {
+   "place": "Tisa",
+   "psgc": "0730600085",
+   "venues": 2,
+   "courts": 6,
+   "uncounted": 0
+  },
+  {
+   "place": "San Jose",
+   "psgc": "0730600067",
+   "venues": 1,
+   "courts": 6,
+   "uncounted": 0
+  },
+  {
+   "place": "Carreta",
+   "psgc": "0730600021",
+   "venues": 1,
+   "courts": 6,
+   "uncounted": 0
+  },
+  {
+   "place": "South Road Properties",
+   "psgc": "",
+   "venues": 3,
+   "courts": 5,
+   "uncounted": 0
+  },
+  {
+   "place": "Labangon",
+   "psgc": "0730600040",
+   "venues": 3,
+   "courts": 4,
+   "uncounted": 1
+  },
+  {
+   "place": "Punta Princesa",
+   "psgc": "0730600062",
+   "venues": 2,
+   "courts": 4,
+   "uncounted": 0
+  },
+  {
+   "place": "Camputhaw",
+   "psgc": "0730600036",
+   "venues": 3,
+   "courts": 3,
+   "uncounted": 2
+  },
+  {
+   "place": "Pardo",
+   "psgc": "0730600053",
+   "venues": 1,
+   "courts": 3,
+   "uncounted": 0
+  },
+  {
+   "place": "Inayawan",
+   "psgc": "0730600032",
+   "venues": 1,
+   "courts": 3,
+   "uncounted": 0
+  },
+  {
+   "place": "Pulangbato",
+   "psgc": "0730600059",
+   "venues": 1,
+   "courts": 3,
+   "uncounted": 0
+  },
+  {
+   "place": "Banilad",
+   "psgc": "0730600007",
+   "venues": 1,
+   "courts": 2,
+   "uncounted": 0
+  },
+  {
+   "place": "Basak San Nicolas",
+   "psgc": "0730600008",
+   "venues": 1,
+   "courts": 2,
+   "uncounted": 0
+  },
+  {
+   "place": "Bacayan",
+   "psgc": "0730600006",
+   "venues": 1,
+   "courts": 2,
+   "uncounted": 0
+  },
+  {
+   "place": "Babag",
+   "psgc": "0730600004",
+   "venues": 1,
+   "courts": 2,
+   "uncounted": 0
+  },
+  {
+   "place": "Kinasang-an Pardo",
+   "psgc": "0730600038",
+   "venues": 2,
+   "courts": 2,
+   "uncounted": 1
+  },
+  {
+   "place": "Zapatera",
+   "psgc": "0730600087",
+   "venues": 1,
+   "courts": 1,
+   "uncounted": 0
+  },
+  {
+   "place": "Apas",
+   "psgc": "0730600003",
+   "venues": 1,
+   "courts": 1,
+   "uncounted": 0
+  },
+  {
+   "place": "Cogon Ramos",
+   "psgc": "0730600023",
+   "venues": 1,
+   "courts": 0,
+   "uncounted": 1
+  },
+  {
+   "place": "Capitol Site",
+   "psgc": "0730600020",
+   "venues": 2,
+   "courts": 0,
+   "uncounted": 2
+  },
+  {
+   "place": "Quiot Pardo",
+   "psgc": "0730600063",
+   "venues": 1,
+   "courts": 0,
+   "uncounted": 1
+  }
+ ]
+}

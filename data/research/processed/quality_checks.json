@@ -1,0 +1,50 @@
+{
+ "densest5": [
+  [
+   "Suba Pob.",
+   114552,
+   10745
+  ],
+  [
+   "Pasil",
+   97959,
+   8591
+  ],
+  [
+   "Lorega",
+   50251,
+   10025
+  ],
+  [
+   "T. Padilla",
+   41400,
+   6831
+  ],
+  [
+   "Mambaling",
+   40955,
+   26584
+  ]
+ ],
+ "density_vs_population_spearman": 0.53,
+ "noah100_vs_mgb_spearman": 0.65,
+ "noah100_vs_mgb_top10_shared": [
+  "Cogon Pardo",
+  "Lorega (Lorega San Miguel)",
+  "Mambaling",
+  "Pahina San Nicolas",
+  "Pasil",
+  "Tinago"
+ ],
+ "mgb_city_mod_plus_km2": 17.95,
+ "noah100_vs_kalmaegi_spearman": 0.09,
+ "noah100_vs_kalmaegi_top10_shared": [
+  "Lorega (Lorega San Miguel)",
+  "San Roque (Ciudad)",
+  "Tinago"
+ ],
+ "age2020_rows": 80,
+ "age2020_total_population_sum": 964169,
+ "psa_2020_total_population": 964169,
+ "osm_likely_duplicate_named_amenities": 5
+}

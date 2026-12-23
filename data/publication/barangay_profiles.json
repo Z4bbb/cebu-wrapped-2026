@@ -1,0 +1,3383 @@
+{
+ "city_psgc": "0730600000",
+ "barangays": 80,
+ "fields": {
+  "population": {
+   "years": [
+    2015,
+    2020,
+    2024
+   ],
+   "class": "official measurement",
+   "level": "A",
+   "source": [
+    "S01",
+    "S03",
+    "S04"
+   ]
+  },
+  "households_2024": {
+   "years": [
+    2024
+   ],
+   "class": "official measurement",
+   "level": "A",
+   "source": [
+    "S01"
+   ]
+  },
+  "age_share_pct": {
+   "years": [
+    2015,
+    2020
+   ],
+   "class": "official measurement",
+   "level": "A",
+   "source": [
+    "S04",
+    "S05"
+   ]
+  },
+  "land_area_km2_computed": {
+   "years": [
+    "boundary version"
+   ],
+   "class": "derived from official boundaries",
+   "level": "A",
+   "source": [
+    "S06"
+   ]
+  },
+  "density_per_km2_2024_derived": {
+   "years": [
+    2024
+   ],
+   "class": "derived estimate",
+   "level": "A",
+   "source": [
+    "S01",
+    "S06"
+   ]
+  },
+  "modeled_exposure_area_pct": {
+   "years": [
+    "model, not an event year"
+   ],
+   "class": "modeled",
+   "level": "A/PROXY",
+   "source": [
+    "S07"
+   ]
+  }
+ },
+ "city": {
+  "population": {
+   "2015": 922611,
+   "2020": 964169,
+   "2024": 965332
+  },
+  "households_2024": 298505,
+  "household_size_2024": 3.17,
+  "age_share_pct": {
+   "2015": {
+    "age_0_14": 31.8,
+    "age_15_64": 64.1,
+    "age_65_plus": 4.1
+   },
+   "2020": {
+    "age_0_14": 28.8,
+    "age_15_64": 66.4,
+    "age_65_plus": 4.8
+   }
+  }
+ },
+ "notes": [
+  "No value here describes 2026.",
+  "Exposure is the share of barangay land inside a modeled hazard zone, not damage or people affected.",
+  "Hazard layer is Project NOAH (ODbL 1.0); this derived table carries the same licence obligations."
+ ],
+ "profiles": [
+  {
+   "psgc": "0730600001",
+   "name": "Adlaon",
+   "population": {
+    "2015": 4028,
+    "2020": 4413,
+    "2024": 4378
+   },
+   "change_2015_2024_pct": 8.69,
+   "change_2020_2024_pct": -0.79,
+   "households_2024": 1288,
+   "household_size_2024": 3.4,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 37.3,
+     "age_15_64": 58.0,
+     "age_65_plus": 4.7
+    },
+    "2020": {
+     "age_0_14": 34.7,
+     "age_15_64": 59.9,
+     "age_65_plus": 5.3
+    }
+   },
+   "land_area_km2_computed": 10.5622,
+   "density_per_km2_2024_derived": 414,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 4.49,
+    "flood_100yr_medium_high": 5.72,
+    "landslide_medium_high": 56.73,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 51,
+    "density_per_km2": 70,
+    "pct_change_2015_2024": 37,
+    "flood100_medium_high_pct": 45,
+    "landslide_medium_high_pct": 23
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600002",
+   "name": "Agsungot",
+   "population": {
+    "2015": 2290,
+    "2020": 2772,
+    "2024": 2616
+   },
+   "change_2015_2024_pct": 14.24,
+   "change_2020_2024_pct": -5.63,
+   "households_2024": 636,
+   "household_size_2024": 4.11,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 36.7,
+     "age_15_64": 58.4,
+     "age_65_plus": 4.9
+    },
+    "2020": {
+     "age_0_14": 31.9,
+     "age_15_64": 62.7,
+     "age_65_plus": 5.4
+    }
+   },
+   "land_area_km2_computed": 3.1394,
+   "density_per_km2_2024_derived": 833,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 1.12,
+    "flood_100yr_medium_high": 3.81,
+    "landslide_medium_high": 43.34,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 70,
+    "density_per_km2": 60,
+    "pct_change_2015_2024": 29,
+    "flood100_medium_high_pct": 60,
+    "landslide_medium_high_pct": 29
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600003",
+   "name": "Apas",
+   "population": {
+    "2015": 24591,
+    "2020": 24194,
+    "2024": 23819
+   },
+   "change_2015_2024_pct": -3.14,
+   "change_2020_2024_pct": -1.55,
+   "households_2024": 6950,
+   "household_size_2024": 3.42,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 29.3,
+     "age_15_64": 67.2,
+     "age_65_plus": 3.5
+    },
+    "2020": {
+     "age_0_14": 26.2,
+     "age_15_64": 69.1,
+     "age_65_plus": 4.7
+    }
+   },
+   "land_area_km2_computed": 1.9236,
+   "density_per_km2_2024_derived": 12383,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 5.22,
+    "landslide_medium_high": 23.22,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 14,
+    "density_per_km2": 35,
+    "pct_change_2015_2024": 52,
+    "flood100_medium_high_pct": 48,
+    "landslide_medium_high_pct": 37
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600004",
+   "name": "Babag",
+   "population": {
+    "2015": 4452,
+    "2020": 5945,
+    "2024": 6289
+   },
+   "change_2015_2024_pct": 41.26,
+   "change_2020_2024_pct": 5.79,
+   "households_2024": 1793,
+   "household_size_2024": 3.51,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 37.3,
+     "age_15_64": 59.0,
+     "age_65_plus": 3.7
+    },
+    "2020": {
+     "age_0_14": 34.3,
+     "age_15_64": 62.1,
+     "age_65_plus": 3.6
+    }
+   },
+   "land_area_km2_computed": 9.122,
+   "density_per_km2_2024_derived": 689,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 3.03,
+    "landslide_medium_high": 66.39,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 47,
+    "density_per_km2": 64,
+    "pct_change_2015_2024": 4,
+    "flood100_medium_high_pct": 66,
+    "landslide_medium_high_pct": 19
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600005",
+   "name": "Basak Pardo",
+   "population": {
+    "2015": 19415,
+    "2020": 17854,
+    "2024": 18667
+   },
+   "change_2015_2024_pct": -3.85,
+   "change_2020_2024_pct": 4.55,
+   "households_2024": 5968,
+   "household_size_2024": 3.13,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 33.1,
+     "age_15_64": 63.3,
+     "age_65_plus": 3.6
+    },
+    "2020": {
+     "age_0_14": 29.6,
+     "age_15_64": 66.0,
+     "age_65_plus": 4.4
+    }
+   },
+   "land_area_km2_computed": 0.8193,
+   "density_per_km2_2024_derived": 22784,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 19.16,
+    "flood_100yr_medium_high": 27.41,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 11.0
+   },
+   "rank_of_80": {
+    "population_2024": 17,
+    "density_per_km2": 20,
+    "pct_change_2015_2024": 53,
+    "flood100_medium_high_pct": 9,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600006",
+   "name": "Bacayan",
+   "population": {
+    "2015": 15919,
+    "2020": 14460,
+    "2024": 12712
+   },
+   "change_2015_2024_pct": -20.15,
+   "change_2020_2024_pct": -12.09,
+   "households_2024": 3383,
+   "household_size_2024": 3.76,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 30.6,
+     "age_15_64": 66.0,
+     "age_65_plus": 3.4
+    },
+    "2020": {
+     "age_0_14": 23.5,
+     "age_15_64": 71.7,
+     "age_65_plus": 4.7
+    }
+   },
+   "land_area_km2_computed": 1.2468,
+   "density_per_km2_2024_derived": 10196,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 25.98,
+    "landslide_medium_high": 15.68,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 23,
+    "density_per_km2": 39,
+    "pct_change_2015_2024": 73,
+    "flood100_medium_high_pct": 11,
+    "landslide_medium_high_pct": 41
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600007",
+   "name": "Banilad",
+   "population": {
+    "2015": 7890,
+    "2020": 6336,
+    "2024": 7124
+   },
+   "change_2015_2024_pct": -9.71,
+   "change_2020_2024_pct": 12.44,
+   "households_2024": 2201,
+   "household_size_2024": 3.23,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 32.1,
+     "age_15_64": 63.5,
+     "age_65_plus": 4.4
+    },
+    "2020": {
+     "age_0_14": 22.7,
+     "age_15_64": 70.8,
+     "age_65_plus": 6.5
+    }
+   },
+   "land_area_km2_computed": 2.3606,
+   "density_per_km2_2024_derived": 3018,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 5.7,
+    "landslide_medium_high": 41.49,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 44,
+    "density_per_km2": 51,
+    "pct_change_2015_2024": 61,
+    "flood100_medium_high_pct": 46,
+    "landslide_medium_high_pct": 31
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600008",
+   "name": "Basak San Nicolas",
+   "population": {
+    "2015": 35422,
+    "2020": 38965,
+    "2024": 37118
+   },
+   "change_2015_2024_pct": 4.79,
+   "change_2020_2024_pct": -4.74,
+   "households_2024": 11778,
+   "household_size_2024": 3.15,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 32.1,
+     "age_15_64": 63.6,
+     "age_65_plus": 4.3
+    },
+    "2020": {
+     "age_0_14": 28.0,
+     "age_15_64": 67.1,
+     "age_65_plus": 4.9
+    }
+   },
+   "land_area_km2_computed": 1.2235,
+   "density_per_km2_2024_derived": 30338,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 5.83,
+    "flood_100yr_medium_high": 13.59,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 8.17
+   },
+   "rank_of_80": {
+    "population_2024": 4,
+    "density_per_km2": 13,
+    "pct_change_2015_2024": 42,
+    "flood100_medium_high_pct": 23,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600010",
+   "name": "Binaliw",
+   "population": {
+    "2015": 3417,
+    "2020": 3493,
+    "2024": 3086
+   },
+   "change_2015_2024_pct": -9.69,
+   "change_2020_2024_pct": -11.65,
+   "households_2024": 811,
+   "household_size_2024": 3.81,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 33.8,
+     "age_15_64": 61.7,
+     "age_65_plus": 4.5
+    },
+    "2020": {
+     "age_0_14": 30.2,
+     "age_15_64": 64.4,
+     "age_65_plus": 5.4
+    }
+   },
+   "land_area_km2_computed": 5.1576,
+   "density_per_km2_2024_derived": 598,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.4,
+    "flood_100yr_medium_high": 6.9,
+    "landslide_medium_high": 67.67,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 63,
+    "density_per_km2": 65,
+    "pct_change_2015_2024": 60,
+    "flood100_medium_high_pct": 35,
+    "landslide_medium_high_pct": 18
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600011",
+   "name": "Bonbon",
+   "population": {
+    "2015": 5632,
+    "2020": 6108,
+    "2024": 7249
+   },
+   "change_2015_2024_pct": 28.71,
+   "change_2020_2024_pct": 18.68,
+   "households_2024": 1866,
+   "household_size_2024": 3.88,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 39.5,
+     "age_15_64": 56.8,
+     "age_65_plus": 3.7
+    },
+    "2020": {
+     "age_0_14": 36.4,
+     "age_15_64": 59.4,
+     "age_65_plus": 4.2
+    }
+   },
+   "land_area_km2_computed": 9.33,
+   "density_per_km2_2024_derived": 777,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 9.41,
+    "landslide_medium_high": 68.75,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 43,
+    "density_per_km2": 61,
+    "pct_change_2015_2024": 11,
+    "flood100_medium_high_pct": 27,
+    "landslide_medium_high_pct": 17
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600013",
+   "name": "Budla-an",
+   "population": {
+    "2015": 5316,
+    "2020": 8756,
+    "2024": 7602
+   },
+   "change_2015_2024_pct": 43.0,
+   "change_2020_2024_pct": -13.18,
+   "households_2024": 1857,
+   "household_size_2024": 4.09,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 36.9,
+     "age_15_64": 60.0,
+     "age_65_plus": 3.1
+    },
+    "2020": {
+     "age_0_14": 33.8,
+     "age_15_64": 62.7,
+     "age_65_plus": 3.5
+    }
+   },
+   "land_area_km2_computed": 5.5253,
+   "density_per_km2_2024_derived": 1376,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 7.07,
+    "landslide_medium_high": 82.95,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 41,
+    "density_per_km2": 57,
+    "pct_change_2015_2024": 3,
+    "flood100_medium_high_pct": 33,
+    "landslide_medium_high_pct": 9
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600014",
+   "name": "Buhisan",
+   "population": {
+    "2015": 14977,
+    "2020": 19088,
+    "2024": 19683
+   },
+   "change_2015_2024_pct": 31.42,
+   "change_2020_2024_pct": 3.12,
+   "households_2024": 4802,
+   "household_size_2024": 4.1,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 37.5,
+     "age_15_64": 59.4,
+     "age_65_plus": 3.1
+    },
+    "2020": {
+     "age_0_14": 33.2,
+     "age_15_64": 63.2,
+     "age_65_plus": 3.6
+    }
+   },
+   "land_area_km2_computed": 7.358,
+   "density_per_km2_2024_derived": 2675,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.01,
+    "flood_100yr_medium_high": 6.88,
+    "landslide_medium_high": 75.82,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 16,
+    "density_per_km2": 52,
+    "pct_change_2015_2024": 10,
+    "flood100_medium_high_pct": 37,
+    "landslide_medium_high_pct": 13
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600015",
+   "name": "Bulacao",
+   "population": {
+    "2015": 30450,
+    "2020": 28675,
+    "2024": 27337
+   },
+   "change_2015_2024_pct": -10.22,
+   "change_2020_2024_pct": -4.67,
+   "households_2024": 8173,
+   "household_size_2024": 3.34,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 33.5,
+     "age_15_64": 62.8,
+     "age_65_plus": 3.7
+    },
+    "2020": {
+     "age_0_14": 30.0,
+     "age_15_64": 65.2,
+     "age_65_plus": 4.8
+    }
+   },
+   "land_area_km2_computed": 4.4557,
+   "density_per_km2_2024_derived": 6135,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 1.42,
+    "flood_100yr_medium_high": 4.66,
+    "landslide_medium_high": 54.78,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 10,
+    "density_per_km2": 45,
+    "pct_change_2015_2024": 64,
+    "flood100_medium_high_pct": 53,
+    "landslide_medium_high_pct": 25
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600016",
+   "name": "Buot-Taup Pardo",
+   "population": {
+    "2015": 2475,
+    "2020": 2927,
+    "2024": 2958
+   },
+   "change_2015_2024_pct": 19.52,
+   "change_2020_2024_pct": 1.06,
+   "households_2024": 669,
+   "household_size_2024": 4.42,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 41.5,
+     "age_15_64": 54.5,
+     "age_65_plus": 4.0
+    },
+    "2020": {
+     "age_0_14": 38.2,
+     "age_15_64": 57.7,
+     "age_65_plus": 4.1
+    }
+   },
+   "land_area_km2_computed": 6.3061,
+   "density_per_km2_2024_derived": 469,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 8.32,
+    "landslide_medium_high": 93.49,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 65,
+    "density_per_km2": 68,
+    "pct_change_2015_2024": 20,
+    "flood100_medium_high_pct": 29,
+    "landslide_medium_high_pct": 2
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600017",
+   "name": "Busay",
+   "population": {
+    "2015": 13048,
+    "2020": 17145,
+    "2024": 16465
+   },
+   "change_2015_2024_pct": 26.19,
+   "change_2020_2024_pct": -3.97,
+   "households_2024": 5334,
+   "household_size_2024": 3.09,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 34.8,
+     "age_15_64": 62.2,
+     "age_65_plus": 3.0
+    },
+    "2020": {
+     "age_0_14": 31.3,
+     "age_15_64": 65.2,
+     "age_65_plus": 3.5
+    }
+   },
+   "land_area_km2_computed": 9.0685,
+   "density_per_km2_2024_derived": 1816,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 3.39,
+    "landslide_medium_high": 83.75,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 20,
+    "density_per_km2": 55,
+    "pct_change_2015_2024": 12,
+    "flood100_medium_high_pct": 64,
+    "landslide_medium_high_pct": 7
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600018",
+   "name": "Calamba",
+   "population": {
+    "2015": 11177,
+    "2020": 9834,
+    "2024": 10517
+   },
+   "change_2015_2024_pct": -5.9,
+   "change_2020_2024_pct": 6.95,
+   "households_2024": 3045,
+   "household_size_2024": 3.45,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 31.3,
+     "age_15_64": 64.7,
+     "age_65_plus": 4.0
+    },
+    "2020": {
+     "age_0_14": 29.2,
+     "age_15_64": 65.0,
+     "age_65_plus": 5.8
+    }
+   },
+   "land_area_km2_computed": 0.461,
+   "density_per_km2_2024_derived": 22813,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 19.53,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 32,
+    "density_per_km2": 19,
+    "pct_change_2015_2024": 55,
+    "flood100_medium_high_pct": 16,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600019",
+   "name": "Cambinocot",
+   "population": {
+    "2015": 3099,
+    "2020": 3424,
+    "2024": 3897
+   },
+   "change_2015_2024_pct": 25.75,
+   "change_2020_2024_pct": 13.81,
+   "households_2024": 1031,
+   "household_size_2024": 3.78,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 36.8,
+     "age_15_64": 58.1,
+     "age_65_plus": 5.1
+    },
+    "2020": {
+     "age_0_14": 33.0,
+     "age_15_64": 61.0,
+     "age_65_plus": 6.0
+    }
+   },
+   "land_area_km2_computed": 5.401,
+   "density_per_km2_2024_derived": 722,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 8.41,
+    "flood_100yr_medium_high": 12.69,
+    "landslide_medium_high": 28.33,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 55,
+    "density_per_km2": 63,
+    "pct_change_2015_2024": 13,
+    "flood100_medium_high_pct": 25,
+    "landslide_medium_high_pct": 36
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600020",
+   "name": "Capitol Site",
+   "population": {
+    "2015": 11307,
+    "2020": 12604,
+    "2024": 11065
+   },
+   "change_2015_2024_pct": -2.14,
+   "change_2020_2024_pct": -12.21,
+   "households_2024": 2769,
+   "household_size_2024": 3.71,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 26.3,
+     "age_15_64": 69.2,
+     "age_65_plus": 4.4
+    },
+    "2020": {
+     "age_0_14": 25.4,
+     "age_15_64": 68.7,
+     "age_65_plus": 5.9
+    }
+   },
+   "land_area_km2_computed": 0.7938,
+   "density_per_km2_2024_derived": 13939,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 7.05,
+    "landslide_medium_high": 3.95,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 30,
+    "density_per_km2": 32,
+    "pct_change_2015_2024": 49,
+    "flood100_medium_high_pct": 34,
+    "landslide_medium_high_pct": 42
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600021",
+   "name": "Carreta",
+   "population": {
+    "2015": 12557,
+    "2020": 11398,
+    "2024": 11313
+   },
+   "change_2015_2024_pct": -9.91,
+   "change_2020_2024_pct": -0.75,
+   "households_2024": 4083,
+   "household_size_2024": 2.75,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 37.3,
+     "age_15_64": 60.4,
+     "age_65_plus": 2.2
+    },
+    "2020": {
+     "age_0_14": 35.2,
+     "age_15_64": 62.6,
+     "age_65_plus": 2.2
+    }
+   },
+   "land_area_km2_computed": 0.9188,
+   "density_per_km2_2024_derived": 12313,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 50.84,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 81.95
+   },
+   "rank_of_80": {
+    "population_2024": 27,
+    "density_per_km2": 36,
+    "pct_change_2015_2024": 62,
+    "flood100_medium_high_pct": 4,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600022",
+   "name": "Central",
+   "population": {
+    "2015": 1213,
+    "2020": 781,
+    "2024": 677
+   },
+   "change_2015_2024_pct": -44.19,
+   "change_2020_2024_pct": -13.32,
+   "households_2024": 451,
+   "household_size_2024": 1.5,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 20.8,
+     "age_15_64": 75.6,
+     "age_65_plus": 3.6
+    },
+    "2020": {
+     "age_0_14": 23.8,
+     "age_15_64": 72.6,
+     "age_65_plus": 3.6
+    }
+   },
+   "land_area_km2_computed": 0.29,
+   "density_per_km2_2024_derived": 2334,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 0.76,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 98.94
+   },
+   "rank_of_80": {
+    "population_2024": 79,
+    "density_per_km2": 54,
+    "pct_change_2015_2024": 80,
+    "flood100_medium_high_pct": 76,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600023",
+   "name": "Cogon Ramos",
+   "population": {
+    "2015": 3339,
+    "2020": 2693,
+    "2024": 9902
+   },
+   "change_2015_2024_pct": 196.56,
+   "change_2020_2024_pct": 267.69,
+   "households_2024": 1975,
+   "household_size_2024": 1.45,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 20.7,
+     "age_15_64": 72.3,
+     "age_65_plus": 7.0
+    },
+    "2020": {
+     "age_0_14": 18.1,
+     "age_15_64": 73.2,
+     "age_65_plus": 8.8
+    }
+   },
+   "land_area_km2_computed": 0.2949,
+   "density_per_km2_2024_derived": 33577,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 1.59,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 35,
+    "density_per_km2": 11,
+    "pct_change_2015_2024": 1,
+    "flood100_medium_high_pct": 74,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": [
+    "population_series_anomaly"
+   ]
+  },
+  {
+   "psgc": "0730600024",
+   "name": "Cogon Pardo",
+   "population": {
+    "2015": 21276,
+    "2020": 23828,
+    "2024": 24298
+   },
+   "change_2015_2024_pct": 14.2,
+   "change_2020_2024_pct": 1.97,
+   "households_2024": 7395,
+   "household_size_2024": 3.29,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 35.3,
+     "age_15_64": 61.2,
+     "age_65_plus": 3.5
+    },
+    "2020": {
+     "age_0_14": 31.9,
+     "age_15_64": 64.5,
+     "age_65_plus": 3.6
+    }
+   },
+   "land_area_km2_computed": 0.8896,
+   "density_per_km2_2024_derived": 27313,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 10.84,
+    "flood_100yr_medium_high": 26.23,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 16.71
+   },
+   "rank_of_80": {
+    "population_2024": 12,
+    "density_per_km2": 15,
+    "pct_change_2015_2024": 30,
+    "flood100_medium_high_pct": 10,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600025",
+   "name": "Day-as",
+   "population": {
+    "2015": 4817,
+    "2020": 3815,
+    "2024": 3794
+   },
+   "change_2015_2024_pct": -21.24,
+   "change_2020_2024_pct": -0.55,
+   "households_2024": 1177,
+   "household_size_2024": 3.06,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 27.2,
+     "age_15_64": 68.1,
+     "age_65_plus": 4.7
+    },
+    "2020": {
+     "age_0_14": 24.7,
+     "age_15_64": 69.8,
+     "age_65_plus": 5.6
+    }
+   },
+   "land_area_km2_computed": 0.106,
+   "density_per_km2_2024_derived": 35792,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 1.01,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 31.05
+   },
+   "rank_of_80": {
+    "population_2024": 56,
+    "density_per_km2": 9,
+    "pct_change_2015_2024": 74,
+    "flood100_medium_high_pct": 75,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600027",
+   "name": "Duljo",
+   "population": {
+    "2015": 17664,
+    "2020": 15851,
+    "2024": 14533
+   },
+   "change_2015_2024_pct": -17.73,
+   "change_2020_2024_pct": -8.31,
+   "households_2024": 4479,
+   "household_size_2024": 3.23,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 34.2,
+     "age_15_64": 61.8,
+     "age_65_plus": 4.0
+    },
+    "2020": {
+     "age_0_14": 30.8,
+     "age_15_64": 64.5,
+     "age_65_plus": 4.8
+    }
+   },
+   "land_area_km2_computed": 0.4034,
+   "density_per_km2_2024_derived": 36026,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 2.96,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 25.79
+   },
+   "rank_of_80": {
+    "population_2024": 21,
+    "density_per_km2": 8,
+    "pct_change_2015_2024": 71,
+    "flood100_medium_high_pct": 67,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600028",
+   "name": "Ermita",
+   "population": {
+    "2015": 8451,
+    "2020": 8541,
+    "2024": 8718
+   },
+   "change_2015_2024_pct": 3.16,
+   "change_2020_2024_pct": 2.07,
+   "households_2024": 2540,
+   "household_size_2024": 3.43,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 37.2,
+     "age_15_64": 60.4,
+     "age_65_plus": 2.4
+    },
+    "2020": {
+     "age_0_14": 35.7,
+     "age_15_64": 61.5,
+     "age_65_plus": 2.8
+    }
+   },
+   "land_area_km2_computed": 2.7816,
+   "density_per_km2_2024_derived": 3134,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 0.61,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 6.84
+   },
+   "rank_of_80": {
+    "population_2024": 37,
+    "density_per_km2": 50,
+    "pct_change_2015_2024": 43,
+    "flood100_medium_high_pct": 77,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600029",
+   "name": "Guadalupe",
+   "population": {
+    "2015": 61238,
+    "2020": 70039,
+    "2024": 70076
+   },
+   "change_2015_2024_pct": 14.43,
+   "change_2020_2024_pct": 0.05,
+   "households_2024": 22350,
+   "household_size_2024": 3.13,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 29.5,
+     "age_15_64": 65.5,
+     "age_65_plus": 4.9
+    },
+    "2020": {
+     "age_0_14": 26.0,
+     "age_15_64": 68.2,
+     "age_65_plus": 5.8
+    }
+   },
+   "land_area_km2_computed": 7.3602,
+   "density_per_km2_2024_derived": 9521,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 6.39,
+    "landslide_medium_high": 31.01,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 1,
+    "density_per_km2": 42,
+    "pct_change_2015_2024": 28,
+    "flood100_medium_high_pct": 42,
+    "landslide_medium_high_pct": 34
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600030",
+   "name": "Guba",
+   "population": {
+    "2015": 4976,
+    "2020": 5732,
+    "2024": 4255
+   },
+   "change_2015_2024_pct": -14.49,
+   "change_2020_2024_pct": -25.77,
+   "households_2024": 1222,
+   "household_size_2024": 3.48,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 36.9,
+     "age_15_64": 58.0,
+     "age_65_plus": 5.1
+    },
+    "2020": {
+     "age_0_14": 32.8,
+     "age_15_64": 62.1,
+     "age_65_plus": 5.1
+    }
+   },
+   "land_area_km2_computed": 10.8152,
+   "density_per_km2_2024_derived": 393,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 1.29,
+    "flood_100yr_medium_high": 2.8,
+    "landslide_medium_high": 42.87,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 53,
+    "density_per_km2": 72,
+    "pct_change_2015_2024": 67,
+    "flood100_medium_high_pct": 69,
+    "landslide_medium_high_pct": 30
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600031",
+   "name": "Hippodromo",
+   "population": {
+    "2015": 9684,
+    "2020": 9574,
+    "2024": 11291
+   },
+   "change_2015_2024_pct": 16.59,
+   "change_2020_2024_pct": 17.93,
+   "households_2024": 3115,
+   "household_size_2024": 3.61,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 28.2,
+     "age_15_64": 66.5,
+     "age_65_plus": 5.3
+    },
+    "2020": {
+     "age_0_14": 25.8,
+     "age_15_64": 68.1,
+     "age_65_plus": 6.1
+    }
+   },
+   "land_area_km2_computed": 0.4304,
+   "density_per_km2_2024_derived": 26234,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 2.32,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 28,
+    "density_per_km2": 16,
+    "pct_change_2015_2024": 26,
+    "flood100_medium_high_pct": 72,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600032",
+   "name": "Inayawan",
+   "population": {
+    "2015": 30707,
+    "2020": 32675,
+    "2024": 34259
+   },
+   "change_2015_2024_pct": 11.57,
+   "change_2020_2024_pct": 4.85,
+   "households_2024": 10936,
+   "household_size_2024": 3.13,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 35.1,
+     "age_15_64": 61.3,
+     "age_65_plus": 3.6
+    },
+    "2020": {
+     "age_0_14": 31.0,
+     "age_15_64": 65.0,
+     "age_65_plus": 3.9
+    }
+   },
+   "land_area_km2_computed": 1.8131,
+   "density_per_km2_2024_derived": 18895,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 10.75,
+    "flood_100yr_medium_high": 22.52,
+    "landslide_medium_high": 0.44,
+    "storm_surge_ssa4_any": 33.59
+   },
+   "rank_of_80": {
+    "population_2024": 6,
+    "density_per_km2": 28,
+    "pct_change_2015_2024": 34,
+    "flood100_medium_high_pct": 14,
+    "landslide_medium_high_pct": 44
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600033",
+   "name": "Kalubihan",
+   "population": {
+    "2015": 866,
+    "2020": 663,
+    "2024": 621
+   },
+   "change_2015_2024_pct": -28.29,
+   "change_2020_2024_pct": -6.33,
+   "households_2024": 238,
+   "household_size_2024": 2.45,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 13.7,
+     "age_15_64": 83.5,
+     "age_65_plus": 2.8
+    },
+    "2020": {
+     "age_0_14": 18.1,
+     "age_15_64": 78.3,
+     "age_65_plus": 3.6
+    }
+   },
+   "land_area_km2_computed": 0.1613,
+   "density_per_km2_2024_derived": 3850,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 3.3,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 29.0
+   },
+   "rank_of_80": {
+    "population_2024": 80,
+    "density_per_km2": 49,
+    "pct_change_2015_2024": 77,
+    "flood100_medium_high_pct": 65,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600034",
+   "name": "Kalunasan",
+   "population": {
+    "2015": 26756,
+    "2020": 28230,
+    "2024": 29458
+   },
+   "change_2015_2024_pct": 10.1,
+   "change_2020_2024_pct": 4.35,
+   "households_2024": 5750,
+   "household_size_2024": 3.96,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 28.7,
+     "age_15_64": 68.4,
+     "age_65_plus": 2.9
+    },
+    "2020": {
+     "age_0_14": 28.6,
+     "age_15_64": 67.6,
+     "age_65_plus": 3.8
+    }
+   },
+   "land_area_km2_computed": 1.4193,
+   "density_per_km2_2024_derived": 20755,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 8.17,
+    "landslide_medium_high": 51.29,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 7,
+    "density_per_km2": 22,
+    "pct_change_2015_2024": 36,
+    "flood100_medium_high_pct": 30,
+    "landslide_medium_high_pct": 26
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600035",
+   "name": "Kamagayan",
+   "population": {
+    "2015": 2170,
+    "2020": 2004,
+    "2024": 1891
+   },
+   "change_2015_2024_pct": -12.86,
+   "change_2020_2024_pct": -5.64,
+   "households_2024": 825,
+   "household_size_2024": 2.28,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 22.0,
+     "age_15_64": 73.9,
+     "age_65_plus": 4.1
+    },
+    "2020": {
+     "age_0_14": 28.7,
+     "age_15_64": 66.9,
+     "age_65_plus": 4.4
+    }
+   },
+   "land_area_km2_computed": 0.117,
+   "density_per_km2_2024_derived": 16162,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 6.52,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 16.36
+   },
+   "rank_of_80": {
+    "population_2024": 75,
+    "density_per_km2": 30,
+    "pct_change_2015_2024": 66,
+    "flood100_medium_high_pct": 41,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600036",
+   "name": "Camputhaw",
+   "population": {
+    "2015": 20030,
+    "2020": 17664,
+    "2024": 23899
+   },
+   "change_2015_2024_pct": 19.32,
+   "change_2020_2024_pct": 35.3,
+   "households_2024": 10193,
+   "household_size_2024": 2.34,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 28.1,
+     "age_15_64": 66.6,
+     "age_65_plus": 5.3
+    },
+    "2020": {
+     "age_0_14": 23.8,
+     "age_15_64": 70.0,
+     "age_65_plus": 6.2
+    }
+   },
+   "land_area_km2_computed": 1.2148,
+   "density_per_km2_2024_derived": 19673,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 13.96,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 13,
+    "density_per_km2": 25,
+    "pct_change_2015_2024": 21,
+    "flood100_medium_high_pct": 22,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600037",
+   "name": "Kasambagan",
+   "population": {
+    "2015": 8428,
+    "2020": 7967,
+    "2024": 10128
+   },
+   "change_2015_2024_pct": 20.17,
+   "change_2020_2024_pct": 27.12,
+   "households_2024": 3682,
+   "household_size_2024": 2.74,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 26.3,
+     "age_15_64": 67.6,
+     "age_65_plus": 6.1
+    },
+    "2020": {
+     "age_0_14": 23.2,
+     "age_15_64": 68.8,
+     "age_65_plus": 7.9
+    }
+   },
+   "land_area_km2_computed": 1.8316,
+   "density_per_km2_2024_derived": 5530,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 10.18,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 33,
+    "density_per_km2": 47,
+    "pct_change_2015_2024": 19,
+    "flood100_medium_high_pct": 26,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600038",
+   "name": "Kinasang-an Pardo",
+   "population": {
+    "2015": 15185,
+    "2020": 18756,
+    "2024": 17954
+   },
+   "change_2015_2024_pct": 18.24,
+   "change_2020_2024_pct": -4.28,
+   "households_2024": 5515,
+   "household_size_2024": 3.26,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 34.7,
+     "age_15_64": 61.5,
+     "age_65_plus": 3.8
+    },
+    "2020": {
+     "age_0_14": 30.7,
+     "age_15_64": 65.2,
+     "age_65_plus": 4.1
+    }
+   },
+   "land_area_km2_computed": 1.5085,
+   "density_per_km2_2024_derived": 11902,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 2.89,
+    "flood_100yr_medium_high": 4.2,
+    "landslide_medium_high": 47.66,
+    "storm_surge_ssa4_any": 0.6
+   },
+   "rank_of_80": {
+    "population_2024": 19,
+    "density_per_km2": 37,
+    "pct_change_2015_2024": 24,
+    "flood100_medium_high_pct": 56,
+    "landslide_medium_high_pct": 28
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600040",
+   "name": "Labangon",
+   "population": {
+    "2015": 33477,
+    "2020": 32825,
+    "2024": 36373
+   },
+   "change_2015_2024_pct": 8.65,
+   "change_2020_2024_pct": 10.81,
+   "households_2024": 11723,
+   "household_size_2024": 3.09,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 30.6,
+     "age_15_64": 65.0,
+     "age_65_plus": 4.4
+    },
+    "2020": {
+     "age_0_14": 27.8,
+     "age_15_64": 66.8,
+     "age_65_plus": 5.4
+    }
+   },
+   "land_area_km2_computed": 1.1214,
+   "density_per_km2_2024_derived": 32435,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 16.34,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 5,
+    "density_per_km2": 12,
+    "pct_change_2015_2024": 38,
+    "flood100_medium_high_pct": 19,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600041",
+   "name": "Lahug",
+   "population": {
+    "2015": 38584,
+    "2020": 45853,
+    "2024": 46002
+   },
+   "change_2015_2024_pct": 19.23,
+   "change_2020_2024_pct": 0.32,
+   "households_2024": 13879,
+   "household_size_2024": 3.28,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 30.3,
+     "age_15_64": 65.6,
+     "age_65_plus": 4.2
+    },
+    "2020": {
+     "age_0_14": 26.4,
+     "age_15_64": 68.5,
+     "age_65_plus": 5.1
+    }
+   },
+   "land_area_km2_computed": 4.2369,
+   "density_per_km2_2024_derived": 10857,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 6.38,
+    "landslide_medium_high": 16.81,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 3,
+    "density_per_km2": 38,
+    "pct_change_2015_2024": 22,
+    "flood100_medium_high_pct": 43,
+    "landslide_medium_high_pct": 40
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600042",
+   "name": "Lorega",
+   "population": {
+    "2015": 11873,
+    "2020": 12273,
+    "2024": 10025
+   },
+   "change_2015_2024_pct": -15.56,
+   "change_2020_2024_pct": -18.32,
+   "households_2024": 2491,
+   "household_size_2024": 4.02,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 32.2,
+     "age_15_64": 64.1,
+     "age_65_plus": 3.7
+    },
+    "2020": {
+     "age_0_14": 30.4,
+     "age_15_64": 65.1,
+     "age_65_plus": 4.5
+    }
+   },
+   "land_area_km2_computed": 0.1995,
+   "density_per_km2_2024_derived": 50251,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 43.89,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 34,
+    "density_per_km2": 3,
+    "pct_change_2015_2024": 68,
+    "flood100_medium_high_pct": 5,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600043",
+   "name": "Lusaran",
+   "population": {
+    "2015": 2931,
+    "2020": 2595,
+    "2024": 2670
+   },
+   "change_2015_2024_pct": -8.9,
+   "change_2020_2024_pct": 2.89,
+   "households_2024": 878,
+   "household_size_2024": 3.04,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 38.3,
+     "age_15_64": 58.3,
+     "age_65_plus": 3.4
+    },
+    "2020": {
+     "age_0_14": 34.1,
+     "age_15_64": 61.6,
+     "age_65_plus": 4.3
+    }
+   },
+   "land_area_km2_computed": 11.1996,
+   "density_per_km2_2024_derived": 238,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.26,
+    "flood_100yr_medium_high": 6.58,
+    "landslide_medium_high": 73.51,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 68,
+    "density_per_km2": 76,
+    "pct_change_2015_2024": 58,
+    "flood100_medium_high_pct": 40,
+    "landslide_medium_high_pct": 14
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600044",
+   "name": "Luz",
+   "population": {
+    "2015": 18313,
+    "2020": 16175,
+    "2024": 13745
+   },
+   "change_2015_2024_pct": -24.94,
+   "change_2020_2024_pct": -15.02,
+   "households_2024": 4331,
+   "household_size_2024": 3.13,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 30.9,
+     "age_15_64": 65.4,
+     "age_65_plus": 3.7
+    },
+    "2020": {
+     "age_0_14": 27.6,
+     "age_15_64": 67.8,
+     "age_65_plus": 4.6
+    }
+   },
+   "land_area_km2_computed": 0.5599,
+   "density_per_km2_2024_derived": 24549,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 0.0,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 22,
+    "density_per_km2": 17,
+    "pct_change_2015_2024": 76,
+    "flood100_medium_high_pct": 79,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600045",
+   "name": "Mabini",
+   "population": {
+    "2015": 1909,
+    "2020": 2307,
+    "2024": 3036
+   },
+   "change_2015_2024_pct": 59.04,
+   "change_2020_2024_pct": 31.6,
+   "households_2024": 732,
+   "household_size_2024": 4.15,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 37.0,
+     "age_15_64": 58.6,
+     "age_65_plus": 4.3
+    },
+    "2020": {
+     "age_0_14": 33.2,
+     "age_15_64": 62.0,
+     "age_65_plus": 4.9
+    }
+   },
+   "land_area_km2_computed": 5.608,
+   "density_per_km2_2024_derived": 541,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 2.03,
+    "flood_100yr_medium_high": 2.72,
+    "landslide_medium_high": 56.12,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 64,
+    "density_per_km2": 67,
+    "pct_change_2015_2024": 2,
+    "flood100_medium_high_pct": 70,
+    "landslide_medium_high_pct": 24
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600046",
+   "name": "Mabolo",
+   "population": {
+    "2015": 22008,
+    "2020": 21616,
+    "2024": 18339
+   },
+   "change_2015_2024_pct": -16.67,
+   "change_2020_2024_pct": -15.16,
+   "households_2024": 6243,
+   "household_size_2024": 2.94,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 28.0,
+     "age_15_64": 66.9,
+     "age_65_plus": 5.2
+    },
+    "2020": {
+     "age_0_14": 24.2,
+     "age_15_64": 69.8,
+     "age_65_plus": 5.9
+    }
+   },
+   "land_area_km2_computed": 1.9181,
+   "density_per_km2_2024_derived": 9561,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 7.1,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 24.46
+   },
+   "rank_of_80": {
+    "population_2024": 18,
+    "density_per_km2": 41,
+    "pct_change_2015_2024": 69,
+    "flood100_medium_high_pct": 32,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600048",
+   "name": "Malubog",
+   "population": {
+    "2015": 2568,
+    "2020": 3316,
+    "2024": 3389
+   },
+   "change_2015_2024_pct": 31.97,
+   "change_2020_2024_pct": 2.2,
+   "households_2024": 804,
+   "household_size_2024": 4.22,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 36.8,
+     "age_15_64": 60.0,
+     "age_65_plus": 3.2
+    },
+    "2020": {
+     "age_0_14": 33.6,
+     "age_15_64": 62.3,
+     "age_65_plus": 4.0
+    }
+   },
+   "land_area_km2_computed": 8.5508,
+   "density_per_km2_2024_derived": 396,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 4.71,
+    "landslide_medium_high": 61.77,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 59,
+    "density_per_km2": 71,
+    "pct_change_2015_2024": 9,
+    "flood100_medium_high_pct": 51,
+    "landslide_medium_high_pct": 21
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600049",
+   "name": "Mambaling",
+   "population": {
+    "2015": 32564,
+    "2020": 30459,
+    "2024": 26584
+   },
+   "change_2015_2024_pct": -18.36,
+   "change_2020_2024_pct": -12.72,
+   "households_2024": 8380,
+   "household_size_2024": 3.12,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 34.6,
+     "age_15_64": 62.0,
+     "age_65_plus": 3.4
+    },
+    "2020": {
+     "age_0_14": 33.7,
+     "age_15_64": 62.4,
+     "age_65_plus": 3.9
+    }
+   },
+   "land_area_km2_computed": 0.6491,
+   "density_per_km2_2024_derived": 40955,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 54.54,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 37.91
+   },
+   "rank_of_80": {
+    "population_2024": 11,
+    "density_per_km2": 5,
+    "pct_change_2015_2024": 72,
+    "flood100_medium_high_pct": 3,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600050",
+   "name": "Pahina Central",
+   "population": {
+    "2015": 5258,
+    "2020": 5639,
+    "2024": 5320
+   },
+   "change_2015_2024_pct": 1.18,
+   "change_2020_2024_pct": -5.66,
+   "households_2024": 1825,
+   "household_size_2024": 2.91,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 27.9,
+     "age_15_64": 68.2,
+     "age_65_plus": 3.9
+    },
+    "2020": {
+     "age_0_14": 25.5,
+     "age_15_64": 70.2,
+     "age_65_plus": 4.3
+    }
+   },
+   "land_area_km2_computed": 0.2575,
+   "density_per_km2_2024_derived": 20660,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 4.48,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 6.27
+   },
+   "rank_of_80": {
+    "population_2024": 48,
+    "density_per_km2": 23,
+    "pct_change_2015_2024": 46,
+    "flood100_medium_high_pct": 55,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600051",
+   "name": "Pahina San Nicolas",
+   "population": {
+    "2015": 3196,
+    "2020": 2743,
+    "2024": 2661
+   },
+   "change_2015_2024_pct": -16.74,
+   "change_2020_2024_pct": -2.99,
+   "households_2024": 919,
+   "household_size_2024": 2.9,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 26.0,
+     "age_15_64": 69.3,
+     "age_65_plus": 4.7
+    },
+    "2020": {
+     "age_0_14": 23.8,
+     "age_15_64": 70.3,
+     "age_65_plus": 5.9
+    }
+   },
+   "land_area_km2_computed": 0.0754,
+   "density_per_km2_2024_derived": 35292,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 31.86,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 12.97
+   },
+   "rank_of_80": {
+    "population_2024": 69,
+    "density_per_km2": 10,
+    "pct_change_2015_2024": 70,
+    "flood100_medium_high_pct": 8,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600052",
+   "name": "Pamutan",
+   "population": {
+    "2015": 1862,
+    "2020": 1773,
+    "2024": 2111
+   },
+   "change_2015_2024_pct": 13.37,
+   "change_2020_2024_pct": 19.06,
+   "households_2024": 508,
+   "household_size_2024": 4.15,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 38.9,
+     "age_15_64": 57.6,
+     "age_65_plus": 3.5
+    },
+    "2020": {
+     "age_0_14": 33.9,
+     "age_15_64": 61.9,
+     "age_65_plus": 4.2
+    }
+   },
+   "land_area_km2_computed": 11.3684,
+   "density_per_km2_2024_derived": 186,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 2.19,
+    "landslide_medium_high": 93.73,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 74,
+    "density_per_km2": 78,
+    "pct_change_2015_2024": 31,
+    "flood100_medium_high_pct": 73,
+    "landslide_medium_high_pct": 1
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600053",
+   "name": "Pardo",
+   "population": {
+    "2015": 12596,
+    "2020": 12016,
+    "2024": 12217
+   },
+   "change_2015_2024_pct": -3.01,
+   "change_2020_2024_pct": 1.67,
+   "households_2024": 3917,
+   "household_size_2024": 3.12,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 31.9,
+     "age_15_64": 63.7,
+     "age_65_plus": 4.4
+    },
+    "2020": {
+     "age_0_14": 29.0,
+     "age_15_64": 65.7,
+     "age_65_plus": 5.4
+    }
+   },
+   "land_area_km2_computed": 2.0335,
+   "density_per_km2_2024_derived": 6008,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 3.59,
+    "flood_100yr_medium_high": 4.68,
+    "landslide_medium_high": 65.39,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 26,
+    "density_per_km2": 46,
+    "pct_change_2015_2024": 51,
+    "flood100_medium_high_pct": 52,
+    "landslide_medium_high_pct": 20
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600054",
+   "name": "Pari-an",
+   "population": {
+    "2015": 1574,
+    "2020": 1058,
+    "2024": 1426
+   },
+   "change_2015_2024_pct": -9.4,
+   "change_2020_2024_pct": 34.78,
+   "households_2024": 873,
+   "household_size_2024": 1.61,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 14.9,
+     "age_15_64": 81.1,
+     "age_65_plus": 3.9
+    },
+    "2020": {
+     "age_0_14": 13.0,
+     "age_15_64": 81.2,
+     "age_65_plus": 5.8
+    }
+   },
+   "land_area_km2_computed": 0.0973,
+   "density_per_km2_2024_derived": 14656,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 6.89,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 98.44
+   },
+   "rank_of_80": {
+    "population_2024": 78,
+    "density_per_km2": 31,
+    "pct_change_2015_2024": 59,
+    "flood100_medium_high_pct": 36,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600055",
+   "name": "Paril",
+   "population": {
+    "2015": 1479,
+    "2020": 1847,
+    "2024": 1810
+   },
+   "change_2015_2024_pct": 22.38,
+   "change_2020_2024_pct": -2.0,
+   "households_2024": 458,
+   "household_size_2024": 3.95,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 38.1,
+     "age_15_64": 55.8,
+     "age_65_plus": 6.0
+    },
+    "2020": {
+     "age_0_14": 33.9,
+     "age_15_64": 60.4,
+     "age_65_plus": 5.7
+    }
+   },
+   "land_area_km2_computed": 3.2215,
+   "density_per_km2_2024_derived": 562,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 17.47,
+    "flood_100yr_medium_high": 17.76,
+    "landslide_medium_high": 39.45,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 76,
+    "density_per_km2": 66,
+    "pct_change_2015_2024": 15,
+    "flood100_medium_high_pct": 18,
+    "landslide_medium_high_pct": 32
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600056",
+   "name": "Pasil",
+   "population": {
+    "2015": 8593,
+    "2020": 8395,
+    "2024": 8591
+   },
+   "change_2015_2024_pct": -0.02,
+   "change_2020_2024_pct": 2.33,
+   "households_2024": 2507,
+   "household_size_2024": 3.43,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 33.2,
+     "age_15_64": 62.6,
+     "age_65_plus": 4.2
+    },
+    "2020": {
+     "age_0_14": 31.0,
+     "age_15_64": 64.2,
+     "age_65_plus": 4.8
+    }
+   },
+   "land_area_km2_computed": 0.0877,
+   "density_per_km2_2024_derived": 97959,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 62.05,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 90.31
+   },
+   "rank_of_80": {
+    "population_2024": 38,
+    "density_per_km2": 2,
+    "pct_change_2015_2024": 48,
+    "flood100_medium_high_pct": 2,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600057",
+   "name": "Pit-os",
+   "population": {
+    "2015": 6244,
+    "2020": 7752,
+    "2024": 6685
+   },
+   "change_2015_2024_pct": 7.06,
+   "change_2020_2024_pct": -13.76,
+   "households_2024": 1951,
+   "household_size_2024": 3.43,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 32.7,
+     "age_15_64": 63.3,
+     "age_65_plus": 4.0
+    },
+    "2020": {
+     "age_0_14": 27.5,
+     "age_15_64": 67.5,
+     "age_65_plus": 4.9
+    }
+   },
+   "land_area_km2_computed": 1.6527,
+   "density_per_km2_2024_derived": 4045,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 23.61,
+    "landslide_medium_high": 31.56,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 46,
+    "density_per_km2": 48,
+    "pct_change_2015_2024": 40,
+    "flood100_medium_high_pct": 12,
+    "landslide_medium_high_pct": 33
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600059",
+   "name": "Pulangbato",
+   "population": {
+    "2015": 5988,
+    "2020": 8037,
+    "2024": 8310
+   },
+   "change_2015_2024_pct": 38.78,
+   "change_2020_2024_pct": 3.4,
+   "households_2024": 2231,
+   "household_size_2024": 3.71,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 35.1,
+     "age_15_64": 61.0,
+     "age_65_plus": 3.9
+    },
+    "2020": {
+     "age_0_14": 30.2,
+     "age_15_64": 66.0,
+     "age_65_plus": 3.9
+    }
+   },
+   "land_area_km2_computed": 5.2314,
+   "density_per_km2_2024_derived": 1588,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 15.7,
+    "landslide_medium_high": 60.64,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 39,
+    "density_per_km2": 56,
+    "pct_change_2015_2024": 5,
+    "flood100_medium_high_pct": 21,
+    "landslide_medium_high_pct": 22
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600060",
+   "name": "Pung-ol-Sibugay",
+   "population": {
+    "2015": 2556,
+    "2020": 2333,
+    "2024": 2876
+   },
+   "change_2015_2024_pct": 12.52,
+   "change_2020_2024_pct": 23.27,
+   "households_2024": 910,
+   "household_size_2024": 3.16,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 38.5,
+     "age_15_64": 58.1,
+     "age_65_plus": 3.4
+    },
+    "2020": {
+     "age_0_14": 35.3,
+     "age_15_64": 60.4,
+     "age_65_plus": 4.3
+    }
+   },
+   "land_area_km2_computed": 14.6077,
+   "density_per_km2_2024_derived": 197,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.11,
+    "flood_100yr_medium_high": 4.5,
+    "landslide_medium_high": 82.2,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 66,
+    "density_per_km2": 77,
+    "pct_change_2015_2024": 32,
+    "flood100_medium_high_pct": 54,
+    "landslide_medium_high_pct": 10
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600062",
+   "name": "Punta Princesa",
+   "population": {
+    "2015": 22369,
+    "2020": 22658,
+    "2024": 23708
+   },
+   "change_2015_2024_pct": 5.99,
+   "change_2020_2024_pct": 4.63,
+   "households_2024": 8208,
+   "household_size_2024": 2.89,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 27.8,
+     "age_15_64": 66.2,
+     "age_65_plus": 6.1
+    },
+    "2020": {
+     "age_0_14": 24.3,
+     "age_15_64": 69.0,
+     "age_65_plus": 6.6
+    }
+   },
+   "land_area_km2_computed": 1.2762,
+   "density_per_km2_2024_derived": 18577,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 22.55,
+    "landslide_medium_high": 0.73,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 15,
+    "density_per_km2": 29,
+    "pct_change_2015_2024": 41,
+    "flood100_medium_high_pct": 13,
+    "landslide_medium_high_pct": 43
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600063",
+   "name": "Quiot Pardo",
+   "population": {
+    "2015": 24200,
+    "2020": 27984,
+    "2024": 29085
+   },
+   "change_2015_2024_pct": 20.19,
+   "change_2020_2024_pct": 3.93,
+   "households_2024": 9783,
+   "household_size_2024": 2.97,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 34.1,
+     "age_15_64": 62.6,
+     "age_65_plus": 3.2
+    },
+    "2020": {
+     "age_0_14": 31.4,
+     "age_15_64": 65.1,
+     "age_65_plus": 3.6
+    }
+   },
+   "land_area_km2_computed": 0.7609,
+   "density_per_km2_2024_derived": 38224,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 1.32,
+    "flood_100yr_medium_high": 2.59,
+    "landslide_medium_high": 21.59,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 8,
+    "density_per_km2": 6,
+    "pct_change_2015_2024": 18,
+    "flood100_medium_high_pct": 71,
+    "landslide_medium_high_pct": 38
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600064",
+   "name": "Sambag I",
+   "population": {
+    "2015": 13434,
+    "2020": 11526,
+    "2024": 12365
+   },
+   "change_2015_2024_pct": -7.96,
+   "change_2020_2024_pct": 7.28,
+   "households_2024": 5735,
+   "household_size_2024": 2.06,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 22.4,
+     "age_15_64": 72.5,
+     "age_65_plus": 5.1
+    },
+    "2020": {
+     "age_0_14": 22.9,
+     "age_15_64": 70.2,
+     "age_65_plus": 7.0
+    }
+   },
+   "land_area_km2_computed": 0.516,
+   "density_per_km2_2024_derived": 23963,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 3.8,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 25,
+    "density_per_km2": 18,
+    "pct_change_2015_2024": 56,
+    "flood100_medium_high_pct": 61,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600065",
+   "name": "Sambag II",
+   "population": {
+    "2015": 11223,
+    "2020": 12173,
+    "2024": 12534
+   },
+   "change_2015_2024_pct": 11.68,
+   "change_2020_2024_pct": 2.97,
+   "households_2024": 5450,
+   "household_size_2024": 2.24,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 30.5,
+     "age_15_64": 65.3,
+     "age_65_plus": 4.1
+    },
+    "2020": {
+     "age_0_14": 27.2,
+     "age_15_64": 68.3,
+     "age_65_plus": 4.5
+    }
+   },
+   "land_area_km2_computed": 0.4472,
+   "density_per_km2_2024_derived": 28028,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 5.04,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 24,
+    "density_per_km2": 14,
+    "pct_change_2015_2024": 33,
+    "flood100_medium_high_pct": 49,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600066",
+   "name": "San Antonio",
+   "population": {
+    "2015": 1928,
+    "2020": 2060,
+    "2024": 2567
+   },
+   "change_2015_2024_pct": 33.14,
+   "change_2020_2024_pct": 24.61,
+   "households_2024": 1618,
+   "household_size_2024": 1.59,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 17.3,
+     "age_15_64": 77.6,
+     "age_65_plus": 5.1
+    },
+    "2020": {
+     "age_0_14": 16.4,
+     "age_15_64": 77.3,
+     "age_65_plus": 6.3
+    }
+   },
+   "land_area_km2_computed": 0.1283,
+   "density_per_km2_2024_derived": 20008,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 0.0,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 71,
+    "density_per_km2": 24,
+    "pct_change_2015_2024": 7,
+    "flood100_medium_high_pct": 79,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600067",
+   "name": "San Jose",
+   "population": {
+    "2015": 6870,
+    "2020": 8027,
+    "2024": 7412
+   },
+   "change_2015_2024_pct": 7.89,
+   "change_2020_2024_pct": -7.66,
+   "households_2024": 1838,
+   "household_size_2024": 4.01,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 34.8,
+     "age_15_64": 62.2,
+     "age_65_plus": 2.9
+    },
+    "2020": {
+     "age_0_14": 31.5,
+     "age_15_64": 64.9,
+     "age_65_plus": 3.6
+    }
+   },
+   "land_area_km2_computed": 2.8678,
+   "density_per_km2_2024_derived": 2585,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 7.28,
+    "landslide_medium_high": 72.01,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 42,
+    "density_per_km2": 53,
+    "pct_change_2015_2024": 39,
+    "flood100_medium_high_pct": 31,
+    "landslide_medium_high_pct": 15
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600068",
+   "name": "San Nicolas Central",
+   "population": {
+    "2015": 6694,
+    "2020": 5327,
+    "2024": 3790
+   },
+   "change_2015_2024_pct": -43.38,
+   "change_2020_2024_pct": -28.85,
+   "households_2024": 1172,
+   "household_size_2024": 3.23,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 27.7,
+     "age_15_64": 67.0,
+     "age_65_plus": 5.3
+    },
+    "2020": {
+     "age_0_14": 26.5,
+     "age_15_64": 67.4,
+     "age_65_plus": 6.1
+    }
+   },
+   "land_area_km2_computed": 0.2809,
+   "density_per_km2_2024_derived": 13492,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 20.71,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 57,
+    "density_per_km2": 34,
+    "pct_change_2015_2024": 79,
+    "flood100_medium_high_pct": 15,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600069",
+   "name": "San Roque",
+   "population": {
+    "2015": 4444,
+    "2020": 3617,
+    "2024": 4079
+   },
+   "change_2015_2024_pct": -8.21,
+   "change_2020_2024_pct": 12.77,
+   "households_2024": 1356,
+   "household_size_2024": 2.77,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 29.0,
+     "age_15_64": 66.6,
+     "age_65_plus": 4.4
+    },
+    "2020": {
+     "age_0_14": 31.6,
+     "age_15_64": 64.6,
+     "age_65_plus": 3.8
+    }
+   },
+   "land_area_km2_computed": 0.4253,
+   "density_per_km2_2024_derived": 9591,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 67.08,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 99.91
+   },
+   "rank_of_80": {
+    "population_2024": 54,
+    "density_per_km2": 40,
+    "pct_change_2015_2024": 57,
+    "flood100_medium_high_pct": 1,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600070",
+   "name": "Santa Cruz",
+   "population": {
+    "2015": 2316,
+    "2020": 2105,
+    "2024": 3183
+   },
+   "change_2015_2024_pct": 37.44,
+   "change_2020_2024_pct": 51.21,
+   "households_2024": 1604,
+   "household_size_2024": 1.71,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 15.2,
+     "age_15_64": 80.5,
+     "age_65_plus": 4.3
+    },
+    "2020": {
+     "age_0_14": 18.3,
+     "age_15_64": 74.1,
+     "age_65_plus": 7.6
+    }
+   },
+   "land_area_km2_computed": 0.2289,
+   "density_per_km2_2024_derived": 13906,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 0.39,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 61,
+    "density_per_km2": 33,
+    "pct_change_2015_2024": 6,
+    "flood100_medium_high_pct": 78,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600071",
+   "name": "Sawang Calero",
+   "population": {
+    "2015": 8259,
+    "2020": 7676,
+    "2024": 7895
+   },
+   "change_2015_2024_pct": -4.41,
+   "change_2020_2024_pct": 2.85,
+   "households_2024": 2061,
+   "household_size_2024": 3.83,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 37.1,
+     "age_15_64": 59.4,
+     "age_65_plus": 3.6
+    },
+    "2020": {
+     "age_0_14": 33.8,
+     "age_15_64": 62.5,
+     "age_65_plus": 3.8
+    }
+   },
+   "land_area_km2_computed": 0.2125,
+   "density_per_km2_2024_derived": 37153,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 6.81,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 58.54
+   },
+   "rank_of_80": {
+    "population_2024": 40,
+    "density_per_km2": 7,
+    "pct_change_2015_2024": 54,
+    "flood100_medium_high_pct": 38,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600073",
+   "name": "Sinsin",
+   "population": {
+    "2015": 2161,
+    "2020": 2578,
+    "2024": 2854
+   },
+   "change_2015_2024_pct": 32.07,
+   "change_2020_2024_pct": 10.71,
+   "households_2024": 778,
+   "household_size_2024": 3.67,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 37.2,
+     "age_15_64": 59.0,
+     "age_65_plus": 3.8
+    },
+    "2020": {
+     "age_0_14": 33.2,
+     "age_15_64": 61.9,
+     "age_65_plus": 4.8
+    }
+   },
+   "land_area_km2_computed": 8.117,
+   "density_per_km2_2024_derived": 352,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 3.7,
+    "landslide_medium_high": 86.6,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 67,
+    "density_per_km2": 73,
+    "pct_change_2015_2024": 8,
+    "flood100_medium_high_pct": 62,
+    "landslide_medium_high_pct": 5
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600074",
+   "name": "Sirao",
+   "population": {
+    "2015": 3456,
+    "2020": 3647,
+    "2024": 3509
+   },
+   "change_2015_2024_pct": 1.53,
+   "change_2020_2024_pct": -3.78,
+   "households_2024": 919,
+   "household_size_2024": 3.82,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 37.1,
+     "age_15_64": 57.7,
+     "age_65_plus": 5.2
+    },
+    "2020": {
+     "age_0_14": 31.6,
+     "age_15_64": 62.8,
+     "age_65_plus": 5.5
+    }
+   },
+   "land_area_km2_computed": 7.7001,
+   "density_per_km2_2024_derived": 456,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.42,
+    "flood_100yr_medium_high": 3.5,
+    "landslide_medium_high": 48.27,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 58,
+    "density_per_km2": 69,
+    "pct_change_2015_2024": 45,
+    "flood100_medium_high_pct": 63,
+    "landslide_medium_high_pct": 27
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600075",
+   "name": "Suba Pob.",
+   "population": {
+    "2015": 11026,
+    "2020": 10606,
+    "2024": 10745
+   },
+   "change_2015_2024_pct": -2.55,
+   "change_2020_2024_pct": 1.31,
+   "households_2024": 2918,
+   "household_size_2024": 3.68,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 36.5,
+     "age_15_64": 60.4,
+     "age_65_plus": 3.1
+    },
+    "2020": {
+     "age_0_14": 32.7,
+     "age_15_64": 63.7,
+     "age_65_plus": 3.6
+    }
+   },
+   "land_area_km2_computed": 0.0938,
+   "density_per_km2_2024_derived": 114552,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 12.71,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 76.6
+   },
+   "rank_of_80": {
+    "population_2024": 31,
+    "density_per_km2": 1,
+    "pct_change_2015_2024": 50,
+    "flood100_medium_high_pct": 24,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600076",
+   "name": "Sudlon I",
+   "population": {
+    "2015": 2777,
+    "2020": 3273,
+    "2024": 3292
+   },
+   "change_2015_2024_pct": 18.55,
+   "change_2020_2024_pct": 0.58,
+   "households_2024": 829,
+   "household_size_2024": 3.97,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 40.9,
+     "age_15_64": 55.0,
+     "age_65_plus": 4.1
+    },
+    "2020": {
+     "age_0_14": 39.0,
+     "age_15_64": 56.7,
+     "age_65_plus": 4.3
+    }
+   },
+   "land_area_km2_computed": 3.2042,
+   "density_per_km2_2024_derived": 1027,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 2.95,
+    "landslide_medium_high": 82.14,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 60,
+    "density_per_km2": 59,
+    "pct_change_2015_2024": 23,
+    "flood100_medium_high_pct": 68,
+    "landslide_medium_high_pct": 11
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600077",
+   "name": "Sapangdaku",
+   "population": {
+    "2015": 7594,
+    "2020": 8214,
+    "2024": 8809
+   },
+   "change_2015_2024_pct": 16.0,
+   "change_2020_2024_pct": 7.24,
+   "households_2024": 2533,
+   "household_size_2024": 3.47,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 38.3,
+     "age_15_64": 58.3,
+     "age_65_plus": 3.4
+    },
+    "2020": {
+     "age_0_14": 32.8,
+     "age_15_64": 62.9,
+     "age_65_plus": 4.3
+    }
+   },
+   "land_area_km2_computed": 8.389,
+   "density_per_km2_2024_derived": 1050,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 5.67,
+    "landslide_medium_high": 92.54,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 36,
+    "density_per_km2": 58,
+    "pct_change_2015_2024": 27,
+    "flood100_medium_high_pct": 47,
+    "landslide_medium_high_pct": 3
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600078",
+   "name": "T. Padilla",
+   "population": {
+    "2015": 7646,
+    "2020": 6719,
+    "2024": 6831
+   },
+   "change_2015_2024_pct": -10.66,
+   "change_2020_2024_pct": 1.67,
+   "households_2024": 1833,
+   "household_size_2024": 3.73,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 32.5,
+     "age_15_64": 63.7,
+     "age_65_plus": 3.7
+    },
+    "2020": {
+     "age_0_14": 28.7,
+     "age_15_64": 66.3,
+     "age_65_plus": 4.9
+    }
+   },
+   "land_area_km2_computed": 0.165,
+   "density_per_km2_2024_derived": 41400,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 5.8,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 31.64
+   },
+   "rank_of_80": {
+    "population_2024": 45,
+    "density_per_km2": 4,
+    "pct_change_2015_2024": 65,
+    "flood100_medium_high_pct": 44,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600079",
+   "name": "Tabunan",
+   "population": {
+    "2015": 2138,
+    "2020": 2270,
+    "2024": 2360
+   },
+   "change_2015_2024_pct": 10.38,
+   "change_2020_2024_pct": 3.96,
+   "households_2024": 693,
+   "household_size_2024": 3.41,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 38.3,
+     "age_15_64": 58.0,
+     "age_65_plus": 3.8
+    },
+    "2020": {
+     "age_0_14": 36.0,
+     "age_15_64": 59.8,
+     "age_65_plus": 4.1
+    }
+   },
+   "land_area_km2_computed": 15.852,
+   "density_per_km2_2024_derived": 149,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 3.93,
+    "landslide_medium_high": 86.2,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 73,
+    "density_per_km2": 80,
+    "pct_change_2015_2024": 35,
+    "flood100_medium_high_pct": 59,
+    "landslide_medium_high_pct": 6
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600080",
+   "name": "Tagbao",
+   "population": {
+    "2015": 1767,
+    "2020": 1744,
+    "2024": 1809
+   },
+   "change_2015_2024_pct": 2.38,
+   "change_2020_2024_pct": 3.73,
+   "households_2024": 517,
+   "household_size_2024": 3.5,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 39.8,
+     "age_15_64": 56.1,
+     "age_65_plus": 4.0
+    },
+    "2020": {
+     "age_0_14": 31.9,
+     "age_15_64": 61.6,
+     "age_65_plus": 6.5
+    }
+   },
+   "land_area_km2_computed": 10.5279,
+   "density_per_km2_2024_derived": 172,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 6.65,
+    "landslide_medium_high": 89.08,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 77,
+    "density_per_km2": 79,
+    "pct_change_2015_2024": 44,
+    "flood100_medium_high_pct": 39,
+    "landslide_medium_high_pct": 4
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600081",
+   "name": "Talamban",
+   "population": {
+    "2015": 32139,
+    "2020": 33382,
+    "2024": 28918
+   },
+   "change_2015_2024_pct": -10.02,
+   "change_2020_2024_pct": -13.37,
+   "households_2024": 9669,
+   "household_size_2024": 2.97,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 28.5,
+     "age_15_64": 67.7,
+     "age_65_plus": 3.8
+    },
+    "2020": {
+     "age_0_14": 24.5,
+     "age_15_64": 70.4,
+     "age_65_plus": 5.1
+    }
+   },
+   "land_area_km2_computed": 4.6272,
+   "density_per_km2_2024_derived": 6250,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 18.93,
+    "landslide_medium_high": 17.71,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 9,
+    "density_per_km2": 44,
+    "pct_change_2015_2024": 63,
+    "flood100_medium_high_pct": 17,
+    "landslide_medium_high_pct": 39
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600082",
+   "name": "Taptap",
+   "population": {
+    "2015": 2093,
+    "2020": 2484,
+    "2024": 2559
+   },
+   "change_2015_2024_pct": 22.26,
+   "change_2020_2024_pct": 3.02,
+   "households_2024": 713,
+   "household_size_2024": 3.59,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 34.4,
+     "age_15_64": 59.6,
+     "age_65_plus": 6.0
+    },
+    "2020": {
+     "age_0_14": 31.2,
+     "age_15_64": 62.6,
+     "age_65_plus": 6.2
+    }
+   },
+   "land_area_km2_computed": 7.5658,
+   "density_per_km2_2024_derived": 338,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 2.84,
+    "flood_100yr_medium_high": 4.08,
+    "landslide_medium_high": 71.89,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 72,
+    "density_per_km2": 74,
+    "pct_change_2015_2024": 16,
+    "flood100_medium_high_pct": 58,
+    "landslide_medium_high_pct": 16
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600083",
+   "name": "Tejero",
+   "population": {
+    "2015": 14496,
+    "2020": 14084,
+    "2024": 11268
+   },
+   "change_2015_2024_pct": -22.27,
+   "change_2020_2024_pct": -19.99,
+   "households_2024": 2991,
+   "household_size_2024": 3.77,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 32.7,
+     "age_15_64": 63.5,
+     "age_65_plus": 3.8
+    },
+    "2020": {
+     "age_0_14": 30.7,
+     "age_15_64": 64.7,
+     "age_65_plus": 4.5
+    }
+   },
+   "land_area_km2_computed": 0.5365,
+   "density_per_km2_2024_derived": 21003,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 41.44,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 75.14
+   },
+   "rank_of_80": {
+    "population_2024": 29,
+    "density_per_km2": 21,
+    "pct_change_2015_2024": 75,
+    "flood100_medium_high_pct": 6,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600084",
+   "name": "Tinago",
+   "population": {
+    "2015": 6743,
+    "2020": 6700,
+    "2024": 4289
+   },
+   "change_2015_2024_pct": -36.39,
+   "change_2020_2024_pct": -35.99,
+   "households_2024": 1503,
+   "household_size_2024": 2.8,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 26.8,
+     "age_15_64": 68.7,
+     "age_65_plus": 4.4
+    },
+    "2020": {
+     "age_0_14": 25.5,
+     "age_15_64": 68.9,
+     "age_65_plus": 5.6
+    }
+   },
+   "land_area_km2_computed": 0.224,
+   "density_per_km2_2024_derived": 19147,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 32.24,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 99.96
+   },
+   "rank_of_80": {
+    "population_2024": 52,
+    "density_per_km2": 27,
+    "pct_change_2015_2024": 78,
+    "flood100_medium_high_pct": 7,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600085",
+   "name": "Tisa",
+   "population": {
+    "2015": 37766,
+    "2020": 47364,
+    "2024": 46812
+   },
+   "change_2015_2024_pct": 23.95,
+   "change_2020_2024_pct": -1.17,
+   "households_2024": 13714,
+   "household_size_2024": 3.41,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 32.9,
+     "age_15_64": 63.0,
+     "age_65_plus": 4.1
+    },
+    "2020": {
+     "age_0_14": 28.3,
+     "age_15_64": 66.8,
+     "age_65_plus": 4.8
+    }
+   },
+   "land_area_km2_computed": 2.4346,
+   "density_per_km2_2024_derived": 19228,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 8.91,
+    "landslide_medium_high": 30.25,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 2,
+    "density_per_km2": 26,
+    "pct_change_2015_2024": 14,
+    "flood100_medium_high_pct": 28,
+    "landslide_medium_high_pct": 35
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600086",
+   "name": "To-ong Pardo",
+   "population": {
+    "2015": 4178,
+    "2020": 4549,
+    "2024": 5060
+   },
+   "change_2015_2024_pct": 21.11,
+   "change_2020_2024_pct": 11.23,
+   "households_2024": 1192,
+   "household_size_2024": 4.24,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 42.0,
+     "age_15_64": 54.8,
+     "age_65_plus": 3.2
+    },
+    "2020": {
+     "age_0_14": 38.6,
+     "age_15_64": 58.0,
+     "age_65_plus": 3.4
+    }
+   },
+   "land_area_km2_computed": 6.8106,
+   "density_per_km2_2024_derived": 743,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 4.19,
+    "landslide_medium_high": 83.57,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 49,
+    "density_per_km2": 62,
+    "pct_change_2015_2024": 17,
+    "flood100_medium_high_pct": 57,
+    "landslide_medium_high_pct": 8
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600087",
+   "name": "Zapatera",
+   "population": {
+    "2015": 3146,
+    "2020": 2957,
+    "2024": 3165
+   },
+   "change_2015_2024_pct": 0.6,
+   "change_2020_2024_pct": 7.03,
+   "households_2024": 1899,
+   "household_size_2024": 1.67,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 23.3,
+     "age_15_64": 70.5,
+     "age_65_plus": 6.2
+    },
+    "2020": {
+     "age_0_14": 20.6,
+     "age_15_64": 72.0,
+     "age_65_plus": 7.4
+    }
+   },
+   "land_area_km2_computed": 0.3354,
+   "density_per_km2_2024_derived": 9436,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 16.1,
+    "landslide_medium_high": 0.0,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 62,
+    "density_per_km2": 43,
+    "pct_change_2015_2024": 47,
+    "flood100_medium_high_pct": 20,
+    "landslide_medium_high_pct": 45
+   },
+   "flags": []
+  },
+  {
+   "psgc": "0730600088",
+   "name": "Sudlon II",
+   "population": {
+    "2015": 3913,
+    "2020": 4229,
+    "2024": 4615
+   },
+   "change_2015_2024_pct": 17.94,
+   "change_2020_2024_pct": 9.13,
+   "households_2024": 1139,
+   "household_size_2024": 4.05,
+   "age_share_pct": {
+    "2015": {
+     "age_0_14": 38.4,
+     "age_15_64": 57.1,
+     "age_65_plus": 4.5
+    },
+    "2020": {
+     "age_0_14": 35.9,
+     "age_15_64": 59.7,
+     "age_65_plus": 4.4
+    }
+   },
+   "land_area_km2_computed": 16.1066,
+   "density_per_km2_2024_derived": 287,
+   "modeled_exposure_area_pct": {
+    "flood_5yr_medium_high": 0.0,
+    "flood_100yr_medium_high": 4.8,
+    "landslide_medium_high": 76.72,
+    "storm_surge_ssa4_any": 0.0
+   },
+   "rank_of_80": {
+    "population_2024": 50,
+    "density_per_km2": 75,
+    "pct_change_2015_2024": 25,
+    "flood100_medium_high_pct": 50,
+    "landslide_medium_high_pct": 12
+   },
+   "flags": []
+  }
+ ]
+}

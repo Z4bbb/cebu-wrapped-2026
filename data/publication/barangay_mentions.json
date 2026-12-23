@@ -1,0 +1,293 @@
+{
+ "read_me": "Barangays named in specific dated reports. Not being listed does not mean a barangay was unaffected. Do not count, rank or colour barangays by number of mentions.",
+ "events": [
+  {
+   "id": "brownout-0817",
+   "date": "2026-08-17",
+   "label": "Listed on a rotational brownout schedule",
+   "source": "Visayan Electric schedule, via CDN. Schedules say 'portions of'.",
+   "url": "https://cebudailynews.inquirer.net/758032/another-wave-of-rolling-brownouts-hits-187-areas-in-metro-cebu"
+  },
+  {
+   "id": "brownout-0513",
+   "date": "2026-05-13",
+   "label": "Named in the first rotational brownouts of the year that we found",
+   "source": "Visayan Electric advisories, via The Freeman. They say 'portions of'.",
+   "url": "https://www.philstar.com/the-freeman/cebu-news/2026/05/14/2527837/visayas-grid-red-alert"
+  },
+  {
+   "id": "brownout-0528",
+   "date": "2026-05-28",
+   "label": "Listed for a possible rotational brownout",
+   "source": "Visayan Electric advisory, via the Daily Tribune. It says 'portions of' and 'may'.",
+   "url": "https://tribune.net.ph/amp/story/2026/05/28/metro-cebu-braces-for-possible-rotational-brownouts"
+  },
+  {
+   "id": "brownout-0529",
+   "date": "2026-05-29",
+   "label": "Listed for a possible rotational brownout",
+   "source": "Visayan Electric advisory, via CDN. It says 'portions of' and 'could'.",
+   "url": "https://cebudailynews.inquirer.net/732464/metro-cebu-braces-for-2nd-day-of-rotational-brownouts"
+  },
+  {
+   "id": "water-1012",
+   "date": "2026-10-12",
+   "label": "Named as losing water after a pipeline leak",
+   "source": "MCWD statement, via The Freeman.",
+   "url": "https://www.philstar.com/the-freeman/cebu-news/2026/10/12/2562606/leak-prompts-water-interruption"
+  }
+ ],
+ "by_psgc": {
+  "0730600007": [
+   "brownout-0817"
+  ],
+  "0730600081": [
+   "brownout-0817"
+  ],
+  "0730600036": [
+   "brownout-0817",
+   "brownout-0513"
+  ],
+  "0730600041": [
+   "brownout-0817",
+   "brownout-0513"
+  ],
+  "0730600044": [
+   "brownout-0817",
+   "brownout-0513"
+  ],
+  "0730600005": [
+   "brownout-0817",
+   "brownout-0528",
+   "brownout-0529"
+  ],
+  "0730600008": [
+   "brownout-0817",
+   "brownout-0528",
+   "brownout-0529"
+  ],
+  "0730600015": [
+   "brownout-0817",
+   "brownout-0528",
+   "brownout-0529"
+  ],
+  "0730600032": [
+   "brownout-0817",
+   "brownout-0528",
+   "brownout-0529"
+  ],
+  "0730600049": [
+   "brownout-0817",
+   "brownout-0528",
+   "brownout-0529",
+   "water-1012"
+  ],
+  "0730600069": [
+   "brownout-0817",
+   "brownout-0513",
+   "brownout-0528"
+  ],
+  "0730600020": [
+   "brownout-0817",
+   "water-1012"
+  ],
+  "0730600029": [
+   "brownout-0817",
+   "water-1012"
+  ],
+  "0730600034": [
+   "brownout-0817"
+  ],
+  "0730600001": [
+   "brownout-0817"
+  ],
+  "0730600002": [
+   "brownout-0817"
+  ],
+  "0730600006": [
+   "brownout-0817"
+  ],
+  "0730600030": [
+   "brownout-0817"
+  ],
+  "0730600062": [
+   "brownout-0817",
+   "brownout-0513",
+   "brownout-0528",
+   "brownout-0529",
+   "water-1012"
+  ],
+  "0730600017": [
+   "brownout-0817"
+  ],
+  "0730600048": [
+   "brownout-0817"
+  ],
+  "0730600074": [
+   "brownout-0817"
+  ],
+  "0730600082": [
+   "brownout-0817"
+  ],
+  "0730600063": [
+   "brownout-0817",
+   "brownout-0528"
+  ],
+  "0730600028": [
+   "brownout-0513",
+   "brownout-0528",
+   "water-1012"
+  ],
+  "0730600042": [
+   "brownout-0513"
+  ],
+  "0730600046": [
+   "brownout-0513"
+  ],
+  "0730600078": [
+   "brownout-0513"
+  ],
+  "0730600083": [
+   "brownout-0513"
+  ],
+  "0730600084": [
+   "brownout-0513"
+  ],
+  "0730600037": [
+   "brownout-0513"
+  ],
+  "0730600021": [
+   "brownout-0513"
+  ],
+  "0730600033": [
+   "brownout-0513",
+   "brownout-0529"
+  ],
+  "0730600040": [
+   "brownout-0513",
+   "brownout-0529",
+   "water-1012"
+  ],
+  "0730600066": [
+   "brownout-0513"
+  ],
+  "0730600067": [
+   "brownout-0513",
+   "brownout-0529"
+  ],
+  "0730600085": [
+   "brownout-0513",
+   "brownout-0528",
+   "brownout-0529",
+   "water-1012"
+  ],
+  "0730600031": [
+   "brownout-0513"
+  ],
+  "0730600064": [
+   "brownout-0513",
+   "brownout-0529",
+   "water-1012"
+  ],
+  "0730600014": [
+   "brownout-0528"
+  ],
+  "0730600050": [
+   "brownout-0528"
+  ],
+  "0730600071": [
+   "brownout-0528"
+  ],
+  "0730600024": [
+   "brownout-0528"
+  ],
+  "0730600053": [
+   "brownout-0528"
+  ],
+  "0730600038": [
+   "brownout-0528",
+   "brownout-0529"
+  ],
+  "0730600027": [
+   "brownout-0528"
+  ],
+  "0730600075": [
+   "brownout-0528"
+  ],
+  "0730600068": [
+   "brownout-0528"
+  ],
+  "0730600018": [
+   "brownout-0529",
+   "water-1012"
+  ],
+  "0730600065": [
+   "water-1012"
+  ]
+ },
+ "dengue_1jan_18jul_top_lists": {
+  "source": "City Health Department, via SunStar",
+  "url": "https://www.sunstar.com.ph/cebu/dengue-cases-in-cebu-city-top-1200-deaths-reach-10-2",
+  "note": "Only barangays in the published top lists; counts and rates are separate lists.",
+  "by_psgc": {
+   "0730600029": {
+    "cases": 80
+   },
+   "0730600008": {
+    "cases": 64
+   },
+   "0730600041": {
+    "cases": 57
+   },
+   "0730600040": {
+    "cases": 53
+   },
+   "0730600085": {
+    "cases": 48
+   },
+   "0730600049": {
+    "cases": 44
+   },
+   "0730600034": {
+    "cases": 40
+   },
+   "0730600062": {
+    "cases": 37
+   },
+   "0730600056": {
+    "cases": 36,
+    "cases_per_1000": 4.07
+   },
+   "0730600068": {
+    "cases_per_1000": 4.99
+   },
+   "0730600071": {
+    "cases_per_1000": 3.46
+   },
+   "0730600028": {
+    "cases_per_1000": 3.23
+   },
+   "0730600074": {
+    "cases_per_1000": 2.6
+   },
+   "0730600021": {
+    "cases_per_1000": 2.42
+   },
+   "0730600035": {
+    "cases_per_1000": 2.37
+   },
+   "0730600066": {
+    "cases_per_1000": 2.31
+   },
+   "0730600065": {
+    "cases_per_1000": 2.18
+   }
+  }
+ },
+ "not_matched": [
+  "'Basak' alone (two barangays share the name)",
+  "Santo Niño (no record under that name in our 80)",
+  "'Banilad' on 13 May (Cebu City and Mandaue each have one)",
+  "streets and sitios"
+ ]
+}

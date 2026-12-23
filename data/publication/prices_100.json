@@ -1,0 +1,204 @@
+{
+ "base": "2025",
+ "year": "2026",
+ "first_month": "January",
+ "last_month": "November",
+ "months": 11,
+ "table_date": "2026-12-04",
+ "items": [
+  {
+   "id": "rice",
+   "name": "Regular-milled rice",
+   "psa_name": "RICE, REGULAR-MILLED, 1 KG",
+   "pick": true,
+   "before": 43.69,
+   "now": 54.5,
+   "change_pct": 24.7,
+   "grams_before": 2289,
+   "grams_now": 1835
+  },
+  {
+   "id": "papaya",
+   "name": "Native papaya",
+   "psa_name": "FRESH FRUIT, PAPAYA, NATIVE, MEDIUM, 1 KG",
+   "pick": true,
+   "before": 36.63,
+   "now": 62.59,
+   "change_pct": 70.9,
+   "grams_before": 2730,
+   "grams_now": 1598
+  },
+  {
+   "id": "saba",
+   "name": "Saba bananas",
+   "psa_name": "FRESH FRUIT, BANANA, SABA, MEDIUM, 1 KG",
+   "pick": true,
+   "before": 34.24,
+   "now": 48.26,
+   "change_pct": 41.0,
+   "grams_before": 2920,
+   "grams_now": 2072
+  },
+  {
+   "id": "cabbage",
+   "name": "Cabbage",
+   "psa_name": "CABBAGE, 1 KG",
+   "pick": true,
+   "before": 88.49,
+   "now": 126.93,
+   "change_pct": 43.4,
+   "grams_before": 1130,
+   "grams_now": 788
+  },
+  {
+   "id": "tomato",
+   "name": "Tomatoes",
+   "psa_name": "TOMATO, 1 KG",
+   "pick": true,
+   "before": 94.76,
+   "now": 116.79,
+   "change_pct": 23.3,
+   "grams_before": 1055,
+   "grams_now": 856
+  },
+  {
+   "id": "bangus",
+   "name": "Bangus",
+   "psa_name": "FRESH FISH, MILKFISH, BANGUS, MEDIUM, 1 KG",
+   "pick": true,
+   "before": 254.58,
+   "now": 295.64,
+   "change_pct": 16.1,
+   "grams_before": 393,
+   "grams_now": 338
+  },
+  {
+   "id": "chicken",
+   "name": "Whole chicken",
+   "psa_name": "FRESH CHICKEN, FULLY DRESSED, BROILER, 1 KG",
+   "pick": true,
+   "before": 201.18,
+   "now": 206.82,
+   "change_pct": 2.8,
+   "grams_before": 497,
+   "grams_now": 484
+  },
+  {
+   "id": "kasim",
+   "name": "Pork kasim",
+   "psa_name": "FRESH PORK, KASIM, 1 KG",
+   "pick": true,
+   "before": 348.98,
+   "now": 344.54,
+   "change_pct": -1.3,
+   "grams_before": 287,
+   "grams_now": 290
+  },
+  {
+   "id": "beef",
+   "name": "Beef, pure meat",
+   "psa_name": "FRESH BEEF, PURE MEAT, 1 KG",
+   "pick": false,
+   "before": 409.4,
+   "now": 509.56,
+   "change_pct": 24.5,
+   "grams_before": 244,
+   "grams_now": 196
+  },
+  {
+   "id": "wellrice",
+   "name": "Well-milled rice",
+   "psa_name": "RICE, WELL-MILLED, 1 KG",
+   "pick": false,
+   "before": 54.85,
+   "now": 64.23,
+   "change_pct": 17.1,
+   "grams_before": 1823,
+   "grams_now": 1557
+  },
+  {
+   "id": "porkbones",
+   "name": "Pork with bones",
+   "psa_name": "FRESH PORK, MEAT WITH BONES, 1 KG",
+   "pick": false,
+   "before": 279.05,
+   "now": 266.85,
+   "change_pct": -4.4,
+   "grams_before": 358,
+   "grams_now": 375
+  },
+  {
+   "id": "special",
+   "name": "Special rice",
+   "psa_name": "RICE, SPECIAL, 1 KG",
+   "pick": false,
+   "before": 101.88,
+   "now": 91.95,
+   "change_pct": -9.7,
+   "grams_before": 982,
+   "grams_now": 1088
+  },
+  {
+   "id": "lakatan",
+   "name": "Lakatan bananas",
+   "psa_name": "FRESH FRUIT, BANANA, LAKATAN, MEDIUM, 1 KG",
+   "pick": false,
+   "before": 93.56,
+   "now": 96.2,
+   "change_pct": 2.8,
+   "grams_before": 1069,
+   "grams_now": 1040
+  }
+ ],
+ "example_kwh": 200,
+ "rates": [
+  {
+   "month": "January",
+   "php_per_kwh": 12.79
+  },
+  {
+   "month": "February",
+   "php_per_kwh": 12.38
+  },
+  {
+   "month": "March",
+   "php_per_kwh": 12.36
+  },
+  {
+   "month": "April",
+   "php_per_kwh": 12.57
+  },
+  {
+   "month": "May",
+   "php_per_kwh": 12.88
+  },
+  {
+   "month": "June",
+   "php_per_kwh": 13.74
+  },
+  {
+   "month": "July",
+   "php_per_kwh": 14.9
+  },
+  {
+   "month": "August",
+   "php_per_kwh": 14.96
+  },
+  {
+   "month": "September",
+   "php_per_kwh": 14.89
+  },
+  {
+   "month": "October",
+   "php_per_kwh": 15.3
+  },
+  {
+   "month": "November",
+   "php_per_kwh": 15.69
+  },
+  {
+   "month": "December",
+   "php_per_kwh": 15.41
+  }
+ ]
+}

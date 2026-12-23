@@ -1,0 +1,342 @@
+{
+ "period": "January-November 2026 compared with January-November 2025",
+ "year": 2026,
+ "base_year": 2025,
+ "months": [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov"
+ ],
+ "table_date": "2026-12-04",
+ "base": "2018=100",
+ "source": "PSA OpenSTAT",
+ "retrieved": "2026-12-23",
+ "comparison": [
+  {
+   "id": "COL-01",
+   "household_group": "all",
+   "code": "0",
+   "label": "All items",
+   "cebu_city_pct": 7.8,
+   "philippines_pct": 5.8
+  },
+  {
+   "id": "COL-02",
+   "household_group": "all",
+   "code": "01",
+   "label": "Food and non-alcoholic drinks",
+   "cebu_city_pct": 10.5,
+   "philippines_pct": 4.6
+  },
+  {
+   "id": "COL-03",
+   "household_group": "all",
+   "code": "01.1.7",
+   "label": "Vegetables, root crops and pulses",
+   "cebu_city_pct": 49.5,
+   "philippines_pct": 5.9
+  },
+  {
+   "id": "COL-04",
+   "household_group": "all",
+   "code": "01.1.1.12",
+   "label": "Rice",
+   "cebu_city_pct": 13.5,
+   "philippines_pct": 11.6
+  },
+  {
+   "id": "COL-05",
+   "household_group": "all",
+   "code": "01.1.3",
+   "label": "Fish and seafood",
+   "cebu_city_pct": 19.1,
+   "philippines_pct": 7.0
+  },
+  {
+   "id": "COL-06",
+   "household_group": "all",
+   "code": "04.5.1",
+   "label": "Electricity",
+   "cebu_city_pct": 20.5,
+   "philippines_pct": 11.9
+  },
+  {
+   "id": "COL-07",
+   "household_group": "all",
+   "code": "04.5.2",
+   "label": "Gas (incl. LPG)",
+   "cebu_city_pct": 16.8,
+   "philippines_pct": 26.4
+  },
+  {
+   "id": "COL-08",
+   "household_group": "all",
+   "code": "07.2.2.1",
+   "label": "Diesel",
+   "cebu_city_pct": 43.4,
+   "philippines_pct": 48.7
+  },
+  {
+   "id": "COL-09",
+   "household_group": "all",
+   "code": "07.2.2.2",
+   "label": "Gasoline",
+   "cebu_city_pct": 31.6,
+   "philippines_pct": 32.3
+  },
+  {
+   "id": "COL-10",
+   "household_group": "bottom30",
+   "code": "01",
+   "label": "Food and non-alcoholic drinks",
+   "cebu_city_pct": 12.4,
+   "philippines_pct": 6.7
+  },
+  {
+   "id": "COL-11",
+   "household_group": "bottom30",
+   "code": "01.1.7",
+   "label": "Vegetables, root crops and pulses",
+   "cebu_city_pct": 54.8,
+   "philippines_pct": 7.8
+  },
+  {
+   "id": "COL-12",
+   "household_group": "bottom30",
+   "code": "01.1.1.12",
+   "label": "Rice",
+   "cebu_city_pct": 19.7,
+   "philippines_pct": 13.2
+  },
+  {
+   "id": "COL-13",
+   "household_group": "bottom30",
+   "code": "01.1.3",
+   "label": "Fish and seafood",
+   "cebu_city_pct": 17.6,
+   "philippines_pct": 8.3
+  }
+ ],
+ "monthly_year_on_year": [
+  {
+   "geography": "Cebu City",
+   "household_group": "all",
+   "code": "0",
+   "yoy_pct": {
+    "Jan": 4.9,
+    "Feb": 4.6,
+    "Mar": 6.8,
+    "Apr": 9.4,
+    "May": 9.1,
+    "Jun": 9.4,
+    "Jul": 8.4,
+    "Aug": 7.5,
+    "Sep": 8.4,
+    "Oct": 8.9,
+    "Nov": 8.5
+   }
+  },
+  {
+   "geography": "Cebu City",
+   "household_group": "all",
+   "code": "01",
+   "yoy_pct": {
+    "Jan": 9.4,
+    "Feb": 8.3,
+    "Mar": 10.8,
+    "Apr": 14.0,
+    "May": 14.8,
+    "Jun": 13.3,
+    "Jul": 9.2,
+    "Aug": 7.1,
+    "Sep": 9.3,
+    "Oct": 10.2,
+    "Nov": 9.3
+   }
+  },
+  {
+   "geography": "Cebu City",
+   "household_group": "all",
+   "code": "01.1.7",
+   "yoy_pct": {
+    "Jan": 55.4,
+    "Feb": 45.3,
+    "Mar": 76.3,
+    "Apr": 86.3,
+    "May": 75.6,
+    "Jun": 66.5,
+    "Jul": 40.9,
+    "Aug": 20.1,
+    "Sep": 31.9,
+    "Oct": 38.8,
+    "Nov": 36.0
+   }
+  },
+  {
+   "geography": "Cebu City",
+   "household_group": "all",
+   "code": "07.2.2.1",
+   "yoy_pct": {
+    "Jan": -2.1,
+    "Feb": 4.7,
+    "Mar": 74.7,
+    "Apr": 99.6,
+    "May": 47.3,
+    "Jun": 27.5,
+    "Jul": 34.2,
+    "Aug": 48.6,
+    "Sep": 56.2,
+    "Oct": 52.8,
+    "Nov": 36.7
+   }
+  },
+  {
+   "geography": "Cebu City",
+   "household_group": "bottom30",
+   "code": "01",
+   "yoy_pct": {
+    "Jan": 10.0,
+    "Feb": 9.2,
+    "Mar": 13.2,
+    "Apr": 19.0,
+    "May": 19.3,
+    "Jun": 16.6,
+    "Jul": 10.7,
+    "Aug": 8.9,
+    "Sep": 9.8,
+    "Oct": 10.8,
+    "Nov": 9.7
+   }
+  },
+  {
+   "geography": "Philippines",
+   "household_group": "all",
+   "code": "0",
+   "yoy_pct": {
+    "Jan": 2.0,
+    "Feb": 2.4,
+    "Mar": 4.1,
+    "Apr": 7.2,
+    "May": 6.8,
+    "Jun": 6.4,
+    "Jul": 6.2,
+    "Aug": 6.1,
+    "Sep": 7.2,
+    "Oct": 7.8,
+    "Nov": 7.4
+   }
+  },
+  {
+   "geography": "Philippines",
+   "household_group": "all",
+   "code": "01",
+   "yoy_pct": {
+    "Jan": 1.1,
+    "Feb": 1.8,
+    "Mar": 2.9,
+    "Apr": 6.0,
+    "May": 5.7,
+    "Jun": 5.2,
+    "Jul": 5.2,
+    "Aug": 4.6,
+    "Sep": 6.7,
+    "Oct": 6.1,
+    "Nov": 5.6
+   }
+  },
+  {
+   "geography": "Philippines",
+   "household_group": "all",
+   "code": "01.1.7",
+   "yoy_pct": {
+    "Jan": 3.3,
+    "Feb": 6.1,
+    "Mar": 7.0,
+    "Apr": 10.4,
+    "May": 6.2,
+    "Jun": 9.0,
+    "Jul": 8.4,
+    "Aug": -3.4,
+    "Sep": 10.5,
+    "Oct": 5.7,
+    "Nov": 3.9
+   }
+  },
+  {
+   "geography": "Philippines",
+   "household_group": "all",
+   "code": "07.2.2.1",
+   "yoy_pct": {
+    "Jan": -5.1,
+    "Feb": -1.3,
+    "Mar": 59.6,
+    "Apr": 122.7,
+    "May": 58.5,
+    "Jun": 39.0,
+    "Jul": 38.6,
+    "Aug": 55.7,
+    "Sep": 61.3,
+    "Oct": 62.4,
+    "Nov": 49.6
+   }
+  },
+  {
+   "geography": "Philippines",
+   "household_group": "bottom30",
+   "code": "01",
+   "yoy_pct": {
+    "Jan": 0.6,
+    "Feb": 2.2,
+    "Mar": 3.9,
+    "Apr": 8.4,
+    "May": 8.5,
+    "Jun": 7.9,
+    "Jul": 8.3,
+    "Aug": 8.0,
+    "Sep": 9.4,
+    "Oct": 9.0,
+    "Nov": 8.3
+   }
+  }
+ ],
+ "contributions_to_cebu_city_all_items_points": [
+  {
+   "id": "COL-CON-1",
+   "label": "Food and non-alcoholic drinks",
+   "points": 3.62
+  },
+  {
+   "id": "COL-CON-2",
+   "label": "Housing, water, electricity and fuels",
+   "points": 1.66
+  },
+  {
+   "id": "COL-CON-3",
+   "label": "Transport",
+   "points": 0.94
+  },
+  {
+   "id": "COL-CON-4",
+   "label": "Restaurants and accommodation",
+   "points": 0.79
+  },
+  {
+   "id": "COL-CON-5",
+   "label": "Everything else",
+   "points": 0.8
+  }
+ ],
+ "notes": [
+  "Rates of change, not price levels: they do not say Cebu City is more expensive than elsewhere.",
+  "The city rent index did not move in 2025 or 2026 and the water index rose sharply; neither is shown as a finding.",
+  "Bottom-30% all-items figure is withheld: it rests on an LPG weight that looks implausible."
+ ]
+}

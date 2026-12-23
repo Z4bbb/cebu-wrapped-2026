@@ -1,0 +1,360 @@
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react';
+import { namedOn } from '../chapters/Lights';
+import { walkers } from '../chapters/Walk';
+import { BOUNDARY_CREDIT } from '../components/cityShape';
+import { MetricList } from '../components/sources';
+import { CityLayer, DOT } from './CityLayer';
+import { beginScene, hold, isHeld, sceneTime } from './clock';
+import { setScore } from './score';
+import { PLAY } from '../chapters/kit';
+import { StoryContext, type Memory, type StoryState } from './context';
+import { capital, HOW_MANY, inPart, PARTS, STORIES } from './chapters';
+import { CHAPTERS, SCENES } from './scenes';
+import { hush, play, setSound, soundOn } from './sound';
+
+const indexOf = (hash: string) => Math.max(0, SCENES.findIndex((s) => s.id === hash.replace(/^#\/?/, '')));
+/** The scene the reader last saw, so that the page view and sources can lead back to it. */
+export const lastScene = { id: 'cover' };
+/** The reader's choices, kept while they visit the page view or the sources. */
+const kept = { answers: {} as Record<string, string>, memories: {} as Record<number, Memory>, read: new Set<number>() };
+const CONTROL = 'a, button, select, input, label, summary, dialog, [data-hold]';
+const LAST = CHAPTERS.length - 1;
+/** The reader's answer, carried over to the story it was about. */
+const SAID: Partial<Record<string, string>> = { yes: 'You remembered this one.', forgot: 'You’d forgotten this one.', new: 'This one was news to you.' };
+/** How long the last scene stays in the page while the next one covers it. */
+const LEAVING = 650;
+/** By hand: the reader turns the pages. Playing: they turn themselves. Paused: held where it stood, until it is played again or a page is turned. */
+type Mode = 'idle' | 'playing' | 'paused';
+const POINTS = typeof matchMedia === 'function' && matchMedia('(hover: hover)').matches;
+const HOW = POINTS ? 'Click the right side to go on, the left to go back. Space plays and pauses.' : 'Tap the right side to go on, the left to go back.';
+
+export function Story() {
+  const [index, setIndex] = useState(() => indexOf(location.hash));
+  const [came, setCame] = useState({ from: '', step: 1 });
+  const [answers, setAnswers] = useState(kept.answers);
+  const [memories, setMemories] = useState(kept.memories);
+  useEffect(() => { Object.assign(kept, { answers, memories }); }, [answers, memories]);
+  const [sound, setSoundState] = useState(soundOn);
+  const [still, setStill] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const stage = useRef<HTMLDivElement>(null);
+  const info = useRef<HTMLDialogElement>(null);
+  const contents = useRef<HTMLDialogElement>(null);
+
+  const scene = SCENES[index];
+  const last = index === SCENES.length - 1;
+
+  const frame = useRef<HTMLDivElement>(null);
+  const [mode, setMode] = useState<Mode>('idle');
+  const playingNow = useRef(false);
+  playingNow.current = mode === 'playing';
+  const togglePlay = useCallback(() => {
+    hold('reader', mode === 'playing');
+    setMode(mode === 'playing' ? 'paused' : 'playing');
+  }, [mode]);
+  /** A page turned by hand while paused lets go of the clock, and does not start the story again. */
+  const letGo = () => { hold('reader', false); setMode((m) => (m === 'paused' ? 'idle' : m)); };
+
+  const goTo = useCallback((next: number, step: number) => {
+    const target = SCENES[Math.max(0, Math.min(SCENES.length - 1, next))];
+    const to = SCENES.indexOf(target);
+    if (to === index) return;
+    letGo();
+    const here = SCENES[index];
+    setCame({ from: here.id, step });
+    setIndex(to);
+    history.replaceState(null, '', `#/${target.id}`);
+    if (target.silent) hush();
+    else if (step > 0 && target.sound && !target.quiz) play(target.sound);
+    else hush();
+  }, [index]);
+
+  const go = useCallback((step: number) => {
+    // on a screen too short for the scene, next first shows the rest of it
+    const box = stage.current;
+    if (step > 0 && box && box.scrollHeight - box.clientHeight - box.scrollTop > 24) {
+      box.scrollBy({ top: box.clientHeight * 0.85, behavior: still ? 'auto' : 'smooth' });
+      return 'scrolled';
+    }
+    // going on without guessing shows the answer first
+    const asking = SCENES[index];
+    if (step > 0 && asking.quiz && !answers[asking.id]) {
+      letGo();
+      setAnswers((a) => ({ ...a, [asking.id]: 'none' }));
+      if (asking.sound) play(asking.sound);
+      return;
+    }
+    goTo(index + step, step);
+  }, [answers, goTo, index, still]);
+
+  useEffect(() => { lastScene.id = scene.id; if (index && !scene.opener && scene.part === undefined) kept.read.add(scene.chapter); stage.current?.scrollTo(0, 0); document.title = index ? `${scene.opener || scene.part !== undefined ? scene.label : CHAPTERS[scene.chapter].title} · Cebu Wrapped 2026` : 'Cebu Wrapped 2026'; }, [scene, index]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const query = matchMedia('(prefers-reduced-motion: reduce)');
+    const system = () => setStill(query.matches);
+    query.addEventListener('change', system);
+    root.classList.add('story-open');
+    return () => { query.removeEventListener('change', system); root.classList.remove('story-open', 'motion'); };
+  }, []);
+  useEffect(() => {
+    if (!came.from) return;
+    const gone = setTimeout(() => setCame((c) => ({ ...c, from: '' })), LEAVING);
+    return () => clearTimeout(gone);
+  }, [came]);
+  // the browser's own bars take the colour of the scene
+  useEffect(() => {
+    const bg = getComputedStyle(document.querySelector('.story')!).getPropertyValue('--bg').trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
+  }, [scene.tone]);
+  // the first scene must already know, or its entrance would start and be cut off
+  if (typeof document !== 'undefined') document.documentElement.classList.toggle('motion', !still);
+
+  useEffect(() => {
+    const typed = () => { letGo(); setMode('idle'); setCame({ from: '', step: 1 }); setIndex(indexOf(location.hash)); };
+    window.addEventListener('hashchange', typed);
+    return () => window.removeEventListener('hashchange', typed);
+  }, []);
+
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (document.querySelector('dialog[open]') || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      const on = e.target as HTMLElement;
+      if (on instanceof HTMLSelectElement) return;
+      const box = stage.current;
+      const tall = box && box.scrollHeight > box.clientHeight + 4;
+      const step = e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === 'ArrowDown' && !tall) ? 1
+        : e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === 'ArrowUp' && !tall) ? -1 : 0;
+      if (e.key === ' ' && !on.closest('button, a')) { e.preventDefault(); if (index === 0) { setMode('playing'); playingNow.current = true; goTo(1, 1); } else if (!last) togglePlay(); }
+      else if (step) { e.preventDefault(); go(step); }
+      else if (e.key === 'Home') goTo(0, -1);
+      else if (e.key === 'End') goTo(SCENES.length - 1, 1);
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [go, goTo, index, last, togglePlay]);
+
+  // one push of a wheel or trackpad is one scene, however long its tail of momentum
+  const wheel = useRef({ busy: false, last: 0, sum: 0 });
+  useEffect(() => {
+    const roll = (e: WheelEvent) => {
+      const w = wheel.current;
+      const box = stage.current;
+      // a pause is measured by when the wheel turned, so a slow paint is not mistaken for one
+      if (e.timeStamp - w.last > 180) { w.busy = false; w.sum = 0; }
+      w.last = e.timeStamp;
+      if (document.querySelector('dialog[open]') || e.ctrlKey || !box || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      const room = e.deltaY > 0 ? box.scrollHeight - box.clientHeight - box.scrollTop : box.scrollTop;
+      if (room > 4) return;
+      w.sum += e.deltaY;
+      if (w.busy || Math.abs(w.sum) < 40) return;
+      w.busy = true;
+      go(Math.sign(w.sum));
+    };
+    window.addEventListener('wheel', roll, { passive: true });
+    return () => window.removeEventListener('wheel', roll);
+  }, [go]);
+
+  // a scene begins: its blocks get their moments before the first paint
+  const answered = Boolean(scene.quiz && answers[scene.id]);
+  const asked = Boolean(scene.quiz) && !answered;
+  const due = useRef(6000);
+  useLayoutEffect(() => {
+    const root = frame.current;
+    if (!root) return;
+    beginScene();
+    due.current = setScore(root, { playing: playingNow.current, quiet: scene.quiet, act: scene.act, asks: Boolean(scene.opener) });
+  }, [scene, answered]);
+
+  // playing: the page turns when the scene has had its time. A guess waits for the reader, however long that takes
+  useEffect(() => {
+    if (mode !== 'playing') return;
+    // taken up in the middle of a scene: what is left of it, and never less than a breath
+    due.current = Math.max(due.current, sceneTime() + 2500);
+    const bar = frame.current?.querySelector<HTMLElement>('.progress');
+    let shown = false;
+    const tick = setInterval(() => {
+      if (isHeld()) return;
+      bar?.style.setProperty('--run', String(asked ? 0 : Math.min(1, sceneTime() / due.current)));
+      // a screen too small for the whole scene: past the middle, it moves down to the rest
+      const box = stage.current;
+      if (box && !shown && !asked && sceneTime() > due.current * 0.55) { shown = true; if (box.scrollHeight - box.clientHeight - box.scrollTop > 4) box.scrollTo({ top: box.scrollHeight, behavior: document.documentElement.classList.contains('motion') ? 'smooth' : 'auto' }); }
+      if (asked || document.activeElement instanceof HTMLSelectElement || sceneTime() < due.current) return;
+      if (go(1) === 'scrolled') due.current += 5000;
+    }, 100);
+    // someone is choosing or looking something up: give them time
+    const busy = (e: Event) => { if ((e.target as HTMLElement).closest?.('[data-hold]')) due.current = Math.max(due.current, sceneTime() + 7000); };
+    window.addEventListener('pointerdown', busy);
+    window.addEventListener('keydown', busy);
+    return () => { clearInterval(tick); window.removeEventListener('pointerdown', busy); window.removeEventListener('keydown', busy); };
+  }, [mode, asked, scene, go]);
+  useEffect(() => { if (last) setMode('idle'); }, [last]);
+  useEffect(() => {
+    const away = () => hold('away', document.hidden);
+    document.addEventListener('visibilitychange', away);
+    return () => { document.removeEventListener('visibilitychange', away); hold('away', false); hold('reader', false); hold('panel', false); };
+  }, []);
+
+  // tap a side, or swipe
+  const down = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
+  const press = (e: PointerEvent) => { down.current = { x: e.clientX, y: e.clientY }; swiped.current = false; };
+  const release = (e: PointerEvent) => {
+    const from = down.current;
+    down.current = null;
+    if (!from || e.pointerType === 'mouse' || (e.target as HTMLElement).closest('dialog, select')) return;
+    const dx = e.clientX - from.x;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.4 * Math.abs(e.clientY - from.y)) { swiped.current = true; go(dx < 0 ? 1 : -1); }
+  };
+  const tap = (e: MouseEvent) => {
+    if (swiped.current) { swiped.current = false; return; }
+    if ((e.target as HTMLElement).closest(CONTROL) || getSelection()?.toString()) return;
+    go(e.clientX < innerWidth * 0.3 ? -1 : 1);
+  };
+  const aim = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse') e.currentTarget.setAttribute('data-side', (e.target as HTMLElement).closest(CONTROL) ? '' : e.clientX < innerWidth * 0.3 ? 'back' : 'next');
+  };
+
+  const shared: StoryState = useMemo(() => ({
+    page: false,
+    answer: (id) => answers[id] ?? '', setAnswer: (id, value) => setAnswers((a) => ({ ...a, [id]: value })),
+    memory: (n) => memories[n] ?? '', remember: (n, value) => setMemories((m) => ({ ...m, [n]: value })),
+    next: () => goTo(index + 1, 1),
+    visit: (n) => goTo(SCENES.findIndex((s) => s.chapter === n), -1),
+    playing: mode === 'playing',
+    play: () => { setMode('playing'); playingNow.current = true; goTo(1, 1); },
+  }), [answers, memories, goTo, index, mode]);
+  const chapter = CHAPTERS[scene.chapter];
+  const dark = useMemo(() => namedOn(answers.turns ?? ''), [answers.turns]);
+  const telling = index > 0 && !scene.opener && scene.part === undefined;
+  const inChapter = SCENES.filter((s) => s.chapter === scene.chapter && !s.opener && s.part === undefined);
+  const story = STORIES.find((s) => s.n === scene.chapter);
+  const segment = (n: number) => {
+    const c = CHAPTERS[n];
+    const own = SCENES.filter((s) => s.chapter === n);
+    const place = own.indexOf(scene);
+    const seen = n < scene.chapter ? 1 : n > scene.chapter ? 0 : (place + 1) / own.length;
+    // playing, the segment fills as the scene goes by
+    const fill = n === scene.chapter && mode !== 'idle' ? `calc((${place} + var(--run, 0)) / ${own.length})` : seen;
+    const name = n === LAST ? 'the ending' : c.clue && n > scene.chapter ? `story ${n}, ${c.clue.date}` : `story ${n}, ${c.title}`;
+    return (
+      <button type="button" key={n} aria-current={n === scene.chapter ? 'step' : undefined} aria-label={`Go to ${name}`}
+        onClick={() => goTo(SCENES.indexOf(own[0]), n > scene.chapter ? 1 : -1)}>
+        <i><b style={{ scale: `${fill} 1` }} /></i>
+      </button>
+    );
+  };
+  /** After a mouse or finger, the button lets go of the keyboard, so that Space goes back to meaning play and pause. Reached with Tab, it keeps it. */
+  const unfocus = (e: MouseEvent<HTMLElement>) => { if (e.detail > 0) (e.target as HTMLElement).closest('button')?.blur(); };
+  const openPanel = (d: HTMLDialogElement | null) => { hold('panel', true); d?.showModal(); };
+  const { More } = scene;
+  // the scene being left keeps its place, and its colour, until the new one has arrived
+  const leaving = still ? undefined : SCENES.find((s) => s.id === came.from && s !== scene);
+  const layers = leaving ? [leaving, scene] : [scene];
+  const enter = !leaving ? '' : scene.quiet || leaving?.quiet || leaving?.tone === scene.tone ? 'enter-fade' : 'enter-sweep';
+  const leap = (i: number) => { contents.current?.close(); goTo(i, i > index ? 1 : -1); };
+  const switchSound = () => { setSound(!sound); setSoundState(!sound); };
+
+  return (
+    <StoryContext value={shared}>
+      <div ref={frame} className={`story ${mode} tone-${scene.tone} ${scene.quiet ? 'quiet' : ''} step-${came.step > 0 ? 'on' : 'back'}`}
+        onPointerDown={press} onPointerUp={release} onPointerMove={aim} onClick={tap}>
+        {layers.map((s) => <div key={s.id} className={`field tone-${s.tone} ${s === scene ? `field-new ${enter}` : 'field-old'}`} />)}
+        <CityLayer mode={scene.map} scene={scene.id} asking={scene.opener} open={Boolean(answers[scene.id])} dark={dark} mine={answers['turns-mine']} walkers={Math.round(walkers / DOT)} />
+
+        <header className="bar">
+          <nav className="progress" aria-label="Sections and stories">
+            {PARTS.map((p, k) => (
+              <div key={p.title} role="group" aria-label={p.title} className={story?.part === k ? 'here' : undefined} style={{ '--n': inPart(k).length } as CSSProperties}>
+                <div>{inPart(k).map((s) => segment(s.n))}</div>
+                <span aria-hidden="true">{p.title}{story?.part === k && scene.part === undefined && story.of > 1 && <em> {story.place} of {story.of}</em>}</span>
+              </div>
+            ))}
+            <div className={scene.chapter === LAST ? 'here' : undefined} style={{ '--n': 1 } as CSSProperties}><div>{segment(LAST)}</div><span aria-hidden="true">The end</span></div>
+          </nav>
+          <div className="bar-row">
+            <p className="where">
+              {/* a section of one story already carries its name, on the line above */}
+              {!(telling && story && PARTS[story.part].title === chapter.title) && <b>{telling && !last ? chapter.title : index > 0 && 'Cebu Wrapped 2026'}</b>}
+              {telling && <span>{chapter.when}{inChapter.length > 1 && <em> {inChapter.indexOf(scene) + 1} of {inChapter.length}</em>}</span>}
+            </p>
+            <div className="tools">
+              <button type="button" aria-pressed={sound} onClick={switchSound} aria-label="Sound" title={sound ? 'Sound is on' : 'Sound is off'}><Icon name={sound ? 'on' : 'off'} /><span className="tool-word">{sound ? 'Sound on' : 'Sound off'}</span></button>
+              <button type="button" onClick={() => openPanel(info.current)} aria-label="Sources and limits for this scene" title="Sources and limits"><Icon name="info" /></button>
+              <button type="button" onClick={() => openPanel(contents.current)} aria-label="Contents and settings" title="Contents and settings"><Icon name="menu" /></button>
+            </div>
+          </div>
+        </header>
+
+        <main className="stage" ref={stage} onScroll={(e) => e.currentTarget.parentElement?.style.setProperty('--scroll', `${-e.currentTarget.scrollTop}px`)}>
+          {layers.map((s) => s === scene
+            ? <section className="scene scene-now" key={s.id} id={s.id} aria-label={s.opener ? `Do you remember ${s.label}?` : s.part !== undefined ? `Section: ${s.label}` : s.label}>{SAID[memories[s.chapter] ?? ''] && SCENES[index - 1]?.opener && <p className="answered">{SAID[memories[s.chapter]]}</p>}<s.Body /></section>
+            : <section className={`scene scene-old tone-${s.tone}`} key={s.id} aria-hidden="true" inert><s.Body /></section>)}
+        </main>
+
+        <footer className="foot">
+          <p className="from">{asked && mode === 'playing' ? 'The story is waiting for your guess.' : scene.opener && mode === 'playing' ? 'Answer, or just let it play.' : index === 1 ? HOW : last ? <><a href="#/other">What else happened</a> <a href="#/report">Read it as one page</a></> : scene.from}</p>
+          <div className="steps" onClick={unfocus}>
+            <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="Back"><Icon name="back" /></button>
+            {index > 0 && !last && <button type="button" className="step-play" aria-label={mode === 'playing' ? 'Pause' : 'Play the story'} title={mode === 'playing' ? 'Pause' : 'Play the story'} onClick={togglePlay}><Icon name={mode === 'playing' ? 'pause' : 'play'} /></button>}
+            {!last && <button type="button" className="step-on" onClick={() => go(1)} aria-label={index === 0 ? 'Start at my own pace' : 'Next'}>{index === 0 && <span>At my own pace</span>}<Icon name="next" /></button>}
+            {last && <button type="button" className="step-on" onClick={() => goTo(0, -1)}><span>Start over</span><Icon name="again" /></button>}
+          </div>
+        </footer>
+        <p className="sr-only" aria-live="polite">Scene {index + 1} of {SCENES.length}: {scene.label}{asked && mode === 'playing' ? ". The story is waiting for your guess." : ""}</p>
+
+        <dialog ref={info} onClose={() => hold('panel', false)} className="sheet" aria-label="Sources and limits" onClick={(e) => e.target === info.current && info.current?.close()}>
+          <div className="sheet-body">
+            <div className="sheet-head"><h2>{index === 0 ? 'About Cebu Wrapped' : 'Behind this scene'}</h2><Close /></div>
+            {index === 0 && <p>{capital(HOW_MANY)} stories from Cebu in 2026, told from public records and news reports, not from a survey. Most happened in Cebu City; a scene says so when a figure covers a wider area. Figures run to 23 December, or to the last month published.</p>}
+            {index > 0 && !scene.sources.length && <p>{scene.part !== undefined ? 'This opens a section. Its stories are grouped by what they have in common, not because one led to another. Each has its own sources.' : scene.opener ? 'The next scene gives the story and its sources. Whether you remembered stays in this tab: nothing is sent or saved.' : 'Your answers stay in this tab: nothing is sent or saved.'}</p>}
+            {More && <div className="notes"><More /></div>}
+            {scene.sources.length > 0 && <MetricList ids={scene.sources} />}
+            <p className="credit">{BOUNDARY_CREDIT} <a href="#/sources">All sources and methods</a></p>
+          </div>
+        </dialog>
+        <dialog ref={contents} onClose={() => hold('panel', false)} className="sheet" aria-label="Contents and settings" onClick={(e) => e.target === contents.current && contents.current?.close()}>
+          <div className="sheet-body">
+            <div className="sheet-head"><h2>Contents</h2><Close /></div>
+            {[...PARTS.map((p, k) => ({ title: p.title, own: inPart(k).map((x) => x.n), k })), { title: 'The end', own: [LAST], k: -1 }].map((g) => (
+              <section className="contents" key={g.title}>
+                {(g.k < 0 || g.own.length > 1) && <h3>{g.k >= 0 ? <button type="button" aria-current={scene.part === g.k ? 'step' : undefined} onClick={() => leap(SCENES.findIndex((s) => s.part === g.k))}>{g.title}</button> : g.title}</h3>}
+                <ol>
+                  {g.own.map((n) => (
+                    <li key={n}>
+                      <p><b>{CHAPTERS[n].title}</b> <em>{CHAPTERS[n].when}</em>{kept.read.has(n) && <small>Read</small>}</p>
+                      <div>{SCENES.map((s, i) => s.chapter === n && !s.opener && s.part === undefined && (
+                        <button type="button" key={s.id} aria-current={i === index ? 'step' : undefined} onClick={() => leap(i)}>{s.label}</button>
+                      ))}</div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))}
+            <p><button type="button" className="button" onClick={() => leap(0)}>Start again</button></p>
+            <div className="settings">
+              <label><input type="checkbox" checked={sound} onChange={switchSound} /> Sound</label>
+              <label><input type="checkbox" checked={!still} onChange={() => setStill(!still)} /> Motion</label>
+            </div>
+            <p className="ways"><a className="button" href="#/other">Other things that happened</a> <a className="button" href="#/report">Read it as one page</a> <a className="button" href="#/sources">Sources and methods</a></p>
+            <p className="credit">Move with a tap, a swipe, the arrow keys or the wheel. Space plays and pauses. Nothing advances on its own unless you press play.</p>
+          </div>
+        </dialog>
+      </div>
+    </StoryContext>
+  );
+}
+
+const Close = () => <form method="dialog"><button className="close" aria-label="Close">✕</button></form>;
+
+const PATHS = {
+  play: PLAY,
+  pause: 'M9 6.5v11M15 6.5v11',
+  on: 'M4 9v6h4l5 4V5L8 9ZM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12',
+  off: 'M4 9v6h4l5 4V5L8 9ZM17 9.5l5 5M22 9.5l-5 5',
+  info: 'M12 11v6M12 7v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  menu: 'M4 7h16M4 12h16M4 17h10',
+  next: 'M5 12h14M13 6l6 6-6 6',
+  back: 'M19 12H5M11 6l-6 6 6 6',
+  again: 'M5 12a7 7 0 1 0 2.5-5.4M5 4v4h4',
+};
+const Icon = ({ name }: { name: keyof typeof PATHS }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]} /></svg>;

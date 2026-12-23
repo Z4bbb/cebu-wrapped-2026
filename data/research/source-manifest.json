@@ -1,0 +1,1390 @@
+{
+ "raw_files": [
+  {
+   "path": "data/research/raw/hdx-cod-ab/package_show.json",
+   "publisher": "NAMRIA and PSA, prepared by UN OCHA",
+   "source_url": "https://data.humdata.org/dataset/cod-ab-phl",
+   "licence": "CC BY-IGO",
+   "reference_period": "valid_from 2025-02-13",
+   "retrieved": "2026-12-22",
+   "bytes": 14581,
+   "sha256": "7a5d4510809fe624fccdaafe51f04102c89a20e249abef841fe70e913e3f1380"
+  },
+  {
+   "path": "data/research/raw/hdx-cod-ab/phl_admin_boundaries.geojson.zip",
+   "publisher": "NAMRIA and PSA, prepared by UN OCHA",
+   "source_url": "https://data.humdata.org/dataset/cod-ab-phl",
+   "licence": "CC BY-IGO",
+   "reference_period": "valid_from 2025-02-13",
+   "retrieved": "2026-12-22",
+   "bytes": 116419739,
+   "sha256": "fee29003cf44e63e0de38753126d9747ab15ab45efba396544dfa7f20faf0799"
+  },
+  {
+   "path": "data/research/raw/psa-openstat/0031A6DPAG0_cebu_city.csv",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2000-2024 by table",
+   "retrieved": "2026-12-22",
+   "bytes": 1656,
+   "sha256": "9dc3508c90ccf49ae90f3d0e6ea5e978fce2a8585575a36bac0b73059a653bf8"
+  },
+  {
+   "path": "data/research/raw/psa-openstat/0071A6DTPH6.jsonstat.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2000-2024 by table",
+   "retrieved": "2026-12-22",
+   "bytes": 7046,
+   "sha256": "4bd93ed5b8fc17e12b64d3fce00cbebf207adc3fa000289be272b7f3688b5234"
+  },
+  {
+   "path": "data/research/raw/psa-openstat/0071A6DTPH6_cebu_city.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2000-2024 by table",
+   "retrieved": "2026-12-22",
+   "bytes": 11478,
+   "sha256": "cf87661661a045eb742bb39a680e2c1a613fb6502995ea3bfaab025fa9b7c16c"
+  },
+  {
+   "path": "data/research/raw/psa-openstat/0071A6DTPH6_cebu_city_labels.csv",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2000-2024 by table",
+   "retrieved": "2026-12-22",
+   "bytes": 2138,
+   "sha256": "5907dbd45ecd54a940b0bec9df35d132096344136b4bd825c6c630a052279d3b"
+  },
+  {
+   "path": "data/research/raw/psa-openstat/0071A6DTPH6_meta.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2000-2024 by table",
+   "retrieved": "2026-12-22",
+   "bytes": 375,
+   "sha256": "5abf14d18b645889d909f1df9fb182bb861470a8355b60d95344c1252098c967"
+  },
+  {
+   "path": "data/research/raw/psa-openstat/0081A6DTPG0_cebu_city.csv",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2000-2024 by table",
+   "retrieved": "2026-12-22",
+   "bytes": 82,
+   "sha256": "2f9ee1ee3bdd0e23acf5a1e85a6f86b8315efd8c160842b505a0847f85e13a64"
+  },
+  {
+   "path": "data/research/raw/psa-openstat/0201A6DPAG0_cebu_city.csv",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2000-2024 by table",
+   "retrieved": "2026-12-22",
+   "bytes": 971,
+   "sha256": "20fa1c85cc246272467a6c49555a220cb8fd912debd9a5f1ad4e3b3af653c725"
+  },
+  {
+   "path": "data/research/raw/psa-openstat/0211A6DAPG0_cebu_city.csv",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2000-2024 by table",
+   "retrieved": "2026-12-22",
+   "bytes": 375,
+   "sha256": "8f5979e6215de21cd61cedfdf640e7104393b241a39df8e0990c343499e9e510"
+  },
+  {
+   "path": "data/research/raw/psa-openstat/0221A6DLPD0_cebu_city.csv",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2000-2024 by table",
+   "retrieved": "2026-12-22",
+   "bytes": 514,
+   "sha256": "120c382e7ae2487199d258e6835b3e5648704b908b4bfbdb369bb0032e541f99"
+  },
+  {
+   "path": "data/research/raw/psa-openstat/0231A6DPUP0_cebu_city.csv",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2000-2024 by table",
+   "retrieved": "2026-12-22",
+   "bytes": 2920,
+   "sha256": "a413a0573079ca154429684a94c4d3559e4c304ed8237762410a38de8ee73bf7"
+  },
+  {
+   "path": "data/research/raw/psa-openstat/geo_codes.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2000-2024 by table",
+   "retrieved": "2026-12-22",
+   "bytes": 1134,
+   "sha256": "30bd790a75b7d5dcff93f8ce4bcce1a37ffed9100d23e9204dc0cdcc1ae12c3f"
+  },
+  {
+   "path": "data/research/raw/hdx-2020-census-total-population-by-barangay_admin4/2020-census-total-popn-brgy_adm4_new-pcode.xlsx",
+   "publisher": "PSA, distributed by OCHA",
+   "source_url": "https://data.humdata.org/dataset/2020-census-total-population-by-barangay_admin4",
+   "licence": "CC BY",
+   "reference_period": "2020-05-01",
+   "retrieved": "2026-12-22",
+   "bytes": 3495795,
+   "sha256": "f98dff5d5c6d87f5ed016954d362069508ac4f9e5316a9c1e8d84b4e004f49cc"
+  },
+  {
+   "path": "data/research/raw/hdx-2020-census-total-population-by-barangay_admin4/package_show.json",
+   "publisher": "PSA, distributed by OCHA",
+   "source_url": "https://data.humdata.org/dataset/2020-census-total-population-by-barangay_admin4",
+   "licence": "CC BY",
+   "reference_period": "2020-05-01",
+   "retrieved": "2026-12-22",
+   "bytes": 7951,
+   "sha256": "619ef9725216cc410bc3e4e44d578898ef0742850f6c6abc86c7dff98211f61c"
+  },
+  {
+   "path": "data/research/raw/hdx-philippines-2015-census-population-admin4-single-age/180816_philippines-population-barangay-admin-4_2015-single-age.csv",
+   "publisher": "PSA, distributed by OCHA",
+   "source_url": "https://data.humdata.org/dataset/philippines-2015-census-population-admin4-single-age",
+   "licence": "CC BY",
+   "reference_period": "2015-08-01",
+   "retrieved": "2026-12-22",
+   "bytes": 24417918,
+   "sha256": "e0bd42d8ed93e1217bff4a6276aa5dd2c74e0037f7551bac34f1e96df89442d5"
+  },
+  {
+   "path": "data/research/raw/hdx-philippines-2015-census-population-admin4-single-age/package_show.json",
+   "publisher": "PSA, distributed by OCHA",
+   "source_url": "https://data.humdata.org/dataset/philippines-2015-census-population-admin4-single-age",
+   "licence": "CC BY",
+   "reference_period": "2015-08-01",
+   "retrieved": "2026-12-22",
+   "bytes": 5221,
+   "sha256": "591f0e667acda6fc4e9fb5ddca01d01d1ab1aab09ecde9182c0fe9638bfe9469"
+  },
+  {
+   "path": "data/research/raw/hdx-popn-single-year-age-sex-and-barangay-census-2020/2020-census-total-popn_single-age_malefemale_admin4.xlsx",
+   "publisher": "PSA, distributed by OCHA",
+   "source_url": "https://data.humdata.org/dataset/popn-single-year-age-sex-and-barangay-census-2020",
+   "licence": "CC BY",
+   "reference_period": "2020-05-01",
+   "retrieved": "2026-12-22",
+   "bytes": 48727855,
+   "sha256": "7865dc000fab8308a6f57f9fe087024b99e9df12df7e9ff61c47c4dbf2263a64"
+  },
+  {
+   "path": "data/research/raw/hdx-popn-single-year-age-sex-and-barangay-census-2020/package_show.json",
+   "publisher": "PSA, distributed by OCHA",
+   "source_url": "https://data.humdata.org/dataset/popn-single-year-age-sex-and-barangay-census-2020",
+   "licence": "CC BY",
+   "reference_period": "2020-05-01",
+   "retrieved": "2026-12-22",
+   "bytes": 5734,
+   "sha256": "31ea1ba2303abdd5a239144cb58243306852c434be8a2dc9da2d0c7fabafd975"
+  },
+  {
+   "path": "data/research/raw/hdx-cod-ps-phl/package_show.json",
+   "publisher": "PSA, distributed by OCHA",
+   "source_url": "https://data.humdata.org/dataset/cod-ps-phl",
+   "licence": "CC BY-IGO",
+   "reference_period": "projections 2022-2025 (not used)",
+   "retrieved": "2026-12-22",
+   "bytes": 25108,
+   "sha256": "cbc12d0373c26838638b97564c18fa5c6e5aeb4cdfea5963c29686afffb82675"
+  },
+  {
+   "path": "data/research/raw/hdx-cod-ps-phl/phl_admpop_2022_2023_2024_2025_v2.xlsx",
+   "publisher": "PSA, distributed by OCHA",
+   "source_url": "https://data.humdata.org/dataset/cod-ps-phl",
+   "licence": "CC BY-IGO",
+   "reference_period": "projections 2022-2025 (not used)",
+   "retrieved": "2026-12-22",
+   "bytes": 315133,
+   "sha256": "8d9dac56f22b2ae0b992e3020d99086992cf271bb98a43ca83dfa2e59050028f"
+  },
+  {
+   "path": "data/research/raw/noah-hazards/Flood_100yr_Cebu.zip",
+   "publisher": "Project NOAH (UP); mirror by BetterGov.ph",
+   "source_url": "https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps",
+   "licence": "ODbL 1.0",
+   "reference_period": "modelled scenarios; no event dates",
+   "retrieved": "2026-12-22",
+   "bytes": 103288999,
+   "sha256": "52c7b3e0a6db23439499d1f5ce281774e60e1dbb5fc845ea7ace374f7b66f9af",
+   "matches_publisher_checksum": true
+  },
+  {
+   "path": "data/research/raw/noah-hazards/Flood_25yr_Cebu.zip",
+   "publisher": "Project NOAH (UP); mirror by BetterGov.ph",
+   "source_url": "https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps",
+   "licence": "ODbL 1.0",
+   "reference_period": "modelled scenarios; no event dates",
+   "retrieved": "2026-12-22",
+   "bytes": 15824437,
+   "sha256": "bb630ac3bd360ad0686d7945ea7c389986e3d97f7d76cf5109645e46941c1ffe",
+   "matches_publisher_checksum": true
+  },
+  {
+   "path": "data/research/raw/noah-hazards/Flood_5yr_Cebu.zip",
+   "publisher": "Project NOAH (UP); mirror by BetterGov.ph",
+   "source_url": "https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps",
+   "licence": "ODbL 1.0",
+   "reference_period": "modelled scenarios; no event dates",
+   "retrieved": "2026-12-22",
+   "bytes": 13979683,
+   "sha256": "d41f470285a91cddcd56af867012f492632805fc6000617ebc3640a65d275fac",
+   "matches_publisher_checksum": true
+  },
+  {
+   "path": "data/research/raw/noah-hazards/Landslide_LandslideHazards_Cebu.zip",
+   "publisher": "Project NOAH (UP); mirror by BetterGov.ph",
+   "source_url": "https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps",
+   "licence": "ODbL 1.0",
+   "reference_period": "modelled scenarios; no event dates",
+   "retrieved": "2026-12-22",
+   "bytes": 224381092,
+   "sha256": "7147cebbb278281c74645a088417f314e3e048c0f1b68a1f8570558691018eb9",
+   "matches_publisher_checksum": true
+  },
+  {
+   "path": "data/research/raw/noah-hazards/NOAH_License.pdf",
+   "publisher": "Project NOAH (UP); mirror by BetterGov.ph",
+   "source_url": "https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps",
+   "licence": "ODbL 1.0",
+   "reference_period": "modelled scenarios; no event dates",
+   "retrieved": "2026-12-22",
+   "bytes": 42365,
+   "sha256": "e3933744260e95d1dc150363eff208ade38ac3857f8396ac1269f30c1e78564d",
+   "matches_publisher_checksum": true
+  },
+  {
+   "path": "data/research/raw/noah-hazards/README.md",
+   "publisher": "Project NOAH (UP); mirror by BetterGov.ph",
+   "source_url": "https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps",
+   "licence": "ODbL 1.0",
+   "reference_period": "modelled scenarios; no event dates",
+   "retrieved": "2026-12-22",
+   "bytes": 16978,
+   "sha256": "f3ec6067f6de854cdeb46b4252d4391450c3233bfdc463891779c93438864e01"
+  },
+  {
+   "path": "data/research/raw/noah-hazards/Storm_Surge_StormSurgeAdvisory4_Cebu.zip",
+   "publisher": "Project NOAH (UP); mirror by BetterGov.ph",
+   "source_url": "https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps",
+   "licence": "ODbL 1.0",
+   "reference_period": "modelled scenarios; no event dates",
+   "retrieved": "2026-12-22",
+   "bytes": 19108658,
+   "sha256": "820b34e260ca3253d15d4ac9c1ad78e0fd670418012466b54158523b2225b287",
+   "matches_publisher_checksum": true
+  },
+  {
+   "path": "data/research/raw/mgb/GDI_Detailed_Flood_Susceptibility_Public_cebu_city_clip.geojson",
+   "publisher": "DENR Mines and Geosciences Bureau",
+   "source_url": "https://controlmap.mgb.gov.ph/arcgis/rest/services/GeospatialDataInventory_Public",
+   "licence": "none stated",
+   "reference_period": "not stated",
+   "retrieved": "2026-12-23",
+   "bytes": 611667,
+   "sha256": "64f2d8a41bc581bd4286a1b99e486a25990ef68a6b24959be47c453519f8ceec"
+  },
+  {
+   "path": "data/research/raw/mgb/GDI_Detailed_Rain_induced_Landslide_Susceptibility_Public_cebu_city_clip.geojson",
+   "publisher": "DENR Mines and Geosciences Bureau",
+   "source_url": "https://controlmap.mgb.gov.ph/arcgis/rest/services/GeospatialDataInventory_Public",
+   "licence": "none stated",
+   "reference_period": "not stated",
+   "retrieved": "2026-12-23",
+   "bytes": 1608638,
+   "sha256": "61ec1f494fd7d23b8bb5378f6ccf649ad7918bf8d59de3d89228cab759f26834"
+  },
+  {
+   "path": "data/research/raw/eos-kalmaegi/fpm.zip",
+   "publisher": "Earth Observatory of Singapore",
+   "source_url": "https://data.humdata.org/dataset/eos-rs-philippines-central-typhoon-kalmaegi-floods-nov-2025",
+   "licence": "CC BY 4.0",
+   "reference_period": "image of 2025-11-04",
+   "retrieved": "2026-12-22",
+   "bytes": 18735849,
+   "sha256": "c93b7a4fcfa31a2d61afb38a2d6bc229d46ba42a77fed2ef43850e4b02d1ac39"
+  },
+  {
+   "path": "data/research/raw/eos-kalmaegi/fpm_shp.zip",
+   "publisher": "Earth Observatory of Singapore",
+   "source_url": "https://data.humdata.org/dataset/eos-rs-philippines-central-typhoon-kalmaegi-floods-nov-2025",
+   "licence": "CC BY 4.0",
+   "reference_period": "image of 2025-11-04",
+   "retrieved": "2026-12-23",
+   "bytes": 980480,
+   "sha256": "5855f2d05d645f84625ed2379ee85b2b643c8dc0a0713433f6554cb2963d730c"
+  },
+  {
+   "path": "data/research/raw/osm/buildings.json",
+   "publisher": "OpenStreetMap contributors (Overpass API)",
+   "source_url": "https://www.openstreetmap.org/copyright",
+   "licence": "ODbL 1.0",
+   "reference_period": "snapshot at retrieval",
+   "retrieved": "2026-12-22",
+   "bytes": 13301901,
+   "sha256": "c4171d27cfa48c62d12bc5ccb7097f5db9d18fab355fa8c344039255a605d580"
+  },
+  {
+   "path": "data/research/raw/osm/poi.json",
+   "publisher": "OpenStreetMap contributors (Overpass API)",
+   "source_url": "https://www.openstreetmap.org/copyright",
+   "licence": "ODbL 1.0",
+   "reference_period": "snapshot at retrieval",
+   "retrieved": "2026-12-22",
+   "bytes": 487209,
+   "sha256": "1f45914be5f653d6d8d3f2c7ecac7b6b5b69b7673d954167a67c3b81b53cbb48"
+  },
+  {
+   "path": "data/research/raw/osm/roads.json",
+   "publisher": "OpenStreetMap contributors (Overpass API)",
+   "source_url": "https://www.openstreetmap.org/copyright",
+   "licence": "ODbL 1.0",
+   "reference_period": "snapshot at retrieval",
+   "retrieved": "2026-12-22",
+   "bytes": 11004260,
+   "sha256": "14ba323b1102af67472372052206f5939544df4329f1eb996b5c59a1e6bb93fa"
+  },
+  {
+   "path": "data/research/raw/open-meteo/daily_cebu_city.json",
+   "publisher": "Open-Meteo historical archive (reanalysis model)",
+   "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+   "licence": "CC BY 4.0",
+   "reference_period": "2000-01-01 to 2026-12-15",
+   "retrieved": "2026-12-22",
+   "bytes": 278071,
+   "sha256": "173c810a1e320ed663757dde1d0e2c074fbdccc90a72cf5efc0d71a25279347f"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/areas_index.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 159533,
+   "sha256": "870179ced4c394328f70a4867dba29f7429ae5d48781a1e031c62149b6904788"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/areas_index_meta.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 22518,
+   "sha256": "20829ee3663c5da2d27574877b0060ecbe1570d98613b4bdcd365e3e5ba242c8"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/b30_index.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 4437931,
+   "sha256": "533e7935f0d03ba489bb1266c0cc433dc0e8a4efd5f353436c7b9e026eb409e8"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/b30_index_meta.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 20512,
+   "sha256": "fb2573ab159bbae82e881187ed5c94a23200ad09d41b372daae65b4d7943b954"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/b30_yoy.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 3218775,
+   "sha256": "cdb1574733ae16babc27af640aec2f67dcfddb74c8dbb3771d6e1e6535fad7ce"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/b30_yoy_meta.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 20540,
+   "sha256": "4ee8761c8291466183a82f1ba0e941b0e3422c587bd823c36c5a68165f1f77c9"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/cpi_index.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 4812406,
+   "sha256": "c378c813d28c196d16701f91f383275d8c549ed8e2d764d55f7adf9d0c1e3799"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/cpi_index_meta.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 22518,
+   "sha256": "20829ee3663c5da2d27574877b0060ecbe1570d98613b4bdcd365e3e5ba242c8"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/cpi_yoy.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 3349100,
+   "sha256": "e38261f7b5196e9d68ac7f8689951b14a543b2a2022f187e241d2aea880a3f9b"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/cpi_yoy_meta.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 22520,
+   "sha256": "73bb19bfe35ae13bae6acba63bca0aed1900e1bef0ff8ae9fdd67cb27f156f5d"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/weights_all.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 34131,
+   "sha256": "acb3d59f3fafec6e924b78dcaca10b63e47e09e8e6103ca080f83b93a9b20eb3"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/weights_all_meta.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 22197,
+   "sha256": "7d471ccc50b2ea21ce3487d53eae9f3c3db467c80916d35e0602abefc607aadb"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/weights_bottom30.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 29672,
+   "sha256": "884ee200cbeda411164b9148f66f666a5f9af77475d8fb524247de2e432dc663"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/weights_bottom30_areas.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 2247,
+   "sha256": "ab77b7751241e3bccdb0c4104006d99fb2ddc375f7a12bb3a1071e853c2df3de"
+  },
+  {
+   "path": "data/research/raw/psa-openstat-cpi/weights_bottom30_meta.json",
+   "publisher": "Philippine Statistics Authority",
+   "source_url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI/",
+   "licence": "PSA data; reuse terms not reviewed",
+   "reference_period": "2018-01 to 2026-11",
+   "retrieved": "2026-12-23",
+   "bytes": 20112,
+   "sha256": "a05892c2804b70c824bbc62085d4d573d72584701b3e5e827ddeeab7aa9d4ebe"
+  },
+  {
+   "path": "data/research/raw/m05/openmeteo_air.json",
+   "publisher": "OpenStreetMap (Overpass) and Open-Meteo",
+   "source_url": "https://overpass-api.de/ ; https://open-meteo.com/",
+   "licence": "ODbL 1.0 (osm_*); CC BY 4.0 (openmeteo_*)",
+   "reference_period": "snapshot 2026-12-22; weather to 2026-12-20",
+   "retrieved": "2026-12-23",
+   "bytes": 604097,
+   "sha256": "efa843e17388dd199c887240b66cda167f57b417dbca2715c9c22949c38afd62"
+  },
+  {
+   "path": "data/research/raw/m05/openmeteo_daily.json",
+   "publisher": "OpenStreetMap (Overpass) and Open-Meteo",
+   "source_url": "https://overpass-api.de/ ; https://open-meteo.com/",
+   "licence": "ODbL 1.0 (osm_*); CC BY 4.0 (openmeteo_*)",
+   "reference_period": "snapshot 2026-12-22; weather to 2026-12-20",
+   "retrieved": "2026-12-23",
+   "bytes": 278221,
+   "sha256": "d3499840e61bdaa1b3493c960a0887bc120549773fcfef457a33671b2ef7766d"
+  },
+  {
+   "path": "data/research/raw/m05/osm_cafes_2019.json",
+   "publisher": "OpenStreetMap (Overpass) and Open-Meteo",
+   "source_url": "https://overpass-api.de/ ; https://open-meteo.com/",
+   "licence": "ODbL 1.0 (osm_*); CC BY 4.0 (openmeteo_*)",
+   "reference_period": "snapshot 2026-12-22; weather to 2026-12-20",
+   "retrieved": "2026-12-23",
+   "bytes": 25836,
+   "sha256": "d772ddd25cb892f15aa5a5c05707fdb51ec78ae4f92b51b4e888a53266efe1ec"
+  },
+  {
+   "path": "data/research/raw/m05/osm_cafes_2022.json",
+   "publisher": "OpenStreetMap (Overpass) and Open-Meteo",
+   "source_url": "https://overpass-api.de/ ; https://open-meteo.com/",
+   "licence": "ODbL 1.0 (osm_*); CC BY 4.0 (openmeteo_*)",
+   "reference_period": "snapshot 2026-12-22; weather to 2026-12-20",
+   "retrieved": "2026-12-23",
+   "bytes": 37129,
+   "sha256": "255e0fe09ea24e1de6b4ec64ecc7ba8ca1a97af2a82ccf96b4f3aa7223db011b"
+  },
+  {
+   "path": "data/research/raw/m05/osm_cafes_2024.json",
+   "publisher": "OpenStreetMap (Overpass) and Open-Meteo",
+   "source_url": "https://overpass-api.de/ ; https://open-meteo.com/",
+   "licence": "ODbL 1.0 (osm_*); CC BY 4.0 (openmeteo_*)",
+   "reference_period": "snapshot 2026-12-22; weather to 2026-12-20",
+   "retrieved": "2026-12-23",
+   "bytes": 43235,
+   "sha256": "4c584cfba8981aad9587ca0f53f584299ec333f560c44b20ab0ba1c4571edc0e"
+  },
+  {
+   "path": "data/research/raw/m05/osm_cafes_2025.json",
+   "publisher": "OpenStreetMap (Overpass) and Open-Meteo",
+   "source_url": "https://overpass-api.de/ ; https://open-meteo.com/",
+   "licence": "ODbL 1.0 (osm_*); CC BY 4.0 (openmeteo_*)",
+   "reference_period": "snapshot 2026-12-22; weather to 2026-12-20",
+   "retrieved": "2026-12-23",
+   "bytes": 49320,
+   "sha256": "026e7f3950e7d834b3843640450b981cd1485ecfe5b377028ac6ef6a68581729"
+  },
+  {
+   "path": "data/research/raw/m05/osm_cafes_2026.json",
+   "publisher": "OpenStreetMap (Overpass) and Open-Meteo",
+   "source_url": "https://overpass-api.de/ ; https://open-meteo.com/",
+   "licence": "ODbL 1.0 (osm_*); CC BY 4.0 (openmeteo_*)",
+   "reference_period": "snapshot 2026-12-22; weather to 2026-12-20",
+   "retrieved": "2026-12-23",
+   "bytes": 62775,
+   "sha256": "7c11afc167bca71b78fffa81ca485273f8a41acdffde178bfdcd18677a009a03"
+  },
+  {
+   "path": "data/research/raw/m05/osm_lifestyle.json",
+   "publisher": "OpenStreetMap (Overpass) and Open-Meteo",
+   "source_url": "https://overpass-api.de/ ; https://open-meteo.com/",
+   "licence": "ODbL 1.0 (osm_*); CC BY 4.0 (openmeteo_*)",
+   "reference_period": "snapshot 2026-12-22; weather to 2026-12-20",
+   "retrieved": "2026-12-23",
+   "bytes": 384926,
+   "sha256": "506af4be5dd29091e8b68d7395294a7eded629de3629150a58b8573e135b7ccd"
+  },
+  {
+   "path": "data/research/raw/web/_fetch_log.json",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 20255,
+   "sha256": "2f47a3591a8eb8cda3b00b25ac3356200d3c9cbce9dd82459848f4143cea887e"
+  },
+  {
+   "path": "data/research/raw/web/airport.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 767821,
+   "sha256": "70780e7e1d61ef81161eeb41ace511a32f0625c3138ac569ce229ad923a81d55"
+  },
+  {
+   "path": "data/research/raw/web/asean-holiday.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 211993,
+   "sha256": "986946ad23df7f41145cdb5281b24d7b70f3d9da6634bf8851ad760196daee0c"
+  },
+  {
+   "path": "data/research/raw/web/binaliw-30days.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 229256,
+   "sha256": "7776dceddc8852406f7e2f2135dbb86dfedbff31af20d973d33d04c5c1a0f547"
+  },
+  {
+   "path": "data/research/raw/web/binaliw-closed.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 343141,
+   "sha256": "5a38c563002455274c5ac3caa2cd1a23118b87232ebd6788255b41344454f716"
+  },
+  {
+   "path": "data/research/raw/web/binaliw-denr.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 234184,
+   "sha256": "10cd7b74d65fb3c36c92e1af7dd96c369028605232b17833fc466284665cc307"
+  },
+  {
+   "path": "data/research/raw/web/binaliw-dromic.pdf",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 1657738,
+   "sha256": "441e1aa1da4eaeb568e6399c7f3e05a72270f3a9a9fc3f20551a3aca605db2c9"
+  },
+  {
+   "path": "data/research/raw/web/binaliw-lifted.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 778926,
+   "sha256": "0fb38cc9fcea28dc37e26e9ab8fb8e693ce2f089a14d961b5ff3e520d44b0317"
+  },
+  {
+   "path": "data/research/raw/web/binaliw-mgb.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 214695,
+   "sha256": "b2d195d0664ea4238eeac994e12fec9948fceab89372a8b61b54293b6deefc7b"
+  },
+  {
+   "path": "data/research/raw/web/binaliw.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 230805,
+   "sha256": "eb9188aa8ff687299db8175640d2a2640d740db32d98d9106f8fb8aab2f767d9"
+  },
+  {
+   "path": "data/research/raw/web/brownout-sep.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 218842,
+   "sha256": "f71d7c8bec784a56766a80f763c99f6bacdb7b71131923ff4d49674bfa22be2a"
+  },
+  {
+   "path": "data/research/raw/web/brt-mb.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 133342,
+   "sha256": "62d566ba5aa3b01d1bab8059166ee6edd44d76345dfb0e8c796bb797981afdd0"
+  },
+  {
+   "path": "data/research/raw/web/cafe-247.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 213050,
+   "sha256": "d6ee4607c5930a8d0883cbb8fa2a4433934699fd5d6eb6732ac368b76c7ead6f"
+  },
+  {
+   "path": "data/research/raw/web/cafe-boom.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 780713,
+   "sha256": "586e1f13f9b20275a769dcf54cc209c50ca2fd592a970f1b3f1cc5c1e40d4fbd"
+  },
+  {
+   "path": "data/research/raw/web/cafe-chains.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 779176,
+   "sha256": "5a08d483035b8a3e778222ffc9b492b854033049bab6a7ca6278a9386faf71c1"
+  },
+  {
+   "path": "data/research/raw/web/cafes-bos.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 211531,
+   "sha256": "9765293b5eafd067ec19f33d010614bb36cbcf73b14e744899ba11b30d55759b"
+  },
+  {
+   "path": "data/research/raw/web/cbrt.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 135502,
+   "sha256": "e537579a1d73ffbf85569a40339b3ef343af6f5bc3046a9612382e66dbce2df3"
+  },
+  {
+   "path": "data/research/raw/web/classrooms.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 221389,
+   "sha256": "1b79848e6c4c06923044b5567dc65bedb9fcf044609c11cd3ccd63e3beb37541"
+  },
+  {
+   "path": "data/research/raw/web/cpi-press-nov.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 776825,
+   "sha256": "9f48f6058d5514f507881f364d9adb364914100f379c78d1779785797b03c447"
+  },
+  {
+   "path": "data/research/raw/web/crashes.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 216474,
+   "sha256": "6ef1d5c7630e6829524d5cf55816604eaba81150448355ae9b740a65b1159034"
+  },
+  {
+   "path": "data/research/raw/web/dengue-2025.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 119649,
+   "sha256": "da4c57965826d3e295ca72ca58e0384f3f0e742c0521886e543e9cf7613ea846"
+  },
+  {
+   "path": "data/research/raw/web/dengue-jul-b.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 782562,
+   "sha256": "1d46378ac6424516bf5906db18562f64b8b091a7a876d9386fa3785d71c30a18"
+  },
+  {
+   "path": "data/research/raw/web/dengue-jul.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 221371,
+   "sha256": "6301ab8471dc8ec6a30c35a9fff863d4bde7f2e613d701e7dc3e77fddfd98ab7"
+  },
+  {
+   "path": "data/research/raw/web/dengue-nov.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 310571,
+   "sha256": "e09ad8898e818ae6f5592a98bc62bc58ebfcfd385b3ee57a4276d5fc15aba614"
+  },
+  {
+   "path": "data/research/raw/web/dengue.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 784951,
+   "sha256": "6678e56574a58f5e5a412d48fd2c7f524372304607162e19699ab6b0e0ac8236"
+  },
+  {
+   "path": "data/research/raw/web/fares.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 225585,
+   "sha256": "d0870916a57f16f4c251a2f4047dd7dcbf0a3bf6347d5ec96719e8942959e0d2"
+  },
+  {
+   "path": "data/research/raw/web/fire.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 218535,
+   "sha256": "7239083c9a60791bbd43c64291690bb46f44632efdfc4af362a90fe0da5982dc"
+  },
+  {
+   "path": "data/research/raw/web/flood-cdn.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 226604,
+   "sha256": "26a55773431f4d48ee6ceec3d02ae899bbe8c7ea12eb2b0168068caecc64e376"
+  },
+  {
+   "path": "data/research/raw/web/flood-freeman.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 224937,
+   "sha256": "6bc40ac55df7f6f6857fa50e196b8fab0b7beada06278dde6e9b0ed1571701f1"
+  },
+  {
+   "path": "data/research/raw/web/flood-guadalupe.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 770455,
+   "sha256": "f68a9d048e75f1f61a23d4c750461c69ee52b410a72c6e2186dceb51103e298b"
+  },
+  {
+   "path": "data/research/raw/web/flood-jul.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 236656,
+   "sha256": "c57e6fb9a4185ed8b4fb7814fa622d372c65d493b781de6f462c832504722608"
+  },
+  {
+   "path": "data/research/raw/web/flood-pagasa.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 219084,
+   "sha256": "3975e7ea7aaa58133864c00651ac1647060d8aeee8a093bbdf6ef75c9c597c02"
+  },
+  {
+   "path": "data/research/raw/web/flood-sunstar.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 788353,
+   "sha256": "6da17136c97cf04f535591bc126dd340ed3faa0aec8d8af3016967149fd24743"
+  },
+  {
+   "path": "data/research/raw/web/flood-why.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 796115,
+   "sha256": "41d6414adfa177a3d178d5bf6200d29edb628b8f681612b1f8d4de8bd976d4de"
+  },
+  {
+   "path": "data/research/raw/web/gb-61km.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 776200,
+   "sha256": "7763391415d74835b3c5b060f78e72d87a13e6dae5be62121aa92ef93caba088"
+  },
+  {
+   "path": "data/research/raw/web/gb-dec.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 223965,
+   "sha256": "b46042ed74ba25b49556bf58d3fe5b33aa8f3f3971066d3d68c5e66a6a137d1f"
+  },
+  {
+   "path": "data/research/raw/web/half-year.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 224955,
+   "sha256": "28887ef3ed6d4c80f674f9fb9a43e97bec21992561676f4a3f59e618a0f25702"
+  },
+  {
+   "path": "data/research/raw/web/haze.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 681303,
+   "sha256": "ce4ca63ac02bd9f4427e6c5d87df2165e500ce3b505248a963da7160d4fb9f6b"
+  },
+  {
+   "path": "data/research/raw/web/heat.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 776595,
+   "sha256": "8a2cd09e63d1e1ebef7500506fa83ef2dae951e88d7b14db9615eb233d9bfd9c"
+  },
+  {
+   "path": "data/research/raw/web/marathon-medal.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 250501,
+   "sha256": "c5f92d13001410d807896a6be6a291fe70964fa1f7bb603ada416aacca55cca6"
+  },
+  {
+   "path": "data/research/raw/web/marathon.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 206069,
+   "sha256": "eef74ad03fff3bbcfffbcc55fc1aedc050effef1ba4d28d9803881768153fc6e"
+  },
+  {
+   "path": "data/research/raw/web/pb-bai2.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 793203,
+   "sha256": "c718170f305ddbfc57ac41bd77f873f850a1894a6086eeec314889053c29cb32"
+  },
+  {
+   "path": "data/research/raw/web/pb-cityopen.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 162435,
+   "sha256": "ccf1ea5052f5c5b0226e05c9fd8cc4abd9dd800956df540cdd91cfc088f485c4"
+  },
+  {
+   "path": "data/research/raw/web/pb-costs.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 795309,
+   "sha256": "31780c7f3868376a3567b83fb210d5342a62a73f287c1941d580f09341f0666c"
+  },
+  {
+   "path": "data/research/raw/web/pb-home.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 230268,
+   "sha256": "0fe904759f87fd36d623e969553345bc5fc9ecae0ab6a50261c3b86d07c73055"
+  },
+  {
+   "path": "data/research/raw/web/pb-launch.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 218671,
+   "sha256": "be2fa843a52f16005d71fc164c5608290cf5c8008152683ef0d420c168f6c8fc"
+  },
+  {
+   "path": "data/research/raw/web/pb-open.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 773927,
+   "sha256": "bef611e12d9124ea594613d5dee924e243d3f24a59a99b50f7d5cc5a0864bcc4"
+  },
+  {
+   "path": "data/research/raw/web/pickleball-bai.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 130587,
+   "sha256": "ad6b8ea0d2946f8f2c48e7d82d5ecfcd7927b24170e584860989a7c641d09a77"
+  },
+  {
+   "path": "data/research/raw/web/pickleball-dir-b.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 149631,
+   "sha256": "5262aeb82f0b6ecad760f609dd69d87e5afa134aa9c77a8cb9cece64d541ba0b"
+  },
+  {
+   "path": "data/research/raw/web/poverty-2023.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 219068,
+   "sha256": "17645d0da1f9f735a66ea5224910f267987886826c2762d5e5f7cce448ef38c5"
+  },
+  {
+   "path": "data/research/raw/web/pw-187.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 207291,
+   "sha256": "7e4316e317e08bd4d5e856d02ab88163fe7d1a4b3275eabbe7e74adaffc35ab8"
+  },
+  {
+   "path": "data/research/raw/web/pw-aug13.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 206099,
+   "sha256": "f38b0a544c77e43d601572ffd20d835ebed0450fefb12960b5e42b74af146c5b"
+  },
+  {
+   "path": "data/research/raw/web/pw-count.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 175164,
+   "sha256": "911e7d0b049c5efda2682135425165c47660cf88de430e2792ba5a46a518b0c8"
+  },
+  {
+   "path": "data/research/raw/web/pw-days.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 322263,
+   "sha256": "03ae0039a2939911ab673183453e1c24079d3bef310093330d3b74aab278a9f9"
+  },
+  {
+   "path": "data/research/raw/web/pw-may.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 213387,
+   "sha256": "2fb37fd397b7af50da7959b12b4e3947506d0817769d813040114952a72a3bb0"
+  },
+  {
+   "path": "data/research/raw/web/pw-may14.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 224073,
+   "sha256": "59c1b42f2996ea9aa0c6ff36554f453df7522490c6f45f9a8b1c80d79e523a8e"
+  },
+  {
+   "path": "data/research/raw/web/pw-mb.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 123011,
+   "sha256": "1314b4796fd4f5f3d19432f73166e75ac6f2d89c29d47a6b95d796922d8183ed"
+  },
+  {
+   "path": "data/research/raw/web/pw-nov.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 230442,
+   "sha256": "c18146aedabba98ca8a2c9a723547841d40f540b9bbae8baf62b2f7b3c72ea42"
+  },
+  {
+   "path": "data/research/raw/web/pw-sep.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 218841,
+   "sha256": "ce512a4c8ec39b16f1e55566a327a31839c1349c76b6007428e8c3f1b1eb4a11"
+  },
+  {
+   "path": "data/research/raw/web/pw-sep08.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 239575,
+   "sha256": "d063c6feaaa70e861e3bae0b2aa0d720c208447d1c77aaf034e64da88383beab"
+  },
+  {
+   "path": "data/research/raw/web/pw-sunstar.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 787051,
+   "sha256": "b918167fd0c121487429f4e533ca9f01efd9cc038011ba2aa6ffdbed07d88fda"
+  },
+  {
+   "path": "data/research/raw/web/rabies.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 783125,
+   "sha256": "ef5ebfec50b93fa26a0152d3b2fbfdb80b3d65d9c0f5b9c54b5a2bfbc39d443a"
+  },
+  {
+   "path": "data/research/raw/web/runs.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 214044,
+   "sha256": "77728bf75abd5b89e9c9bcd772aeeb17cbe1c2f501f06b3e0aaeec94a711dd1c"
+  },
+  {
+   "path": "data/research/raw/web/sinulog-37.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 256716,
+   "sha256": "c3cdc37e42289432bd5133396aea60f31b22e54332ac00a1e711346f66dafc21"
+  },
+  {
+   "path": "data/research/raw/web/sinulog-40.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 777284,
+   "sha256": "3928dd14adba2930a72162565928340551021b67c7fdb7705a25073867e71f7e"
+  },
+  {
+   "path": "data/research/raw/web/sinulog-hotels.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 212778,
+   "sha256": "ee27df2f9d1ef74fff30c4e9e92319fe4f54bf699d71d7ca7385a253b8493a41"
+  },
+  {
+   "path": "data/research/raw/web/sinulog-list.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 39307,
+   "sha256": "f3ae41f60851d8fc1a154073180d1688bd7d14532b493d8d190eb33ff243eaaf"
+  },
+  {
+   "path": "data/research/raw/web/sinulog-trash.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 778543,
+   "sha256": "7da47789c6174184d6b35a97fe843f83273f647aaccc2efcff8a04d570ff6da2"
+  },
+  {
+   "path": "data/research/raw/web/sinulog.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 331698,
+   "sha256": "b102ce5badad6a356919e9a69e42baed0aee65c60d053d9be6269139519fd304"
+  },
+  {
+   "path": "data/research/raw/web/tourism.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 165523,
+   "sha256": "28f93edacb7eb6204f134d2aeffe5b2504ab7fc47180c5a76740975d487664f0"
+  },
+  {
+   "path": "data/research/raw/web/waste-hauling.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 224117,
+   "sha256": "73a3e97ff99c6e8ac11419a7a619c5141c0fb2f6507fbf4e48ad986906310d12"
+  },
+  {
+   "path": "data/research/raw/web/waste.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 795806,
+   "sha256": "17c3d5a060e89f31f7149222cc5ae821c9347b6fbe1ae282bc22d120cadaf211"
+  },
+  {
+   "path": "data/research/raw/web/water-2027.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 298907,
+   "sha256": "31ae15628634764e9afe528921aab98ed2d1cfd8595d534e5c7d6a89575516ef"
+  },
+  {
+   "path": "data/research/raw/web/water-jaclupan.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 219168,
+   "sha256": "88e389f8c1a994e26f0aa8fbb3bf6df98b0f87c52bb9e838228e77121bc62126"
+  },
+  {
+   "path": "data/research/raw/web/water-leak.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 257763,
+   "sha256": "8532d4e1f7a8e27a85b82750c3ac5c3ef3cfe870c928ffd2f2f13bdd2ecf1da9"
+  },
+  {
+   "path": "data/research/raw/web/water-rate.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 223447,
+   "sha256": "639929a38741149e574afa03eefc2dcfd96bb5e9f1830a3219fe512f43a1db07"
+  },
+  {
+   "path": "data/research/raw/web/wk-city.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 220930,
+   "sha256": "30da3f44b87892dad44d1dfa4b4c55a85bc2ed9fff3e6d315fb0749e156994d2"
+  },
+  {
+   "path": "data/research/raw/web/wk-sep.html",
+   "publisher": "News and agency pages; URL per file in _fetch_log.json",
+   "source_url": "docs/research/M0_5_SOURCE_REGISTER.md",
+   "licence": "copyright of each publisher; internal evidence only",
+   "reference_period": "2024-12 to 2026-12",
+   "retrieved": "2026-12-23",
+   "bytes": 228810,
+   "sha256": "8f700d8050113af2a2470c76f8b752244e5ab817d210605eeff702178350c239"
+  },
+  {
+   "path": "data/research/raw/iem-metar/RPVM_2026-07-29_31.csv",
+   "publisher": "Mactan airport weather reports, archived by Iowa Environmental Mesonet",
+   "source_url": "https://mesonet.agron.iastate.edu/request/download.phtml",
+   "licence": "terms not reviewed; internal evidence only",
+   "reference_period": "2026-07-29 to 2026-07-31",
+   "retrieved": "2026-12-23",
+   "bytes": 8752,
+   "sha256": "bc7e5f884c3a1ae8dabc11877cc89dcaee11d46f9f005329ad8df831bf5f42ee"
+  }
+ ]
+}

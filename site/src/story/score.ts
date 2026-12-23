@@ -1,0 +1,40 @@
+/**
+ * When things happen in a scene. Each block carries its place in the order (`reveal(n)`, as `--d`); this gives it a moment, as `--t`, and every
+ * drawing inside a block starts from the block's own `--t`. The map, which belongs to no block, starts from `--map-t`.
+ * Read by hand, a scene is there at once, in one quick run. Played, the headline comes first, then the telling and the drawing side by side, each block
+ * waiting until the one before it has been mostly read.
+ */
+const words = (e: Element) => (e.textContent ?? '').trim().split(/\s+/).filter(Boolean).length;
+const clamp = (low: number, n: number, high: number) => Math.min(high, Math.max(low, n));
+const LEAD = 0.08;
+
+/** Sets the moments and returns how long the scene should stay when the story plays itself, in milliseconds. `act` is how long its drawing needs, in seconds; a scene that `asks` leaves time to answer. */
+export function setScore(story: HTMLElement, { playing, quiet, act = 3, asks }: { playing: boolean; quiet?: boolean; act?: number; asks?: boolean }): number {
+  const scene = story.querySelector<HTMLElement>('.scene-now');
+  if (!scene) return 6000;
+  const blocks = [...scene.querySelectorAll<HTMLElement>('.r')];
+  const order = (b: HTMLElement) => Number(b.style.getPropertyValue('--d'));
+  const drawn = (b: HTMLElement) => Boolean(b.closest('.pic'));
+  const lead = quiet ? 0.2 : LEAD;
+  const least = Math.min(...blocks.map(order));
+  /** Puts blocks one after another from a moment, and returns when the last has been read. A block that is already on keeps its moment, or it would play again. */
+  const lay = (some: HTMLElement[], from: number, [short, long]: [number, number]) => {
+    let t = from;
+    for (const d of [...new Set(some.map(order))].sort((x, y) => x - y)) {
+      const mine = some.filter((b) => order(b) === d);
+      for (const b of mine) if (!b.style.getPropertyValue('--t')) b.style.setProperty('--t', `${t.toFixed(2)}s`);
+      t += playing ? clamp(short, mine.reduce((n, b) => n + words(b), 0) * 0.2, long) : quiet ? 0.2 : 0.09;
+    }
+    return t;
+  };
+  // the headline first; then the telling and the drawing go on side by side, so the picture is never late
+  const opening = lay(blocks.filter((b) => order(b) === least), lead, [0.6, 2]);
+  const told = lay(blocks.filter((b) => order(b) > least && !drawn(b)), opening, [0.5, 3.4]);
+  const shown = lay(blocks.filter((b) => order(b) > least && drawn(b)), opening, [2, 3.6]);
+  const t = Math.max(told, shown);
+  const map = playing ? Math.min(opening, 1.6) : 0.3;
+  const drawing = opening;
+  story.style.setProperty('--map-t', `${map.toFixed(2)}s`);
+  story.style.setProperty('--pace', playing ? '1.5' : '1');
+  return Math.max(2800 + Math.min(80, words(scene)) * 270, (t + (asks ? 4 : 1.5)) * 1000, (drawing + act + 2) * 1000);
+}

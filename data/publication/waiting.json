@@ -1,0 +1,39 @@
+{
+ "brownouts": [
+  {
+   "date": "2026-05-13",
+   "headline": "About an hour at a time",
+   "detail": "Rotational cuts in parts of Cebu.",
+   "source": "SunStar",
+   "url": "https://www.sunstar.com.ph/cebu/rolling-blackouts-hit-parts-of-cebu"
+  },
+  {
+   "date": "2026-08-17",
+   "headline": "187 areas in one afternoon",
+   "detail": "On the schedule for Metro Cebu and nearby towns.",
+   "source": "CDN, from the Visayan Electric schedule",
+   "url": "https://cebudailynews.inquirer.net/758032/another-wave-of-rolling-brownouts-hits-187-areas-in-metro-cebu"
+  },
+  {
+   "date": "2026-09-05",
+   "headline": "Up to two and a half hours",
+   "detail": "Some cuts were extended as the shortage grew.",
+   "source": "CDN, citing Visayan Electric",
+   "url": "https://cebudailynews.inquirer.net/764153/cebu-faces-longer-brownouts-as-visayas-power-shortage-worsens"
+  }
+ ],
+ "alerts": {
+  "yellow": "The grid's spare power is below what it keeps to cover a sudden failure.",
+  "red": "There is not enough power to meet demand and keep the grid stable.",
+  "source": "Manila Bulletin, quoting the grid operator (NGCP)",
+  "url": "https://mb.com.ph/2026/05/14/rotational-brownouts-cripple-cebu"
+ },
+ "stations": {
+  "names": [
+   "Fuente",
+   "Cebu Normal University",
+   "Cebu South Bus Terminal"
+  ],
+  "url": "https://www.bworldonline.com/the-nation/2026/03/12/736053/cebu-brt-begins-partial-operations/"
+ }
+}

@@ -1,0 +1,6 @@
+data/research/raw/
+__pycache__/
+*.part
+node_modules/
+dist/
+site/shots/
