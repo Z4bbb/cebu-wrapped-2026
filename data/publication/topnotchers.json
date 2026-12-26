@@ -122,6 +122,26 @@
    "url": "https://usc.edu.ph/usc-tops-2026-pharmacist-board-exam-grabs-1st-place-three-top-10-spots"
   },
   {
+   "month": "Oct",
+   "exam": "Naval architect",
+   "name": "King Jos Rydan Relatorres",
+   "school": "University of Cebu",
+   "place": "campus not named in the report",
+   "rating": 85.3,
+   "tied": false,
+   "url": "https://www.gmanetwork.com/news/topstories/nation/1005643/university-of-cebu-grad-tops-naval-architects-computer-based-licensure-exam/story/"
+  },
+  {
+   "month": "Nov",
+   "exam": "Dentist",
+   "name": "Glee Helani Timcang",
+   "school": "Southwestern University",
+   "place": "Cebu City",
+   "rating": 90.23,
+   "tied": false,
+   "url": "https://www.gmanetwork.com/news/topstories/nation/1012759/southwestern-university-grad-tops-november-2026-dentists-licensure-exam/story/"
+  },
+  {
    "month": "Nov",
    "exam": "Chemical engineer",
    "name": "Timothy John Jala",
@@ -155,12 +175,13 @@
   {
    "school": "University of Cebu",
    "place": "Cebu City, Mandaue and Lapu-Lapu",
-   "people": 33,
-   "how": "18 teachers, 9 customs brokers, 5 appraisers, 1 mechanical engineer; one of the appraisers also placed as a broker",
+   "people": 34,
+   "how": "18 teachers, 9 customs brokers, 5 appraisers, 1 mechanical engineer, 1 naval architect; one of the appraisers also placed as a broker",
    "urls": [
     "https://www.sunstar.com.ph/superbalita-cebu/27-ka-uc-topnotchers-misidlak-sa-cuble-lept",
     "https://uc.edu.ph/news/uc-produces-5-reale-topnotchers-extends-5-year-streak-2/",
-    "https://www.sunstar.com.ph/cebu/cebu-grad-tops-august-2026-mechanical-engineer-licensure-exam"
+    "https://www.sunstar.com.ph/cebu/cebu-grad-tops-august-2026-mechanical-engineer-licensure-exam",
+    "https://www.gmanetwork.com/news/topstories/nation/1005643/university-of-cebu-grad-tops-naval-architects-computer-based-licensure-exam/story/"
    ]
   },
   {
@@ -199,6 +220,16 @@
    ]
   },
   {
+   "school": "Southwestern University",
+   "place": "Cebu City",
+   "people": 5,
+   "how": "4 dentists in November and 1 nurse",
+   "urls": [
+    "https://www.gmanetwork.com/news/topstories/nation/1012759/southwestern-university-grad-tops-november-2026-dentists-licensure-exam/story/",
+    "https://www.sunstar.com.ph/cebu/9-cebu-nursing-grads-land-in-top-10-of-august-september-2026-pnle"
+   ]
+  },
+  {
    "school": "Cebu Eastern College",
    "place": "Cebu City",
    "people": 3,
@@ -210,8 +241,8 @@
   {
    "school": "Other schools, one each",
    "place": "Cebu City",
-   "people": 3,
-   "how": "Southwestern University, CCMC College of Nursing, UP Cebu",
+   "people": 2,
+   "how": "CCMC College of Nursing, UP Cebu",
    "urls": [
     "https://www.sunstar.com.ph/cebu/9-cebu-nursing-grads-land-in-top-10-of-august-september-2026-pnle",
     "https://www.manilatimes.net/2026/05/15/regions/cebuano-shiela-marie-manabat-fulfills-dream-ranks-7th-in-2026-teacher-exam/2344169"

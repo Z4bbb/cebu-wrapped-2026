@@ -27,7 +27,7 @@ export function Sinulog() {
     <div className="lay wide side">
       <div className="words">
         <h2 {...reveal(0, 'say')}>Sinulog was over before 8&nbsp;p.m.</h2>
-        <p {...reveal(1, 'lede')}>City officials said that had never happened before. The parade set off at 9 in the morning, so that people would not have to wait into the night.</p>
+        <p {...reveal(1, 'lede')}>It was a first for the festival, SunStar reported. The parade set off at 9 in the morning, and the mayor said ending early would spare people a long wait.</p>
       </div>
       <div className="pic clock">
         {DAYS.map((d, k) => (
@@ -49,7 +49,7 @@ export function Sinulog() {
 
 export const SinulogMore = () => (
   <>
-    <p>The mayor said the earlier finish was meant to spare devotees and spectators long hours of waiting and fatigue. Three guest groups also performed, for 40 performances in all. <Cite id="SIN-05">SunStar</Cite></p>
-    <p>The peak crowd was put at {(num('SIN-01') / 1e6).toFixed(1)} million. That is an estimate of attendance, not a count of different people, and how it was made was not reported. <Cite id="SIN-01">Source</Cite></p>
+    <p>City officials said the early end was planned. &ldquo;The first time in the history of the Sinulog Festival&rdquo; is the newspaper&rsquo;s line, not theirs. Three guest groups also performed, for 40 performances in all. <Cite id="SIN-05">SunStar</Cite></p>
+    <p>The city disaster office put the crowd at about {(num('SIN-01') / 1e6).toFixed(1)} million, as of 6:17 p.m., using what it called the Maximum Occupancy Limit. That is an estimate of attendance, not a count of different people. <Cite id="SIN-01">SunStar</Cite></p>
   </>
 );

@@ -48,6 +48,10 @@ export interface SceneDef {
   sound?: Sound;
   /** Seconds the scene's drawing needs before the story may move on, when it plays itself. 3 unless given. */
   act?: number;
+  /** Seconds the scene stays when it plays itself, instead of the time worked out from its words. */
+  stay?: number;
+  /** Seconds before its first words, when it plays itself. */
+  lead?: number;
 }
 
 const both = (...n: string[]) => n.flatMap((id) => [`COL-${id}-CC`, `COL-${id}-PH`]);
@@ -56,7 +60,7 @@ const RET = prices.items.map((i) => `RET-${i.id.toUpperCase()}`);
 
 type Told = Omit<SceneDef, 'chapter' | 'tone'> & { tone?: Tone };
 const told: Told[][] = [
-  [{ id: 'cover', label: 'Start', map: 'cover', Body: Cover, sources: [], from: '' }],
+  [{ id: 'cover', label: 'Start', map: 'cover', lead: 1.5, stay: 7, Body: Cover, sources: [], from: '' }],
   [{ id: 'walk', label: 'The walk', map: 'dawn', act: 5, Body: Walk, More: WalkMore, sources: ['FIE-01', 'FIE-02', 'FIE-05'], from: 'City disaster office estimate, relayed by police' }],
   [{ id: 'sinulog', label: 'Sinulog', map: 'off', act: 6, Body: Sinulog, More: SinulogMore, sources: ['SIN-05', 'SIN-06', 'SIN-07', 'SIN-02', 'SIN-04', 'SIN-01'], from: 'SunStar, 18 January' }],
   [{ id: 'pride', label: 'Pride', map: 'off', Body: Pride, More: PrideMore, sources: ['PRI-01', 'PRI-02'], from: 'Cebu Pride Movement, via The Freeman' }],

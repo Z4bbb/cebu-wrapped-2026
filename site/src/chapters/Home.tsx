@@ -90,12 +90,14 @@ export function Climb() {
 const BILLS = [['March', 'ELC-01'], ['November', 'ELC-02'], ['December', 'ELC-03']].map(([month, id]) => ({ month, php: Math.round(num(id) * prices.example_kwh) }));
 const topBill = Math.max(...BILLS.map((b) => b.php));
 claim(BILLS[1].php === topBill && BILLS[2].php > BILLS[0].php, 'the bill peaked in November and stayed above March');
+const rates = prices.rates.map((r) => r.php_per_kwh);
+claim(prices.rates.length === 12 && Math.min(...rates) === num('ELC-01') && Math.max(...rates) === num('ELC-02'), 'March had the lowest rate of the year and November the highest');
 export function Light() {
   return (
     <div className="lay split">
       <div className="words">
         <h2 {...reveal(0, 'say')}>And the light bill.</h2>
-        <p {...reveal(1, 'lede')}>The same {prices.example_kwh} kilowatt-hours cost ₱{fmt(BILLS[0].php)} in March and ₱{fmt(BILLS[1].php)} in November. December came down a little.</p>
+        <p {...reveal(1, 'lede')}>The same {prices.example_kwh} kilowatt-hours cost ₱{fmt(BILLS[0].php)} in March, the year&rsquo;s lowest month, and ₱{fmt(BILLS[1].php)} in November, its highest.</p>
         <p {...reveal(3, 'aside')}>An example, not an average bill. {metric('ELC-01').geography.split(' (')[0]}, which is wider than Cebu City.</p>
       </div>
       <ul {...reveal(2, 'pic bills')}>
@@ -115,5 +117,5 @@ export const ClimbMore = () => (
   </>
 );
 export const LightMore = () => (
-  <p>The rate per kilowatt-hour, with all charges, was <Cite id="ELC-01">₱{num('ELC-01')} in March</Cite>, <Cite id="ELC-02">₱{num('ELC-02')} in November</Cite> and <Cite id="ELC-03">₱{num('ELC-03')} in December</Cite>. Over the year to November, electricity in Cebu City averaged {num('COL-06-CC')}% more than in the same months of 2025.</p>
+  <p>The rate per kilowatt-hour, with all charges, was <Cite id="ELC-01">₱{num('ELC-01')} in March</Cite>, <Cite id="ELC-02">₱{num('ELC-02')} in November</Cite> and <Cite id="ELC-03">₱{num('ELC-03')} in December</Cite>. The March rate is from a table that a solar company, GoSolar PH, compiled from the utility&rsquo;s rate cards. Over the year to November, electricity in Cebu City averaged {num('COL-06-CC')}% more than in the same months of 2025.</p>
 );

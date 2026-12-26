@@ -78,6 +78,6 @@ Text never goes inside the court: it stretched the boxes until the lines were wr
 | What climbed | Nine bars that hid direction | Nine lines leaving one point: up, level or down |
 | Courts | Lines only | Floor, tinted kitchen, lines and net, from one set of measurements |
 | The ceiling | A grid of 127 outlined boxes | 127 tiles on the hall's curve, the same hall as the scene before |
-| First places | Thirteen ruled rows | Rows without rules; a month is written once |
+| First places | Fifteen ruled rows | Rows without rules; a month is written once |
 
 Kept, and only softened: the walk, the brownout map, the Pride flag and marchers, the scale, the light bill, the hall.

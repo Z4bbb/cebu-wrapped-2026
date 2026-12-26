@@ -1,8 +1,9 @@
 /**
  * The story's own time. Everything that moves or waits runs on it, so holding it stops the page mid-gesture: words arriving, a map in flight,
- * a number counting. Letting go carries on from the same instant. It is held by the reader, by an open panel, or by the tab being away.
+ * a number counting. Letting go carries on from the same instant. It is held by the reader, by an open panel, or by the tab being away,
+ * and for as long as a finger or mouse button stays down.
  */
-type Reason = 'reader' | 'panel' | 'away';
+type Reason = 'reader' | 'panel' | 'away' | 'finger';
 const held = new Set<Reason>();
 let gone = 0;
 let since = performance.now();

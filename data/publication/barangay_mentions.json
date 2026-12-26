@@ -87,6 +87,10 @@
    "brownout-0513",
    "brownout-0528"
   ],
+  "0730600046": [
+   "brownout-0817",
+   "brownout-0513"
+  ],
   "0730600020": [
    "brownout-0817",
    "water-1012"
@@ -141,9 +145,6 @@
   "0730600042": [
    "brownout-0513"
   ],
-  "0730600046": [
-   "brownout-0513"
-  ],
   "0730600078": [
    "brownout-0513"
   ],
@@ -188,6 +189,9 @@
    "brownout-0513",
    "brownout-0529",
    "water-1012"
+  ],
+  "0730600022": [
+   "brownout-0513"
   ],
   "0730600014": [
    "brownout-0528"
@@ -286,7 +290,6 @@
  },
  "not_matched": [
   "'Basak' alone (two barangays share the name)",
-  "Santo Niño (no record under that name in our 80)",
   "'Banilad' on 13 May (Cebu City and Mandaue each have one)",
   "streets and sitios"
  ]

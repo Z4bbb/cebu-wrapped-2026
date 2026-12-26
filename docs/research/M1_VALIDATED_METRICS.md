@@ -171,7 +171,7 @@ Evidence: A = official dataset or publication; B = credible report naming its of
 - **BRT-03**: World Bank, Cebu Bus Rapid Transit project (P119343), restructuring paper. <https://documents1.worldbank.org/curated/en/099051426000554629/pdf/P119343-3d51f111-781a-42d5-b5c5-4b22d0092b56.pdf>. Published/updated: not recorded. Collected: 2026-12-23. Method: As reported. Limits: Lowered because two of three work packages and the traffic technology were removed. The later report marks the result 'Achieved'. Check: Wording found in saved page.
 - **BRT-04, BRT-05**: World Bank, Cebu Bus Rapid Transit project (P119343), status report, 30 Sep 2026. <https://documents1.worldbank.org/curated/en/099093026094537032/pdf/P119343-457ef782-9c04-4074-9d62-e8009f7bd59b.pdf>. Published/updated: not recorded. Collected: 2026-12-23. Method: As reported. Limits: Average for public transport users. How it was measured is not described in the report. Check: Wording found in saved page.
 - **JEE-01**: The Freeman, citing transport leaders. <https://www.philstar.com/the-freeman/cebu-news/2026/04/07/2519242/amid-fuel-hikes-weak-demand-public-transport-shrinks-40-percent>. Published/updated: 2026-04-07T00:00:00+08:00. Collected: 2026-12-23. Method: As reported. Limits: Transport leaders' estimate, not a count. One federation's own figures, from 800-900 units to about 600, make a quarter to a third. Check: Wording found in saved page.
-- **JEE-02**: The Freeman, citing a cooperatives' federation. <https://www.philstar.com/the-freeman/cebu-news/2026/04/07/2519242/amid-fuel-hikes-weak-demand-public-transport-shrinks-40-percent>. Published/updated: 2026-04-07T00:00:00+08:00. Collected: 2026-12-23. Method: As reported. Limits: Said by the federation's president. Before the fuel shock it was around 1,000 to 1,500. Check: Wording found in saved page.
+- **JEE-02**: The Freeman, citing a cooperatives' federation. <https://www.philstar.com/the-freeman/cebu-news/2026/04/07/2519242/amid-fuel-hikes-weak-demand-public-transport-shrinks-40-percent>. Published/updated: 2026-04-07T00:00:00+08:00. Collected: 2026-12-23. Method: As reported. Limits: Said by the federation's president. Modern jeepney drivers only. Before the fuel shock it was around 1,000 to 1,500. Check: Wording found in saved page.
 - **JEE-03**: Rappler. <https://www.rappler.com/philippines/visayas/cebu-commuters-struggle-higher-fare-oil-price-hikes/>. Published/updated: 2026-03-31T06:25:52+00:00. Collected: 2026-12-23. Method: As reported. Limits: One person's experience. Check: Wording found in saved page.
 - **STR-01**: SunStar, citing Piston Cebu. <https://www.sunstar.com.ph/cebu/transport-group-holds-2nd-strike-in-a-week>. Published/updated: 2026-03-27T12:44:04Z. Collected: 2026-12-23. Method: As reported. Limits: The organisers' own assessment. The city transport office disputed it. Check: Wording found in saved page.
 - **STR-02**: SunStar, citing the Cebu City Transportation Office. <https://www.sunstar.com.ph/cebu/transport-group-holds-2nd-strike-in-a-week>. Published/updated: 2026-03-27T12:44:04Z. Collected: 2026-12-23. Method: As reported. Limits: A statement about key intersections at peak hours, not every route. Check: Wording found in saved page.
@@ -309,8 +309,8 @@ Evidence: A = official dataset or publication; B = credible report naming its of
 
 ### Provenance
 
-- **FIE-01**: SunStar, citing police. <https://www.sunstar.com.ph/cebu/240000-people-join-2026-walk-with-jesus>. Published/updated: 2026-01-08T03:27:29Z. Collected: 2026-12-23. Method: As reported. Limits: City disaster office estimate relayed by police. Foot procession only; not unique residents. Check: Wording found in saved page.
-- **FIE-02**: SunStar, citing police. <https://www.sunstar.com.ph/cebu/240000-people-join-2026-walk-with-jesus>. Published/updated: 2026-01-08T03:27:29Z. Collected: 2026-12-23. Method: As reported. Limits: Police estimate for the same procession. Check: Wording found in saved page.
+- **FIE-01**: SunStar, citing the city disaster office. <https://www.sunstar.com.ph/cebu/240000-people-join-2026-walk-with-jesus>. Published/updated: 2026-01-08T03:27:29Z. Collected: 2026-12-23. Method: As reported. Limits: City disaster office estimate relayed by police. Foot procession only; not unique residents. Check: Wording found in saved page.
+- **FIE-02**: SunStar, citing the city police. <https://www.sunstar.com.ph/cebu/240000-people-join-2026-walk-with-jesus>. Published/updated: 2026-01-08T03:27:29Z. Collected: 2026-12-23. Method: As reported. Limits: Police estimate for the same procession. The 2026 figure is the disaster office's, so the difference is not a measured rise. Check: Wording found in saved page.
 - **FIE-03, FIE-04**: Cebu Daily News, citing city officials. <https://cebudailynews.inquirer.net/689387/fiesta-senor-2026-safe-orderly-fluvial-parade-solemn-foot-procession>. Published/updated: Sat, 17 Jan 2026 20:17:48 PST. Collected: 2026-12-23. Method: As reported. Limits: City officials' estimate. Check: Wording found in saved page.
 - **FIE-05**: Cebu Daily News. <https://cebudailynews.inquirer.net/685963/over-240000-join-walk-with-jesus-as-fiesta-senor-2026-opens>. Published/updated: Thu, 08 Jan 2026 09:36:09 PST. Collected: 2026-12-23. Method: As reported. Limits: The crowd estimate for this walk used the Jacobs method (area times density), according to the city disaster council's head. Check: Wording found in saved page.
 - **MIS-01**: Cebu Daily News. <https://cebudailynews.inquirer.net/794753/misa-de-gallo-day-1-cebu-faithful-gather-at-the-cathedral>. Published/updated: Wed, 16 Dec 2026 18:00:00 PST. Collected: 2026-12-23. Method: As reported. Limits: One church, described by a reporter; not a crowd estimate and not comparable with January's. Check: Wording found in saved page.
@@ -341,7 +341,7 @@ Evidence: A = official dataset or publication; B = credible report naming its of
 | PLA-01 | Gold medals, regional school games | 146 | gold medals | Cebu City delegation | Mar 2026 | B | press-relayed official figure | eligible |
 | PLA-02 | Older residents at the first Senior Citizens Fun Walk | 1000 | people (at least) | Cebu City Sports Center | 21 Aug 2026 | B | press report | eligible with caveat |
 | PLA-03 | Usual length of the ECYY community run | 5 to 10 | kilometres | Streets of Cebu City | reported Jun 2026 | B | press release | eligible with caveat |
-| PLA-04 | Public hearing on a pickleball court behind the parish church | 18 Dec 2026 | date | Barangay Mabolo, Cebu City | Dec 2026 | B | press report | eligible with caveat |
+| PLA-04 | Public hearing on a pickleball court behind the parish church | 18 Dec 2026 | date | Barangay Mabolo, Cebu City | 18 Dec 2026 | B | press report | eligible with caveat |
 
 ### Provenance
 
@@ -363,13 +363,13 @@ Evidence: A = official dataset or publication; B = credible report naming its of
 - **PLA-01**: SunStar, citing the Department of Education. <https://www.sunstar.com.ph/cebu/ni%C3%B1os-keep-cviraa-title>. Published/updated: 2026-03-27T10:56:03Z. Collected: 2026-12-23. Method: As reported. Limits: none noted Check: Wording found in saved page.
 - **PLA-02**: SunStar. <https://www.sunstar.com.ph/cebu/cebu-seniors-step-up-for-active-aging>. Published/updated: 2026-08-22T11:01:00Z. Collected: 2026-12-23. Method: As reported. Limits: none noted Check: Wording found in saved page.
 - **PLA-03**: SunStar Superbalita. <https://www.sunstar.com.ph/superbalita-cebu/ecyy-community-run-mihiusa-sa-komunidad-sa-runners-sa-sugbo>. Published/updated: 2026-06-15T11:44:22Z. Collected: 2026-12-23. Method: As reported. Limits: From a press release. No count of runners was given. Check: Wording found in saved page.
-- **PLA-04**: Bombo Radyo Cebu. <https://cebu.bomboradyo.com/planong-pagtukod-og-pickle-ball-court-likod-sa-simbahan-sa-mabolo-gikwestiyon-sa-mga-parokyano/>. Published/updated: 2026-12-21T00:06:16+08:00. Collected: 2026-12-23. Method: As reported. Limits: No decision had been reported. Check: Wording found in saved page.
+- **PLA-04**: Bombo Radyo Cebu. <https://cebu.bomboradyo.com/planong-pagtukod-og-pickle-ball-court-likod-sa-simbahan-sa-mabolo-gikwestiyon-sa-mga-parokyano/>. Published/updated: 2026-12-21T00:06:16+08:00. Collected: 2026-12-23. Method: As reported. Limits: The hearing was held. No decision had been reported by 21 December. Check: Wording found in saved page.
 
 ## sinulog
 
 | ID | Metric | Value | Unit | Geography | Period | Level | Class | Eligibility |
 |---|---|---|---|---|---|---|---|---|
-| SIN-01 | Peak crowd estimate | 5200000 | people (estimate) | Cebu City | 18 Jan 2026 | B | estimate | eligible with caveat |
+| SIN-01 | Crowd estimate | 5200000 | people (estimate) | Cebu City | 18 Jan 2026, as of 6:17 p.m. | B | estimate | eligible with caveat |
 | SIN-02 | Competing contingents | 37 | contingents | Cebu City | 18 Jan 2026 | B | count | eligible |
 | SIN-03 | Waste generated (mayor's estimate) | 700-1000 | metric tons | Cebu City | Sinulog 2026 | B | estimate | eligible with caveat |
 | SIN-04 | Contingents, a year earlier | 43 | contingents | Cebu City | Jan 2025 | B | press report | eligible with caveat |
@@ -379,11 +379,11 @@ Evidence: A = official dataset or publication; B = credible report naming its of
 
 ### Provenance
 
-- **SIN-01**: GMA News. <https://www.gmanetwork.com/news/topstories/regions/973407/sinulog-2026-crowd-hits-5-2m-over-100-persons-fainted/story/>. Published/updated: 2026-01-19T21:51:51+08:00. Collected: 2026-12-23. Method: As reported. Limits: Method and estimating agency not stated. Earlier same-day estimates were lower. Not a count of unique visitors. Check: Wording found in saved page.
+- **SIN-01**: SunStar, citing the city disaster office. <https://www.sunstar.com.ph/cebu/sinulog-2026-wraps-up-early-drawing-52m-spectators>. Published/updated: 2026-01-18T12:45:59Z. Collected: 2026-12-23. Method: As reported. Limits: Made with what the office called the Maximum Occupancy Limit. Not a count of different people. Check: Wording found in saved page.
 - **SIN-02**: Inquirer. <https://newsinfo.inquirer.net/2169761/tagbilaran-makes-historic-debut-at-sinulog-2026>. Published/updated: Mon, 19 Jan 2026 04:35:00 PST. Collected: 2026-12-23. Method: As reported. Limits: Some reports say 40, which includes 3 guest performers. Check: Organiser's published list reproduces 12 out-of-town + 8 province + 17 city = 37.
 - **SIN-03**: SunStar, citing Mayor Nestor Archival. <https://www.sunstar.com.ph/cebu/archival-calls-sinulog-2026-successful-but-flags-sanitation-restroom-woes>. Published/updated: 2026-01-20T16:02:10Z. Collected: 2026-12-23. Method: As reported. Limits: Wide range; comparisons with earlier years conflict. Check: Wording found in saved page.
 - **SIN-04**: SunStar. <https://www.sunstar.com.ph/cebu/sinulog-2026-wraps-up-early-drawing-52m-spectators>. Published/updated: 2026-01-18T12:45:59Z. Collected: 2026-12-23. Method: As reported. Limits: Reported as contingents; the 2026 count is competing contingents, with three guests on top. Check: Wording found in saved page.
-- **SIN-05**: SunStar, citing city officials. <https://www.sunstar.com.ph/cebu/sinulog-2026-wraps-up-early-drawing-52m-spectators>. Published/updated: 2026-01-18T12:45:59Z. Collected: 2026-12-23. Method: As reported. Limits: City officials called it the first time in the festival's history. Check: Wording found in saved page.
+- **SIN-05**: SunStar. <https://www.sunstar.com.ph/cebu/sinulog-2026-wraps-up-early-drawing-52m-spectators>. Published/updated: 2026-01-18T12:45:59Z. Collected: 2026-12-23. Method: As reported. Limits: SunStar called it the first time in the festival's history. Officials said the early end was planned. Check: Wording found in saved page.
 - **SIN-06**: SunStar. <https://www.sunstar.com.ph/cebu/sinulog-2026-wraps-up-early-drawing-52m-spectators>. Published/updated: 2026-01-18T12:45:59Z. Collected: 2026-12-23. Method: As reported. Limits: none noted Check: Wording found in saved page.
 - **SIN-07**: SunStar. <https://www.sunstar.com.ph/cebu/sinulog-2026-wraps-up-early-drawing-52m-spectators>. Published/updated: 2026-01-18T12:45:59Z. Collected: 2026-12-23. Method: As reported. Limits: In 2025 the street dancing began around 2 p.m., the same report says. Check: Wording found in saved page.
 
@@ -430,10 +430,10 @@ Evidence: A = official dataset or publication; B = credible report naming its of
 | ID | Metric | Value | Unit | Geography | Period | Level | Class | Eligibility |
 |---|---|---|---|---|---|---|---|---|
 | TOP-04 | Cebu graduates in the national top 10, September teachers' exam | 205 | people | Schools across Cebu | Sep 2026 | B | press report | eligible with caveat |
-| TOP-01 | National first places in PRC board exams | 13 | first places (at least) | Schools across Cebu | PRC exams, Jan-Nov 2026 | B | derived by us | eligible with caveat |
-| TOP-02 | Professions with a first placer | 9 | professions | Schools across Cebu | PRC exams, Jan-Nov 2026 | B | derived by us | eligible with caveat |
-| TOP-03 | People in a national top ten | 284 | people (at least) | Schools across Cebu | PRC exams, Jan-Nov 2026 | B | derived by us | eligible with caveat |
-| TOP-05 | First places from Cebu City schools or campuses | 9 | first places | Cebu City | PRC exams, Jan-Nov 2026 | B | derived by us | eligible with caveat |
+| TOP-01 | National first places in PRC board exams | 15 | first places (at least) | Schools across Cebu | PRC exams, Jan-Nov 2026 | B | derived by us | eligible with caveat |
+| TOP-02 | Professions with a first placer | 11 | professions | Schools across Cebu | PRC exams, Jan-Nov 2026 | B | derived by us | eligible with caveat |
+| TOP-03 | People in a national top ten | 289 | people (at least) | Schools across Cebu | PRC exams, Jan-Nov 2026 | B | derived by us | eligible with caveat |
+| TOP-05 | First places from Cebu City schools or campuses | 10 | first places | Cebu City | PRC exams, Jan-Nov 2026 | B | derived by us | eligible with caveat |
 
 ### Provenance
 
@@ -441,7 +441,7 @@ Evidence: A = official dataset or publication; B = credible report naming its of
 - **TOP-01**: Our count from school and press reports, listed in topnotchers.json. <https://www.sunstar.com.ph/cebu/cit-u-topnotchers-share-board-exam-preparation-challenges-future-plans>. Published/updated: see each report. Collected: 2026-12-23. Method: Each one read in a school's or news report. Limits: Five were shared with others. A minimum. Check: Wording found in every saved page.
 - **TOP-02**: Our count from school and press reports, listed in topnotchers.json. <https://www.sunstar.com.ph/cebu/cit-u-topnotchers-share-board-exam-preparation-challenges-future-plans>. Published/updated: see each report. Collected: 2026-12-23. Method: Distinct exams in the same list. Limits: Teachers count once. Check: Wording found in every saved page.
 - **TOP-03**: Our count from school and press reports, listed in topnotchers.json. <https://www.ctu.edu.ph/2026/12/126-ctu-board-exam-topnotchers-receive-%E2%82%B111-44m-in-cash-incentives/>. Published/updated: see each report. Collected: 2026-12-23. Method: Schools' and press counts added by school, each person once. Limits: A minimum. Teachers' lists are long because of ties. Several smaller schools are not included. Check: Wording found in every saved page.
-- **TOP-05**: Our count from school and press reports, listed in topnotchers.json. <https://www.sunstar.com.ph/cebu/cit-u-topnotchers-share-board-exam-preparation-challenges-future-plans>. Published/updated: see each report. Collected: 2026-12-23. Method: By the campus named in the report. Limits: One more is from Mandaue and three from Danao and Dumanjug. Check: Wording found in every saved page.
+- **TOP-05**: Our count from school and press reports, listed in topnotchers.json. <https://www.sunstar.com.ph/cebu/cit-u-topnotchers-share-board-exam-preparation-challenges-future-plans>. Published/updated: see each report. Collected: 2026-12-23. Method: By the campus named in the report. Limits: One more is from Mandaue, three from Danao and Dumanjug, and one from a University of Cebu campus the report does not name. Check: Wording found in every saved page.
 
 ## prices
 

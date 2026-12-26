@@ -23,7 +23,7 @@ Scene names are the page links.
 | `vegetables` | P149.50, nationally P105.90 | Guess, stacks | `COL-03-*` | Under 2% of the basket |
 | `raise` | Minimum wage +7.8%, prices +7.8%, poorest 30%'s food +12.4% | Three bars | `WAG-*`, `COL-*` | Legal minimum; no cause |
 | `jeepneys` | About 40% of public transport stopped in April | Ten jeepneys, four outlined | `JEE-*` | Leaders' estimate, wider than the city |
-| `power` | 24 of 80 barangays on the 17 August schedule | Lit map, lookup | `PWR-03` to `PWR-05` | A barangay left off could still have lost power |
+| `power` | 25 of 80 barangays on the 17 August schedule | Lit map, lookup | `PWR-03` to `PWR-05` | A barangay left off could still have lost power |
 | `bus` | **3,570** riders met a target cut from 87,000 to 3,600 | Guess, 87 marks | `BRT-*` | Most of the route was dropped; trips got faster |
 | `rain` | 22 mm; water reportedly at a basketball ring | To scale, silent | `RAI-*` | No hill reading found |
 | `homes` | 170 families, P108.46 million, due August 2021 | 170 dark windows, silent | `HOM-*` | No ruling on responsibility |

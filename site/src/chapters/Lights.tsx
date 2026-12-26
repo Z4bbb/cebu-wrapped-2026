@@ -19,7 +19,7 @@ const event = (id: string) => mentions.events.find((e) => e.id === id)!;
 const options = [...shapes].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
 
 claim(DAYS.every((d) => event(d.id)), 'every day on the switch has a source');
-claim(namedOn('brownout-0817').size === 24 && shapes.length === 80, '24 of 80 barangays are on the August schedule');
+claim(namedOn('brownout-0817').size === 25 && shapes.length === 80, '25 of 80 barangays are on the August schedule');
 claim(num('PWR-05') === 1 && num('PWR-10') === 2 && num('PWR-11') === 2.5, 'brownouts went from about one hour to around two, and up to two and a half were announced');
 claim(metric('PWR-07').value === '24 Aug 2026', 'brownouts were called daily from 24 August');
 claim(metric('PWR-08').geography.includes('not Cebu City'), 'the sudden outage of 19 May was north of the city');
@@ -97,7 +97,7 @@ export function Longer() {
 
 export const TurnsMore = () => (
   <>
-    <p>The utility names &ldquo;portions of&rdquo; a barangay, so a dark shape was not all dark. The lists: {DAYS.map((d, i) => <span key={d.id}>{i > 0 && '; '}<Link url={event(d.id).url}>{d.label}</Link></span>)}. Names shared with another city, such as Banilad in May, are left off.</p>
+    <p>The utility names &ldquo;portions of&rdquo; a barangay, so a dark shape was not all dark. The lists: {DAYS.map((d, i) => <span key={d.id}>{i > 0 && '; '}<Link url={event(d.id).url}>{d.label}</Link></span>)}. Names shared with another city, such as Banilad in May, are left off. The national register calls Santo Niño &ldquo;Central&rdquo;.</p>
     <p>To 3 September the grid operator had issued <Cite id="PWR-01">{num('PWR-01')} yellow and {num('PWR-02')} red alerts</Cite>. Those cover all the Visayas; an alert is not a blackout on your street. Officials blamed power plants that had broken down, not the lines in the city.</p>
   </>
 );

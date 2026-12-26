@@ -35,8 +35,8 @@ from the story).
 
 - **Where the reader is:** the bar names the section and the place in it, then the story and its date, at every size. Contents is grouped the
   same way and marks stories already read. A date is an event, a period or "Throughout 2026", never a month picked for a year-long story.
-- **Movement:** right side or swipe left goes on, left side or swipe right goes back; also arrow keys, space, wheel and the
-  visible buttons. Nothing advances on its own unless the reader presses play; it then plays each scene at reading pace and waits at the two guesses (see `PLAYABLE_STORY.md`). Taps on the map, buttons and lists never move the story. A scene marked `quiz` holds
+- **Movement:** right side or swipe left goes on, left side or swipe right goes back; also arrow keys and wheel. The story plays by itself at reading pace,
+  except with reduced motion; holding, Space or the pause button stops it, and a guess gives its answer after ten seconds (see `PLAYABLE_STORY.md`). Taps on the map, buttons and lists never move the story. A scene marked `quiz` holds
   the first "next" to show its answer. On a screen too short for a scene, "next" shows the rest first.
 - **Colour, drawings, sound:** see [ART_DIRECTION.md](ART_DIRECTION.md). Seven flat fields, one accent each. The Pride flag and the Sinulog pennants are the exceptions.
 - **Type:** Rubik throughout. It has no peso sign, so that one character comes from Archivo. See [Art direction](ART_DIRECTION.md).

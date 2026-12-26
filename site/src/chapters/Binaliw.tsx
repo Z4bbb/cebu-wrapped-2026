@@ -32,7 +32,8 @@ export function After() {
   return (
     <div className="lay wide side">
       <div className="words">
-        <h2 {...reveal(0, 'say')}>The city&rsquo;s garbage then went to Aloguinsan, {road}&nbsp;kilometers away.</h2>
+        <h2 {...reveal(0, 'say')}>From late February, the city&rsquo;s garbage went to Aloguinsan, {road}&nbsp;kilometers away.</h2>
+        <p {...reveal(1, 'lede')}>A nearer landfill, in Consolacion, had just turned the trucks away.</p>
       </div>
       <svg {...reveal(1, 'pic road')} preserveAspectRatio="xMinYMid" viewBox={`0 -1 ${road + 2} ${length + 8}`} role="img" aria-label={`Cebu City, about ${length} kilometers from north to south, standing beside a road of ${road} kilometers, both to one scale`}>
         <g transform={`scale(${length / HEIGHT})`}><path className="whole" d={silhouette} /></g>
@@ -41,7 +42,7 @@ export function After() {
         <text className="far" x="0" y={length + 6}>{road} km by road to Aloguinsan</text>
       </svg>
       <div className="columns">
-        <p {...reveal(2, 'lede')}>The city set aside ₱{num('GAR-08')} billion for garbage this year. It opened bids for a disposal contractor three more times, and nobody bid.</p>
+        <p {...reveal(2, 'lede')}>The city set aside ₱{num('GAR-08')} billion for garbage this year. A first try at hiring a disposal contractor failed in May. In three more, nobody bid.</p>
         <p {...reveal(3, 'lede')}>In December, the city said it hoped to use Binaliw again early next year.</p>
       </div>
     </div>

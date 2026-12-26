@@ -34,6 +34,10 @@ def check(name, ok, detail=""):
     checks[name] = detail or "ok"
 
 
+# PSA's register calls barangay 0730600022 "Central"; the city, the power company and the press call it Santo Ni\u00f1o.
+SHOWN = {"Central": "Santo Ni\u00f1o (Central)"}
+
+
 def day(path):
     return datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
 
@@ -140,7 +144,7 @@ for i, r in merged.iterrows():
     age = {str(y): {k: round(100 * t[r.psgc][k] / t[r.psgc]["total"], 1) for k in ("age_0_14", "age_15_64", "age_65_plus")}
            for y, t in ((2015, a2015), (2020, a2020))}
     profiles.append({
-        "psgc": r.psgc, "name": r["name"],
+        "psgc": r.psgc, "name": SHOWN.get(r["name"], r["name"]),
         "population": {str(y): int(r[f"population_{y}"]) for y in (2015, 2020, 2024)},
         "change_2015_2024_pct": float(r.pct_change_2015_2024),
         "change_2020_2024_pct": float(r.pct_change_2020_2024),
@@ -187,7 +191,7 @@ simple = shapely.coverage_simplify(full.geometry.values, 15)  # metres; keeps sh
 drift = max(abs(s.area - g.area) / g.area for s, g in zip(simple, full.geometry))
 check("simplified boundaries keep area", drift < 0.05 and all(g.is_valid and not g.is_empty for g in simple),
       f"largest area change {drift:.1%}")
-web = gpd.GeoDataFrame({"psgc": full.psgc, "name": full.psgc.map(dict(zip(hist.psgc, hist["name"])))},
+web = gpd.GeoDataFrame({"psgc": full.psgc, "name": full.psgc.map(dict(zip(hist.psgc, hist["name"].replace(SHOWN))))},
                        geometry=simple, crs=32651).to_crs(4326)
 (PUB / "barangays.geojson").write_text(web.to_json(drop_id=True, to_wgs84=False), encoding="utf-8")
 
@@ -279,6 +283,8 @@ fetched.update({f"m6/{e['id']}": e for e in json.loads((RAW / "web/m6/_fetch_log
 fetched.update({f"m7/{e['id']}": e for e in json.loads((RAW / "web/m7/_fetch_log.json").read_text("utf-8"))})
 
 fetched.update({f"m8/{e['id']}": e for e in json.loads((RAW / "web/m8/_fetch_log.json").read_text("utf-8"))})
+
+fetched.update({f"m9/{e['id']}": e for e in json.loads((RAW / "web/m9/_fetch_log.json").read_text("utf-8"))})
 
 def published_on(name):
     s = (RAW / "web" / name).read_text("utf-8", errors="replace") if name.endswith("html") else ""
@@ -428,17 +434,17 @@ for mid, name, value, period, file, quote, limits in [
     ("FIE-01", "Crowd estimate, Walk with Jesus", 240000, "8 Jan 2026", "m4/walk.html", "240,000",
      "City disaster office estimate relayed by police. Foot procession only; not unique residents."),
     ("FIE-02", "Crowd estimate, Walk with Jesus, a year earlier", 160000, "Jan 2025", "m4/walk.html", "160,000",
-     "Police estimate for the same procession."),
+     "Police estimate for the same procession. The 2026 figure is the disaster office's, so the difference is not a measured rise."),
     ("FIE-03", "Crowd estimate, solemn foot procession", 1900000, "17 Jan 2026", "m4/procession.html", "1.9 million",
      "City officials' estimate."),
     ("FIE-04", "Crowd estimate, solemn foot procession, a year earlier", 1400000, "Jan 2025", "m4/procession.html", "1.4 million",
      "City officials' estimate."),
 ]:
     press(mid, "fiesta", name, value, "people (estimate)", "Cebu City", period, file, quote,
-          "SunStar, citing police" if "walk" in file else "Cebu Daily News, citing city officials", cls="estimate", limits=limits)
-press("SIN-01", "sinulog", "Peak crowd estimate", 5200000, "people (estimate)", "Cebu City", "18 Jan 2026", "sinulog.html",
-      "crowd estimates reached 5.2 million", "GMA News", cls="estimate",
-      limits="Method and estimating agency not stated. Earlier same-day estimates were lower. Not a count of unique visitors.")
+          "SunStar, citing the city police" if mid == "FIE-02" else "SunStar, citing the city disaster office" if "walk" in file else "Cebu Daily News, citing city officials", cls="estimate", limits=limits)
+press("SIN-01", "sinulog", "Crowd estimate", 5200000, "people (estimate)", "Cebu City", "18 Jan 2026, as of 6:17 p.m.", "m7/sinulog-early.html",
+      "approximately 5.2 million people under the Maximum Occupancy Limit", "SunStar, citing the city disaster office", cls="estimate",
+      limits="Made with what the office called the Maximum Occupancy Limit. Not a count of different people.")
 press("SIN-02", "sinulog", "Competing contingents", 37, "contingents", "Cebu City", "18 Jan 2026", "sinulog-37.html",
       "37 contingents", "Inquirer", cls="count", limits="Some reports say 40, which includes 3 guest performers.",
       verify="Organiser's published list reproduces 12 out-of-town + 8 province + 17 city = 37", elig="eligible")
@@ -599,7 +605,7 @@ press("JEE-01", "transport", "Drop in public transport running", 40, "percent (a
       limits="Transport leaders' estimate, not a count. One federation's own figures, from 800-900 units to about 600, make a quarter to a third.")
 press("JEE-02", "transport", "What many modern jeepney drivers struggled to take home", 200, "PHP per day", "Cebu (wider than the city)", "early Apr 2026",
       "m6/jeepneys.html", "Now, many struggle to earn even ?200", "The Freeman, citing a cooperatives' federation", cls="organiser estimate",
-      limits="Said by the federation's president. Before the fuel shock it was around 1,000 to 1,500.")
+      limits="Said by the federation's president. Modern jeepney drivers only. Before the fuel shock it was around 1,000 to 1,500.")
 press("JEE-03", "transport", "Wait for a minibus reported by one commuter", "1 to 2", "hours", "Barangay Guba, Cebu City", "late Mar 2026",
       "m6/commuters.html", "endures a waiting time of one to two hours", "Rappler", cls="press report", limits="One person's experience.")
 press("SKA-01", "pastimes", "Size of the skatepark designed for the South Road Properties", 4000, "square metres", "South Road Properties, Cebu City", "Sep 2018",
@@ -619,8 +625,8 @@ press("PLA-02", "pastimes", "Older residents at the first Senior Citizens Fun Wa
       "m6/seniors.html", "AT LEAST 1,000 senior citizens gathered", "SunStar", cls="press report")
 press("PLA-03", "pastimes", "Usual length of the ECYY community run", "5 to 10", "kilometres", "Streets of Cebu City", "reported Jun 2026",
       "m6/run-ecyy.html", "Kasagaran nga moabot og 5 hangtod sa 10 kilometros", "SunStar Superbalita", cls="press release", limits="From a press release. No count of runners was given.")
-press("PLA-04", "pastimes", "Public hearing on a pickleball court behind the parish church", "18 Dec 2026", "date", "Barangay Mabolo, Cebu City", "Dec 2026",
-      "m6/pickle-church.html", "niadtong Disyembre 18, 2026", "Bombo Radyo Cebu", cls="press report", limits="No decision had been reported.")
+press("PLA-04", "pastimes", "Public hearing on a pickleball court behind the parish church", "18 Dec 2026", "date", "Barangay Mabolo, Cebu City", "18 Dec 2026",
+      "m6/pickle-church.html", "gipahigayon ang public hearing niadtong Disyembre 18, 2026", "Bombo Radyo Cebu", cls="press report", limits="The hearing was held. No decision had been reported by 21 December.")
 press("PLN-00", "city", "Big projects the mayor announced for the year", 19, "projects", "Cebu City", "printed 8 Jan 2026",
       "m6/plans.html", "unveiling 19", "The Freeman", cls="press report", limits="Announced at a briefing on 7 January. We follow eight that a resident could check.", elig="eligible")
 add(id="POP-CC", story="city", name="Population of Cebu City", value=int(hist.population_2024.sum()), unit="people", geography="Cebu City",
@@ -654,13 +660,13 @@ EVENTS = [
     ("brownout-0817", "2026-08-17", "Listed on a rotational brownout schedule", "pw-187.html",
      "Visayan Electric schedule, via CDN. Schedules say 'portions of'.",
      ["Banilad", "Talamban", "Camputhaw", "Lahug", "Luz", "Basak Pardo", "Basak San Nicolas", "Bulacao", "Inayawan",
-      "Mambaling", "San Roque", "Capitol Site", "Guadalupe", "Kalunasan", "Adlaon", "Agsungot", "Bacayan", "Guba",
+      "Mambaling", "San Roque", "Mabolo", "Capitol Site", "Guadalupe", "Kalunasan", "Adlaon", "Agsungot", "Bacayan", "Guba",
       "Punta Princesa", "Busay", "Malubog", "Sirao", "Taptap"], {"Quiot Pardo": "Quiot"}),
     ("brownout-0513", "2026-05-13", "Named in the first rotational brownouts of the year that we found", "pw-may14.html",
      "Visayan Electric advisories, via The Freeman. They say 'portions of'.",
      ["Ermita", "Lorega", "Mabolo", "San Roque", "T. Padilla", "Tejero", "Tinago", "Camputhaw", "Kasambagan", "Lahug", "Luz",
       "Carreta", "Kalubihan", "Labangon", "Punta Princesa", "San Antonio", "San Jose", "Tisa"],
-     {"Hippodromo": "Hipodromo", "Sambag I": "Sambag 1"}),
+     {"Hippodromo": "Hipodromo", "Sambag I": "Sambag 1", "Central": "Sto. Ni\u00f1o"}),
     ("brownout-0528", "2026-05-28", "Listed for a possible rotational brownout", "m8/trib28.html",
      "Visayan Electric advisory, via the Daily Tribune. It says 'portions of' and 'may'.",
      ["Punta Princesa", "San Roque", "Bulacao", "Basak Pardo", "Basak San Nicolas", "Buhisan", "Ermita", "Mambaling",
@@ -676,12 +682,35 @@ EVENTS = [
      ["Tisa", "Punta Princesa", "Labangon", "Mambaling", "Guadalupe", "Calamba", "Capitol Site", "Ermita"],
      {"Sambag I": "Sambag 1", "Sambag II": "Sambag 1 and 2"}),
 ]
+# Every barangay name, and every other spelling we have met, that appears in one of these reports is either on the day's list above or
+# explained here. So a name cannot be missed in silence.
+SPELLINGS = {"Hippodromo": ["Hipodromo"], "Sambag I": ["Sambag 1"], "Sambag II": ["Sambag 2"], "Central": ["Sto. Ni\u00f1o", "Santo Ni\u00f1o"],
+             "Camputhaw": ["Kamputhaw"], "Pardo": ["Poblacion Pardo"], "Duljo": ["Duljo Fatima", "Duljo-Fatima"], "Suba Pob.": ["Suba"],
+             "San Nicolas Central": ["San Nicolas Proper"], "Quiot Pardo": ["Quiot"], "Kinasang-an Pardo": ["Kinasang-an"], "Lorega": ["Lorega San Miguel"],
+             "Budla-an": ["Budlaan"], "Pit-os": ["Pitos"], "Cogon Pardo": ["Cogon"], "Pari-an": ["Parian"], "Day-as": ["Dayas"]}
+NOT_OURS = {
+    "brownout-0513": {"Banilad": "Cebu City and Mandaue each have one", "Binaliw": "listed under Danao City"},
+    "brownout-0817": {"Duljo": "a headline beside the article, not the schedule", "Central": "Central Poblacion, Naga City", "Pardo": "part of Basak Pardo"},
+    "brownout-0528": {"Central": "part of Pahina Central"},
+    "brownout-0529": {"Duljo": "a headline beside the article, not the schedule", "Pardo": "part of Basak Pardo", "San Roque": "listed under Talisay City"},
+    "water-1012": {"Buhisan": "the dam, not the barangay"},
+}
+
+
+def named_in(text):
+    """Barangays whose name, in any known spelling, stands in a text."""
+    says = lambda w: re.search(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])", text)
+    return {n for n in by_name if any(says(w) for w in [n, *SPELLINGS.get(n, [])])}
+
+
 mentions = {}
 for key, date, label, file, source, names, aliases in EVENTS:
     text = page_text(file)
     for official, wording in [(n, n) for n in names] + list(aliases.items()):
         check(f"{key} names {official}", official in by_name and wording in text, wording)
         mentions.setdefault(by_name[official], []).append(key)
+    missed = named_in(text) - set(names) - set(aliases) - set(NOT_OURS.get(key, {}))
+    check(f"{key} misses no barangay it names", not missed, ", ".join(sorted(missed)) or "every name listed or explained")
 dj = page_text("dengue-jul-b.html")
 counts = {"Guadalupe": 80, "Basak San Nicolas": 64, "Lahug": 57, "Labangon": 53, "Tisa": 48, "Mambaling": 44,
           "Kalunasan": 40, "Punta Princesa": 37, "Pasil": 36}
@@ -703,8 +732,7 @@ for n, v in rates.items():
     "dengue_1jan_18jul_top_lists": {"source": "City Health Department, via SunStar", "url": fetched["dengue-jul-b"]["url"],
                                     "note": "Only barangays in the published top lists; counts and rates are separate lists.",
                                     "by_psgc": dengue},
-    "not_matched": ["'Basak' alone (two barangays share the name)", "Santo Niño (no record under that name in our 80)",
-                    "'Banilad' on 13 May (Cebu City and Mandaue each have one)", "streets and sitios"]}, ensure_ascii=False, indent=1), encoding="utf-8")
+    "not_matched": ["'Basak' alone (two barangays share the name)", "'Banilad' on 13 May (Cebu City and Mandaue each have one)", "streets and sitios"]}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 # ---------------------------------------------------------------- waiting: dated moments and definitions
 def cite(file, quote):
@@ -822,7 +850,7 @@ for mid, name, unit, period, src, cls, level, elig in B:
 SUNS = "SunStar"
 for row in [
     ("SIN-04", "sinulog", "Contingents, a year earlier", 43, "contingents", "Cebu City", "Jan 2025", "m7/sinulog-early.html", "featured 43 contingents", SUNS, "press report", "Reported as contingents; the 2026 count is competing contingents, with three guests on top."),
-    ("SIN-05", "sinulog", "End of the festival", "before 8 p.m.", "time", "Cebu City", "18 Jan 2026", "m7/sinulog-early.html", "concluded before 8 p.m.", SUNS + ", citing city officials", "press report", "City officials called it the first time in the festival's history."),
+    ("SIN-05", "sinulog", "End of the festival", "before 8 p.m.", "time", "Cebu City", "18 Jan 2026", "m7/sinulog-early.html", "concluded before 8 p.m.", SUNS, "press report", "SunStar called it the first time in the festival's history. Officials said the early end was planned."),
     ("SIN-06", "sinulog", "End of the festival, a year earlier", "around 11 p.m.", "time", "Cebu City", "Jan 2025", "m7/sinulog-early.html", "ended around 11 p.m", SUNS, "press report", ""),
     ("SIN-07", "sinulog", "Start of the Grand Parade", "9 a.m.", "time", "Cebu City", "18 Jan 2026", "m7/sinulog-early.html", "Sinulog Grand Parade at 9 a.m.", SUNS, "press report", "In 2025 the street dancing began around 2 p.m., the same report says."),
     ("BIN-08", "binaliw", "When the city hopes to use Binaliw again", "early 2027", "date (hoped for)", "Cebu City", "reported 5 Dec 2026", "m7/binaliw-2027.html", "Hopefully next year", "The Freeman, citing the Department of Public Services", "projection", "A hope, not a schedule. It depends on money the city owes the operator."),
@@ -937,23 +965,27 @@ FIRST = [  # month, exam, name, school, place, rating, tied, page, wording
     ("Sep", "Electrical engineer", "Charles Anthony Santillan", "CIT University", CC, 94.25, True, "top-ree", "tied for first place nationwide"),
     ("Oct", "Electronics engineer", "Rohan Ardiente", "CIT University", CC, 95.80, False, "top-cit-ece", "Rohan Ardiente topped the October 2026"),
     ("Oct", "Pharmacist", "Melanie Anne Tabornal", "University of San Carlos", CC, 95.97, False, "top-usc-pharm", "95.97%"),
+    ("Oct", "Naval architect", "King Jos Rydan Relatorres", "University of Cebu", "campus not named in the report", 85.30, False, "m9/top-naval", "King Jos Rydan Solon Relatorres of the University of Cebu was the top scorer"),
+    ("Nov", "Dentist", "Glee Helani Timcang", "Southwestern University", CC, 90.23, False, "m9/top-dentist", "Glee Helani Timcang of SWU ranked first"),
     ("Nov", "Chemical engineer", "Timothy John Jala", "University of San Carlos", CC, 93.30, False, "top-usc-chem", "Timothy John Alcantara Jala also placed 1st"),
 ]
 SCHOOLS = [  # school, place, people, pages, how counted
     ("Cebu Technological University", "Cebu City and campuses across the province", 124, ["top-ctu"], "111 teachers and 13 in six other exams, as itemised; the university's headline says 126"),
     ("Cebu Normal University", CC, 93, ["top-cnu", "top-nurse"], "88 teachers in September and 5 nurses; not split by campus"),
-    ("University of Cebu", "Cebu City, Mandaue and Lapu-Lapu", 33, ["top-uc-lept", "top-uc-reale", "top-mech"], "18 teachers, 9 customs brokers, 5 appraisers, 1 mechanical engineer; one of the appraisers also placed as a broker"),
+    ("University of Cebu", "Cebu City, Mandaue and Lapu-Lapu", 34, ["top-uc-lept", "top-uc-reale", "top-mech", "m9/top-naval"], "18 teachers, 9 customs brokers, 5 appraisers, 1 mechanical engineer, 1 naval architect; one of the appraisers also placed as a broker"),
     ("CIT University", CC, 17, ["top-cit", "top-cit-ece", "top-ree", "top-civil-sep", "top-plumb-feb", "top-plumb-jul"], "6 teachers and 11 others; one engineer placed in two exams and counts once"),
     ("University of San Carlos", CC, 7, ["top-usc-pharm", "top-usc-chem", "top-usc-arch"], "3 pharmacists, 2 architects, 1 chemical engineer, 1 nutritionist-dietitian"),
     ("Cebu Doctors\u2019 University", MD, 4, ["top-nurse", "top-ot"], "2 nurses, 2 occupational therapists"),
+    ("Southwestern University", CC, 5, ["m9/top-dentist", "top-nurse"], "4 dentists in November and 1 nurse"),
     ("Cebu Eastern College", CC, 3, ["top-cec"], "3 teachers in March"),
-    ("Other schools, one each", CC, 3, ["top-nurse", "top-upc"], "Southwestern University, CCMC College of Nursing, UP Cebu"),
+    ("Other schools, one each", CC, 2, ["top-nurse", "top-upc"], "CCMC College of Nursing, UP Cebu"),
 ]
-link = lambda p: fetched[f"m7/{p}"]["url"]
+page_of = lambda p: p if "/" in p else f"m7/{p}"
+link = lambda p: fetched[page_of(p)]["url"]
 for r in FIRST:
-    check(f"first place {r[2]} {r[1]}", r[8] in page_text(f"m7/{r[7]}.html"), r[8][:50])
+    check(f"first place {r[2]} {r[1]}", r[8] in page_text(f"{page_of(r[7])}.html"), r[8][:50])
 people = sum(s[2] for s in SCHOOLS)
-check("people counted once", people == 284 and len({r[2] for r in FIRST}) == len(FIRST), f"{people} people, {len(FIRST)} first places")
+check("people counted once", people == 289 and len({r[2] for r in FIRST}) == len(FIRST), f"{people} people, {len(FIRST)} first places")
 (PUB / "topnotchers.json").write_text(json.dumps({
     "read_me": "National top-ten places in 2026 PRC licensure exams credited to Cebu schools. School, not hometown. A minimum: not every PRC list could be read.",
     "first": [{"month": m, "exam": e, "name": n, "school": s, "place": p, "rating": g, "tied": t, "url": link(pg)} for m, e, n, s, p, g, t, pg, _ in FIRST],
@@ -964,7 +996,7 @@ for mid, name, value, unit, how, limits in [
     ("TOP-01", "National first places in PRC board exams", len(FIRST), "first places (at least)", "Each one read in a school's or news report", "Five were shared with others. A minimum."),
     ("TOP-02", "Professions with a first placer", fields, "professions", "Distinct exams in the same list", "Teachers count once."),
     ("TOP-03", "People in a national top ten", people, "people (at least)", "Schools' and press counts added by school, each person once", "A minimum. Teachers' lists are long because of ties. Several smaller schools are not included."),
-    ("TOP-05", "First places from Cebu City schools or campuses", sum(r[4] == CC for r in FIRST), "first places", "By the campus named in the report", "One more is from Mandaue and three from Danao and Dumanjug.")]:
+    ("TOP-05", "First places from Cebu City schools or campuses", sum(r[4] == CC for r in FIRST), "first places", "By the campus named in the report", "One more is from Mandaue, three from Danao and Dumanjug, and one from a University of Cebu campus the report does not name.")]:
     add(id=mid, story="schools", name=name, value=value, unit=unit, geography="Schools across Cebu" if mid != "TOP-05" else CC, reference_period="PRC exams, Jan-Nov 2026",
         published_or_updated="see each report", collected="2026-12-23", source="Our count from school and press reports, listed in topnotchers.json",
         url="https://www.ctu.edu.ph/2026/12/126-ctu-board-exam-topnotchers-receive-%E2%82%B111-44m-in-cash-incentives/" if mid == "TOP-03" else link("top-cit-ece"),
@@ -989,6 +1021,23 @@ for mid, name, value, unit in [("CRT-02", "Listed venues that state how many cou
         method="Map pins checked against barangay boundaries; five were placed by their printed address instead", limitations="One listed venue plots outside the city and is left out. Two venues may be the same place.",
         verification="Counts add up to the directory's own 155", eligibility="eligible with caveat")
 
+
+# ---- who said it: for a claim that is someone's, the speaker must stand near the words in the saved page and be named in our source line
+SAID = [  # metric, page, words, speaker in the page, how our source line names them
+    ("SIN-01", "m7/sinulog-early.html", "5.2 million people", "Disaster Risk Reduction and Management Office", "disaster office"),
+    ("FIE-01", "m4/walk.html", "more or less 240,000", "CCDRRMO", "disaster office"),
+    ("FIE-02", "m4/walk.html", "160,000", "CCPO", "police"),
+    ("PRI-01", "m6/pride.html", "a total of 20,088 registered marchers", "Cebu Pride Movement", "Cebu Pride Movement"),
+    ("JEE-02", "m6/jeepneys.html", "Now, many struggle to earn even", "Maghanoy", "federation"),
+    ("STR-01", "m7/strike-2.html", "60 to 70 percent disruption", "Piston Cebu", "Piston Cebu"),
+    ("STR-02", "m7/strike-2.html", "seen significant changes", "Jongoy", "Transportation Office"),
+]
+source_of = {m["id"]: m["source"] for m in M}
+for mid, page, words, speaker, ours in SAID:
+    text = page_text(page)
+    at = text.find(words)
+    check(f"said by {mid}", at >= 0 and speaker in text[max(0, at - 450):at + 450] and ours in source_of[mid], f"{speaker}; ours: {source_of[mid]}")
+check("the first in Sinulog's history is SunStar's line", "officials" not in source_of["SIN-05"])
 
 with (PUB / "metrics.csv").open("w", newline="", encoding="utf-8") as fh:
     w = csv.DictWriter(fh, COLS)
@@ -1058,4 +1107,9 @@ checks["outputs_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() f
 (PUB / "checks.json").write_text(json.dumps(checks, indent=1), encoding="utf-8")
 print(json.dumps(checks, indent=1))
 print(len(M), "metrics")
+# Hopes and forecasts go stale. This only prints, so the published files do not depend on the day they were built.
+RECHECK = {"BIN-08": "2027-01-15", "GAR-03": "2027-01-15", "PLA-04": "2027-01-15", "HOM-04": "2027-01-15", "ARN-03": "2027-01-15"}
+for mid, by in RECHECK.items():
+    if datetime.date.today().isoformat() >= by:
+        print(f"RECHECK {mid}: last confirmed in December 2026 ({source_of[mid]})")
 print(json.dumps(comparison))

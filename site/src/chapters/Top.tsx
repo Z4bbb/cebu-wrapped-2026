@@ -4,8 +4,8 @@ import { Cite, Giant, Link, reveal, vars } from './kit';
 
 const { first, schools } = top;
 const tied = first.filter((f) => f.tied).length;
-claim(first.length === num('TOP-01') && tied === 5, 'thirteen first places, five of them shared');
-claim(new Set(first.map((f) => f.exam.split(',')[0])).size === num('TOP-02') && num('TOP-02') === 9, 'the first places cover nine professions');
+claim(first.length === num('TOP-01') && tied === 5, 'fifteen first places, five of them shared');
+claim(new Set(first.map((f) => f.exam.split(',')[0])).size === num('TOP-02') && num('TOP-02') === 11, 'the first places cover eleven professions');
 claim(schools.reduce((a, s) => a + s.people, 0) === num('TOP-03'), 'the school counts add up');
 const who = (name: string) => { const f = first.find((x) => x.name.endsWith(name)); if (!f) throw new Error(`${name} is not on the list`); return f; };
 
@@ -14,7 +14,7 @@ export function Sheet() {
     <div className="lay split lay-sheet">
       <div className="words">
         <h2 {...reveal(0, 'say')}>Cebu schools had the country&rsquo;s first placer at least <Giant>{String(num('TOP-01'))}</Giant> times.</h2>
-        <p {...reveal(1, 'lede')}>Across nine professions, from teachers to plumbers.</p>
+        <p {...reveal(1, 'lede')}>Across eleven professions, from teachers to plumbers.</p>
       </div>
       <ol {...reveal(2, 'pic results')}>
         {first.map((f, i) => <li key={f.name} style={vars({ '--i': i })}><span>{i && f.month === first[i - 1].month ? <span className="sr-only">{f.month}</span> : f.month}</span><b>{f.name}{f.tied && <sup aria-label=", tied">*</sup>}</b><span>{f.exam}</span><em>{f.school}</em></li>)}
@@ -45,7 +45,7 @@ export function People() {
 
 export const SheetMore = () => (
   <>
-    <p>We counted national first places in this year&rsquo;s professional licensure exams that a school or news report credits to a school in Cebu. {num('TOP-05')} are from schools or campuses in Cebu City; one is from Mandaue, and three from Danao and Dumanjug. It is a minimum: we could not read every list.</p>
+    <p>We counted national first places in this year&rsquo;s professional licensure exams that a school or news report credits to a school in Cebu. {num('TOP-05')} are from schools or campuses in Cebu City; one is from Mandaue, three from Danao and Dumanjug, and one from a University of Cebu campus the report does not name. It is a minimum: we could not read every list.</p>
     <ul>{first.map((f) => <li key={f.name}><Link url={f.url}>{f.name}</Link>, {f.exam.toLowerCase()}, {f.month}. {f.school}, {f.place}.{f.rating ? ` ${f.rating.toFixed(2)}%.` : ''}{f.tied ? ' Tied.' : ''}</li>)}</ul>
   </>
 );

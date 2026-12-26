@@ -7,7 +7,7 @@ import { Choices, Cite, fmt, Giant, reveal, vars } from './kit';
 const total = num('CRT-01');
 claim(total === courts.courts, 'every court on the map is on the list');
 claim(courts.spots.reduce((a, s) => a + s.courts, 0) === total, 'the marks add up to the headline');
-claim(metric('PLA-04').value === '18 Dec 2026', 'the Mabolo hearing was set for 18 December');
+claim(metric('PLA-04').value === '18 Dec 2026', 'the Mabolo hearing was held on 18 December');
 
 const GUESSES: [string, string][] = [['low', '40'], ['mid', '90'], ['high', '150']];
 /** The count running along a line, past the reader's guess. It keeps time with the marks landing on the map. */
@@ -42,7 +42,7 @@ export function Courts() {
 const SIDES: [string, string][] = [
   ['Safety', 'A councilor asked for inspections of courts inside warehouses. We found no published result.'],
   ['Space', 'The city studied opening public courts at South Road. No decision had been reported.'],
-  ['Quiet', 'In Mabolo, parishioners questioned a court planned behind their church. The hearing was set for 18 December.'],
+  ['Quiet', 'In Mabolo, parishioners questioned a court planned behind their church. A hearing was held on 18 December.'],
   ['Cost', `One player began with two paddles for about ₱${fmt(num('CRT-07'))}. Within a month, one more, for ₱${fmt(num('CRT-08'))}.`],
 ];
 /** One question in each of a court's four service boxes, seen from above and to scale. */

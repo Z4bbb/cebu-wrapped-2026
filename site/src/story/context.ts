@@ -13,11 +13,9 @@ export interface StoryState {
   next: () => void;
   /** Go back to the start of a chapter. */
   visit: (chapter: number) => void;
-  /** Start the story turning its own pages, from the next scene. */
-  play: () => void;
   /** The pages are turning themselves. */
   playing: boolean;
 }
 
-export const StoryContext = createContext<StoryState>({ page: true, answer: () => 'none', setAnswer: () => {}, memory: () => '', remember: () => {}, next: () => {}, visit: () => {}, play: () => {}, playing: false });
+export const StoryContext = createContext<StoryState>({ page: true, answer: () => 'none', setAnswer: () => {}, memory: () => '', remember: () => {}, next: () => {}, visit: () => {}, playing: false });
 export const useStory = () => useContext(StoryContext);
