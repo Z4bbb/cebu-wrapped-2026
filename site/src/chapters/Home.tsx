@@ -62,10 +62,10 @@ export function Hundred() {
 }
 
 const ROWS = ['papaya', 'cabbage', 'saba', 'rice', 'beef', 'chicken', 'kasim', 'porkbones', 'special'].map(item);
-/** Heights, as shares of the drawing: a price's true place, and the evenly spaced place of its name. */
 const [HIGHEST, LOWEST] = [Math.max(...ROWS.map((r) => r.change_pct)), Math.min(...ROWS.map((r) => r.change_pct))];
-const level = (pct: number) => Number((5 + ((HIGHEST - pct) / (HIGHEST - LOWEST)) * 85).toFixed(2));
-const slot = (i: number) => Number((5 + (i / (ROWS.length - 1)) * 85).toFixed(2));
+/** The line of no change, and each bar's length, as shares of the drawing's width. */
+const span = (pct: number) => Number(((pct / (HIGHEST - LOWEST)) * 100).toFixed(2));
+const SAME = span(-LOWEST);
 claim(ROWS.every((r, i) => i === 0 || r.change_pct <= ROWS[i - 1].change_pct), 'the list runs from the biggest rise to the biggest fall');
 export function Climb() {
   return (
@@ -74,14 +74,9 @@ export function Climb() {
         <h2 {...reveal(0, 'say')}>The cheap things climbed. Some of the dear ones didn&rsquo;t.</h2>
         <p {...reveal(1, 'lede')}>Food in Cebu City cost {num('COL-02-CC')}% more than a year before. For the poorest 30% of households, it was {num('COL-10-CC')}%.</p>
       </div>
-      <div {...reveal(2, 'pic climbs')}>
-        <svg viewBox="0 0 66 100" preserveAspectRatio="none" aria-hidden="true">
-          {ROWS.map((r, i) => <g key={r.id} className={r.change_pct > 0 ? '' : 'fell'} style={vars({ '--i': i })}><path className="lead" d={`M56,${level(r.change_pct)}C61,${level(r.change_pct)} 61,${slot(i)} 66,${slot(i)}`} /><path className="rise" d={`M2,${level(0)}C28,${level(0)} 32,${level(r.change_pct)} 56,${level(r.change_pct)}`} /></g>)}
-        </svg>
-        {ROWS.map((r, i) => <i key={r.id} className={r.change_pct > 0 ? '' : 'fell'} style={vars({ '--y': level(r.change_pct), '--i': i })} />)}
-        <i className="start" style={vars({ '--y': level(0) })} />
-        <ul>{ROWS.map((r, i) => <li key={r.id} className={r.change_pct > 0 ? '' : 'fell'} style={vars({ '--y': slot(i), '--i': i })}><span>{r.name}</span> <b>{r.change_pct > 0 ? '+' : '−'}{Math.abs(r.change_pct).toFixed(1)}%</b></li>)}</ul>
-        <p aria-hidden="true"><span>{prices.base}</span><span>{prices.year}</span></p>
+      <div {...reveal(2, 'pic climbs')} style={{ ...reveal(2).style, ...vars({ '--same': SAME }) }}>
+        <p>{prices.year} against {prices.base}</p>
+        <ul>{ROWS.map((r, i) => <li key={r.id} className={r.change_pct > 0 ? '' : 'fell'} style={vars({ '--w': Math.abs(span(r.change_pct)), '--i': i })}><span>{r.name}</span><i aria-hidden="true" /><b>{r.change_pct > 0 ? '+' : '−'}{Math.abs(r.change_pct).toFixed(1)}%</b></li>)}</ul>
       </div>
     </div>
   );

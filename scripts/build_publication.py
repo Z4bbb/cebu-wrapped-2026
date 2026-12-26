@@ -10,7 +10,7 @@ Run after analyze_cpi.py. Outputs:
   docs/research/M1_VALIDATED_METRICS.md
 The script stops if a check fails or if a press figure's wording is not in its saved article.
 """
-import csv, datetime, functools, glob, hashlib, html, json, pathlib, re
+import csv, datetime, functools, glob, hashlib, html, json, math, pathlib, re
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -858,6 +858,37 @@ check("walk line runs Fuente to Basilica", len(line) > 8 and line[0][1] > 10.308
                   "note": "Osme\u00f1a Boulevard between the two reported end points. A guide line, not a survey of the route walked.",
                   "url": cite("m4/walk-cdn.html", "walking from Fuente Osme\u00f1a Circle to the Basilica Minore del Sto. Ni\u00f1o")},
     "credit": "Street line: OpenStreetMap contributors (ODbL)"}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+# ---------------------------------------------------------------- the streets on the cover
+# A drawing, not a measurement: the mapped streets of the city, main ones and small ones apart, and the main ones around it, thinned to about 15 metres.
+# Each is a run of whole numbers: ten-thousandths of a degree from the corner below, the first point and then steps from it.
+CORNER = (123.74, 10.25)
+MAIN = {"motorway", "trunk", "primary", "secondary", "tertiary"}
+SMALL = {"residential", "unclassified", "living_street"}
+def thin(pts, by=1.3):
+    if len(pts) < 3:
+        return pts
+    (x0, y0), (x1, y1) = pts[0], pts[-1]
+    far = math.hypot(x1 - x0, y1 - y0)
+    off = [abs((x1 - x0) * (y0 - y) - (x0 - x) * (y1 - y0)) / far if far else math.hypot(x - x0, y - y0) for x, y in pts]
+    i = max(range(len(pts)), key=off.__getitem__)
+    return [pts[0], pts[-1]] if off[i] <= by else thin(pts[:i + 1], by)[:-1] + thin(pts[i:], by)
+streets = {"main": [], "small": [], "around": []}
+city = shapely.union_all(gpd.read_file(PUB / "barangays.geojson").geometry.buffer(0))
+shapely.prepare(city)
+for e in roads:
+    kind = e.get("tags", {}).get("highway", "").replace("_link", "")
+    if kind not in MAIN | SMALL:
+        continue
+    pts = thin([((p["lon"] - CORNER[0]) * 1e4, (p["lat"] - CORNER[1]) * 1e4) for p in e["geometry"]])
+    pts = [(round(x), round(y)) for x, y in pts]
+    pts = [p for i, p in enumerate(pts) if not i or p != pts[i - 1]]
+    if len(pts) > 1:
+        mid = e["geometry"][len(e["geometry"]) // 2]
+        where = ("main" if kind in MAIN else "small") if city.contains(shapely.Point(mid["lon"], mid["lat"])) else "around" if kind in MAIN else None
+        if where: streets[where].append([*pts[0], *(v for a, b in zip(pts, pts[1:]) for v in (b[0] - a[0], b[1] - a[1]))])
+check("streets for the cover", len(streets["main"]) > 500 and len(streets["small"]) > 2000 and len(streets["around"]) > 300, f"{len(streets['main'])} main, {len(streets['small'])} small, {len(streets['around'])} around the city")
+(PUB / "streets.json").write_text(json.dumps({"corner": CORNER, "unit": 1e-4, **streets, "credit": "Streets: OpenStreetMap contributors (ODbL), 22 December 2026"}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 B = [("BRGY-POP", "Barangay population", "people", "2015, 2020, 2024", "S01/S03/S04", "official measurement", "A", "eligible"),
      ("BRGY-CHG", "Population change", "percent", "2015-2024", "S01/S04", "derived by us", "A", "eligible with caveat"),

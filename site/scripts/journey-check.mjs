@@ -1,7 +1,7 @@
 /**
  * Goes through the story as readers do, with the preview server running on 4333: letting it start, holding it, answering, letting it run to the end.
  * node scripts/journey-check.mjs [pictures folder]    ENGINE=webkit|firefox BROWSER_PATH=... or BROWSER_CHANNEL=chrome    SIZE=390x844
- * ONLY=control,guess runs just those
+ * ONLY=control,guess runs just those; the others are whole, finger, swipe, zoom, kept, line, away, calm, awake
  */
 import * as pw from 'playwright-core';
 const out = process.argv[2]; const [W, H] = (process.env.SIZE ?? '390x844').split('x').map(Number);
@@ -14,7 +14,7 @@ const btn = (p, name) => p.getByRole('button', { name, exact: true });
 // A + C: start, pause mid-scene, everything stands still, resume from there, back, skip, replay
 const control = async () => {
   const p = await open(); ok(await btn(p, 'Pause').count() === 1 && await btn(p, 'Play the story').count() === 0, 'it does not play by itself');
-  ok((await p.locator('.hint').innerText()).includes('Hold to pause'), 'no hint on how to move'); await p.waitForTimeout(4500); await shot(p, 'cover');
+  ok(!/right for next/i.test(await p.locator('.story').innerText()), 'the cover explains how to move'); await p.waitForTimeout(4500); await shot(p, 'cover');
   await p.waitForFunction(() => location.hash === '#/when-walk', null, { timeout: 5000 }).catch(() => bad.push('it does not start by itself')); await p.waitForTimeout(700); await shot(p, 'hint');
   await p.keyboard.press('ArrowRight'); await p.waitForTimeout(2300);
   await btn(p, 'Pause').click(); const snap = () => p.evaluate(() => [document.querySelector('.giant b').textContent, getComputedStyle(document.querySelector('.progress')).getPropertyValue('--run'), getComputedStyle(document.querySelector('.city')).transform, [...document.querySelectorAll('.walkers-on')].map((e) => getComputedStyle(e).opacity).join(), [...document.querySelectorAll('.scene-now .r')].map((e) => getComputedStyle(e).opacity).join()].join('|'));
@@ -65,7 +65,7 @@ const whole = async (w, h) => {
   // pace: a clue about six seconds, a scene seven to eighteen, and never faster than 220 words a minute, except the exam list, which is looked at rather than read
   const turns = await p.evaluate(() => window.turns); const secs = turns.slice(1).map(([, t], i) => [turns[i][0], (t - turns[i][1]) / 1000]);
   for (const [s, t] of secs) { const guess = ['courts', 'hundred'].includes(s) ? 10 : 0; const [low, high] = s.startsWith('when-') ? [5.2, 7.5] : [6.4, 19 + guess]; ok(t >= low && t <= high, `${s} stays ${t.toFixed(1)} s`); if (s !== 'sheet' && s !== 'cover') ok(read[s] / (t - guess) * 60 < 228, `${s}: ${read[s]} words in ${t.toFixed(1)} s is too fast`); }
-  const total = secs.reduce((n, [, t]) => n + t, 0) / 60; ok(total > 6.25 && total < 6.75, `the cover says about 6\u00bd minutes, and it took ${total.toFixed(2)}`); console.log(secs.map(([s, t]) => `${s} ${t.toFixed(1)}s ${read[s]}w`).join(', '));
+  const total = secs.reduce((n, [, t]) => n + t, 0) / 60; ok(total > 6.25 && total < 6.75, `the story should take about 6\u00bd minutes, and it took ${total.toFixed(2)}`); console.log(secs.map(([s, t]) => `${s} ${t.toFixed(1)}s ${read[s]}w`).join(', '));
   ok(seen.length === 32 && last === 'recall', `${w}: played ${seen.length} scenes, ended on ${last}`); console.log(w, 'minutes', total.toFixed(2)); await p.close();
 };
 // a panel, a tab left behind and a typed address
@@ -94,5 +94,34 @@ const awake = async () => {
   await btn(p, 'Play the story').click(); await p.waitForTimeout(100); ok(await locks() === 1, 'the screen is not kept on after resuming'); await jump(p, 'recall'); ok(await locks() === 0, 'the screen is kept on at the end');
   await p.evaluate(() => { navigator.wakeLock.request = async () => { throw new Error('refused'); }; }); await btn(p, 'Start over').click(); await p.waitForFunction(() => location.hash === '#/when-walk', null, { timeout: 12000 }).catch(() => bad.push('it does not play when the screen lock is refused')); await p.close();
 };
-const all = { whole: () => whole(W, H), control, guess, finger, line, away, calm, awake }; const jobs = Object.keys(all).filter((k) => !process.env.ONLY || process.env.ONLY.split(',').includes(k)).map((k) => all[k]); await Promise.all([0, 1, 2].map(async () => { for (let j = jobs.shift(); j; j = jobs.shift()) await j().catch((e) => bad.push(e.message.split('\n')[0])); }));
+// the words go with the finger: let go early and they come back, let go further on and the page turns; at the start there is nowhere to go back to
+const swipe = async () => {
+  const p = await open(W, H, { hasTouch: true, isMobile: true }); await btn(p, 'Pause').click(); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(1500);
+  const cdp = await p.context().newCDPSession(p); const touch = (type, x, y = 420) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  const pull = async (from, to) => { await touch('touchStart', from); for (let i = 1; i <= 6; i++) { await touch('touchMove', from + ((to - from) * i) / 6); await p.waitForTimeout(20); } };
+  const moved = () => p.evaluate(() => Math.round(parseFloat(getComputedStyle(document.querySelector('.scene-now')).translate) || 0));
+  await pull(300, 262); const off = await moved(); ok(off < -20 && off > -45, `the words are ${off} px from where they were, with the finger at -38`); await touch('touchEnd'); await p.waitForTimeout(450); ok(await at(p) === 'when-walk' && await moved() === 0, 'a short pull did not come back');
+  await pull(300, 130); ok(await moved() < -140, 'the words do not follow a long pull'); await shot(p, 'swipe'); await touch('touchEnd'); await p.waitForTimeout(1400); ok(await at(p) === 'walk' && await moved() === 0, 'a swipe did not turn the page');
+  await pull(120, 300); await touch('touchEnd'); await p.waitForTimeout(1400); ok(await at(p) === 'when-walk', 'a swipe back did not go back');
+  await p.touchscreen.tap(300, 420); await p.waitForTimeout(400); ok(await at(p) === 'walk', 'a tap after a swipe does not turn the page');
+  await jump(p, 'cover'); await pull(120, 300); const held = await moved(); ok(held > 5 && held < 60, `the first page went ${held} px with the finger`); await touch('touchEnd'); await p.waitForTimeout(450); ok(await at(p) === 'cover' && await moved() === 0, 'the first page did not come back'); await p.close();
+};
+// pinched larger, the story waits and a tap turns no page, but the buttons still work
+const zoom = async () => {
+  const p = await open(W, H, { hasTouch: true, isMobile: true }); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(600); const cdp = await p.context().newCDPSession(p);
+  const run = () => p.evaluate(() => getComputedStyle(document.querySelector('.progress')).getPropertyValue('--run')); const scale = () => p.evaluate(() => visualViewport.scale);
+  const pinch = async (from, to) => { const two = (d) => [{ x: 195 - d, y: 420, id: 0 }, { x: 195 + d, y: 420, id: 1 }]; const touch = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints }); await touch('touchStart', two(from)); for (let i = 1; i <= 10; i++) { await touch('touchMove', two(from + ((to - from) * i) / 10)); await p.waitForTimeout(25); } await touch('touchEnd', []); await p.waitForTimeout(400); };
+  await pinch(50, 150); ok(await scale() > 1.5, `two fingers do not zoom: ${await scale()}`); ok(await at(p) === 'when-walk', 'a pinch turned the page');
+  const one = await run(); await p.waitForTimeout(1500); ok(await run() === one, 'the story goes on while the page is zoomed'); await p.touchscreen.tap(250, 420); await p.waitForTimeout(300); ok(await at(p) === 'when-walk', 'a tap while zoomed turned the page');
+  await pinch(170, 25); await p.waitForTimeout(300); ok(await scale() < 1.05, 'it does not zoom back out'); ok(await run() !== one, 'the story does not go on after zooming out'); await p.close();
+};
+// answers outlast a reload, Start over opens the guesses again, and the browser's Back returns from a jump made in the contents
+const keeps = async () => {
+  const p = await open(); await p.keyboard.press('ArrowRight'); await p.locator('.scene-now .thirds button').first().click(); await p.waitForTimeout(1500); await jump(p, 'courts'); await p.locator('.scene-now .choices button').nth(1).click(); await p.waitForTimeout(200);
+  await p.reload(); await p.waitForTimeout(500); ok(await p.locator('.lay-courts.open').count() === 1, 'a guess is lost when the page is loaded again'); await jump(p, 'walk'); ok(await p.locator('.answered').count() === 1, 'an answer is lost when the page is loaded again');
+  await p.locator('.bar button').last().click(); await p.locator('.contents button', { hasText: /./ }).last().click(); await p.waitForTimeout(400); const there = await at(p); ok(there !== 'walk', 'the contents went nowhere'); await p.goBack(); await p.waitForTimeout(400); ok(await at(p) === 'walk' && await p.locator('#walk.scene-now').count() === 1, `Back from ${there} went to ${await at(p)}`);
+  await jump(p, 'recall'); await btn(p, 'Start over').click(); await p.waitForTimeout(300); await jump(p, 'courts'); ok(await p.locator('.lay-courts.open').count() === 0, 'told again, the guess is already answered');
+  await p.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; }); await p.locator('.choices button').first().click(); await p.waitForTimeout(200); ok(await p.locator('.lay-courts.open').count() === 1, 'without storage a guess does not work'); await p.close();
+};
+const all = { whole: () => whole(W, H), control, guess, finger, swipe, zoom, kept: keeps, line, away, calm, awake }; const jobs = Object.keys(all).filter((k) => !process.env.ONLY || process.env.ONLY.split(',').includes(k)).map((k) => all[k]); await Promise.all([0, 1, 2].map(async () => { for (let j = jobs.shift(); j; j = jobs.shift()) await j().catch((e) => bad.push(j.name + ': ' + e.message.split('\n').slice(0, 4).join(' '))); }));
 await b.close(); if (bad.length) process.exitCode = 1; console.log(bad.length ? 'PROBLEMS\n' + [...new Set(bad)].join('\n') : 'journeys: all passed');

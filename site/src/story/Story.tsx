@@ -15,19 +15,23 @@ import { hush, play, setSound, soundOn } from './sound';
 const indexOf = (hash: string) => Math.max(0, SCENES.findIndex((s) => s.id === hash.replace(/^#\/?/, '')));
 /** The scene the reader last saw, so that the page view and sources can lead back to it. */
 export const lastScene = { id: 'cover' };
-/** The reader's choices, kept while they visit the page view or the sources. */
+/** The reader's choices, kept while they visit the page view or the sources, and in this tab if the page is loaded again. */
 const kept = { answers: {} as Record<string, string>, memories: {} as Record<number, Memory>, read: new Set<number>(), byHand: false };
+const STORE = 'cebu-wrapped-2026';
+try {
+  const was = JSON.parse(sessionStorage.getItem(STORE) ?? '{}');
+  Object.assign(kept, { answers: was.answers ?? {}, memories: was.memories ?? {}, read: new Set<number>(was.read ?? []), byHand: Boolean(was.byHand) });
+} catch { /* no storage here, or it is switched off: they last as long as the page */ }
+const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify({ ...kept, read: [...kept.read] })); } catch { /* the same */ } };
 const CONTROL = 'a, button, select, input, label, summary, dialog, [data-hold]';
 const LAST = CHAPTERS.length - 1;
 const LAST_SCENE = SCENES.length - 1;
 /** The reader's answer, carried over to the story it was about. */
 const SAID: Partial<Record<string, string>> = { yes: 'You remembered this one.', forgot: 'You’d forgotten this one.', new: 'This one was news to you.' };
-/** How long the last scene stays in the page while the next one covers it. */
-const LEAVING = 650;
+/** How long the last scene stays in the page while the next one covers it: as long as the new colour takes to arrive, in styles.css (.enter-sweep, .enter-fade). */
+const LEAVING = { plain: 780, quiet: 1130 };
 /** Playing, as the story starts: the pages turn themselves. By hand: the reader turns them. Paused: held where it stood, until it is played again or a page is turned. */
 type Mode = 'idle' | 'playing' | 'paused';
-const POINTS = typeof matchMedia === 'function' && matchMedia('(hover: hover)').matches;
-const HOW = `${POINTS ? 'Click' : 'Tap'} right for next, left to go back. Hold to pause.`;
 /** A press this long is a hold, not a tap. */
 const HOLD = 280;
 /** The share of a scene's own stretch of the line that its question takes; the answer has the rest. */
@@ -38,7 +42,7 @@ export function Story() {
   const [came, setCame] = useState({ from: '', step: 1 });
   const [answers, setAnswers] = useState(kept.answers);
   const [memories, setMemories] = useState(kept.memories);
-  useEffect(() => { Object.assign(kept, { answers, memories }); }, [answers, memories]);
+  useEffect(() => { Object.assign(kept, { answers, memories }); save(); }, [answers, memories]);
   const [sound, setSoundState] = useState(soundOn);
   const [still, setStill] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const stage = useRef<HTMLDivElement>(null);
@@ -59,7 +63,8 @@ export function Story() {
   /** A page turned by hand while paused lets go of the clock, and does not start the story again. */
   const letGo = () => { hold('reader', false); setMode((m) => (m === 'paused' ? 'idle' : m)); };
 
-  const goTo = useCallback((next: number, step: number) => {
+  /** `jump` is a move made from the contents or the line at the top: the browser's own Back button returns from it. */
+  const goTo = useCallback((next: number, step: number, jump = false) => {
     const target = SCENES[Math.max(0, Math.min(SCENES.length - 1, next))];
     const to = SCENES.indexOf(target);
     if (to === index) return;
@@ -67,8 +72,9 @@ export function Story() {
     const here = SCENES[index];
     setCame({ from: here.id, step });
     setIndex(to);
-    history.replaceState(null, '', `#/${target.id}`);
-    if (index === LAST_SCENE && to === 0 && !still) setMode('playing');
+    if (jump) history.pushState(null, '', `#/${target.id}`); else history.replaceState(null, '', `#/${target.id}`);
+    // told again from the start, its questions are open again
+    if (index === LAST_SCENE && to === 0) { setAnswers({}); if (!still) setMode('playing'); }
     if (target.silent) hush();
     else if (step > 0 && target.sound && !target.quiz) play(target.sound);
     else hush();
@@ -92,7 +98,7 @@ export function Story() {
     goTo(index + step, step);
   }, [answers, goTo, index, still]);
 
-  useEffect(() => { lastScene.id = scene.id; if (index && !scene.opener && scene.part === undefined) kept.read.add(scene.chapter); stage.current?.scrollTo(0, 0); document.title = index ? `${scene.opener || scene.part !== undefined ? scene.label : CHAPTERS[scene.chapter].title} · Cebu Wrapped 2026` : 'Cebu Wrapped 2026'; }, [scene, index]);
+  useEffect(() => { lastScene.id = scene.id; if (index && !scene.opener && scene.part === undefined) kept.read.add(scene.chapter); save(); stage.current?.scrollTo(0, 0); document.title = index ? `${scene.opener || scene.part !== undefined ? scene.label : CHAPTERS[scene.chapter].title} · Cebu Wrapped 2026` : 'Cebu Wrapped 2026'; }, [scene, index]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -104,7 +110,7 @@ export function Story() {
   }, []);
   useEffect(() => {
     if (!came.from) return;
-    const gone = setTimeout(() => setCame((c) => ({ ...c, from: '' })), LEAVING);
+    const gone = setTimeout(() => setCame((c) => ({ ...c, from: '' })), scene.quiet || SCENES.find((s) => s.id === came.from)?.quiet ? LEAVING.quiet : LEAVING.plain);
     return () => clearTimeout(gone);
   }, [came]);
   // the browser's own bars take the colour of the scene
@@ -221,13 +227,23 @@ export function Story() {
     return () => { over = true; document.removeEventListener('visibilitychange', keep); lock?.release(); };
   }, [mode]);
   const wasMode = useRef<Mode>(mode);
-  useEffect(() => { wasMode.current = mode; if (!last) kept.byHand = mode !== 'playing'; }, [mode, last]);
+  useEffect(() => { wasMode.current = mode; if (!last) { kept.byHand = mode !== 'playing'; save(); } }, [mode, last]);
   useEffect(() => { if (last) setMode('idle'); }, [last]);
   useEffect(() => {
     const away = () => hold('away', document.hidden);
     away();
     document.addEventListener('visibilitychange', away);
     return () => { document.removeEventListener('visibilitychange', away); hold('away', false); hold('reader', false); hold('panel', false); };
+  }, []);
+
+  // pinched larger, the page is being looked at closely: the story waits, and a finger moves the view instead of turning the page
+  const zoomed = useRef(false);
+  useEffect(() => {
+    const view = window.visualViewport;
+    if (!view) return;
+    const look = () => { zoomed.current = view.scale > 1.05; hold('zoom', zoomed.current); frame.current?.toggleAttribute('data-zoomed', zoomed.current); };
+    view.addEventListener('resize', look);
+    return () => { view.removeEventListener('resize', look); hold('zoom', false); };
   }, []);
 
   // press and hold: the story stands still for as long as the finger stays down
@@ -241,10 +257,32 @@ export function Story() {
   }, []);
   const holdable = (e: { target: EventTarget }) => { const on = e.target as HTMLElement; return !on.closest(CONTROL) || Boolean(on.closest('.steps .turn')); };
 
-  // tap a side, or swipe
+  // tap a side, or swipe: the words go with the finger, and either carry on out of the way or come back
   const down = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
+  /** How far the words have been dragged, or nothing when they are not. */
+  const dragged = useRef<number | null>(null);
+  const drag = (to: number | null) => {
+    dragged.current = to;
+    frame.current?.toggleAttribute('data-drag', to !== null);
+    frame.current?.style.setProperty('--drag', `${to ?? 0}px`);
+  };
+  /** Lets go of the words where they are. If no page is turned they glide back. */
+  const drop = (turn?: () => void) => {
+    const at = dragged.current;
+    if (at === null) return;
+    drag(null);
+    const words = frame.current?.querySelector('.scene-now');
+    frame.current?.style.setProperty('--left', `${at}px`);
+    turn?.();
+    requestAnimationFrame(() => {
+      if (!still && words?.isConnected && words.classList.contains('scene-now')) words.animate([{ translate: `${at}px` }, { translate: '0px' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+    setTimeout(() => frame.current?.style.setProperty('--left', '0px'), 450);
+  };
   const press = (e: PointerEvent) => {
+    // a second finger is a pinch, not a turn of the page
+    if (!e.isPrimary || zoomed.current) { down.current = null; clearTimeout(pressed.current.timer); pressed.current.held = false; swiped.current = !e.isPrimary; drop(); return; }
     down.current = { x: e.clientX, y: e.clientY };
     swiped.current = false;
     clearTimeout(pressed.current.timer);
@@ -262,17 +300,26 @@ export function Story() {
   const release = (e: PointerEvent) => {
     const from = down.current;
     down.current = null;
-    if (!from || e.pointerType === 'mouse' || (e.target as HTMLElement).closest('dialog, select')) return;
+    if (!from || e.pointerType === 'mouse' || (e.target as HTMLElement).closest('dialog, select')) { drop(); return; }
     const dx = e.clientX - from.x;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.4 * Math.abs(e.clientY - from.y)) { swiped.current = true; go(dx < 0 ? 1 : -1); }
+    const turns = Math.abs(dx) > 45 && Math.abs(dx) > 1.4 * Math.abs(e.clientY - from.y);
+    if (turns || dragged.current !== null) swiped.current = true;
+    const turn = () => { go(dx < 0 ? 1 : -1); };
+    if (dragged.current !== null) drop(turns ? turn : undefined); else if (turns) turn();
   };
   const tap = (e: MouseEvent) => {
-    if ((e.target as HTMLElement).closest(CONTROL) || getSelection()?.toString()) return;
+    if ((e.target as HTMLElement).closest(CONTROL) || getSelection()?.toString() || zoomed.current) return;
     go(e.clientX < innerWidth * 0.3 ? -1 : 1);
   };
   const aim = (e: PointerEvent) => {
     const from = down.current;
     if (from && !pressed.current.held && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 12) clearTimeout(pressed.current.timer);
+    if (from && e.pointerType !== 'mouse' && e.isPrimary && !(e.target as HTMLElement).closest('dialog, select')) {
+      const [dx, dy] = [e.clientX - from.x, Math.abs(e.clientY - from.y)];
+      if (dragged.current === null && Math.abs(dx) > 10 && Math.abs(dx) > 1.4 * dy) hold('finger', true);
+      // at either end of the story there is nowhere to go, and the words say so by holding back
+      if (dragged.current !== null || (Math.abs(dx) > 10 && Math.abs(dx) > 1.4 * dy)) drag(Math.round((dx > 0 && index === 0) || (dx < 0 && last) ? dx * 0.2 : dx));
+    }
     if (e.pointerType === 'mouse') e.currentTarget.setAttribute('data-side', (e.target as HTMLElement).closest(CONTROL) ? '' : e.clientX < innerWidth * 0.3 ? 'back' : 'next');
   };
 
@@ -298,7 +345,7 @@ export function Story() {
     const name = n === LAST ? 'the ending' : c.clue && n > scene.chapter ? `story ${n}, ${c.clue.date}` : `story ${n}, ${c.title}`;
     return (
       <button type="button" key={n} aria-current={n === scene.chapter ? 'step' : undefined} aria-label={`Go to ${name}`}
-        onClick={() => goTo(SCENES.indexOf(own[0]), n > scene.chapter ? 1 : -1)}>
+        onClick={() => goTo(SCENES.indexOf(own[0]), n > scene.chapter ? 1 : -1, true)}>
         <i><b style={{ scale: `${fill} 1` }} /></i>
       </button>
     );
@@ -311,15 +358,15 @@ export function Story() {
   const leaving = still ? undefined : SCENES.find((s) => s.id === came.from && s !== scene);
   const layers = leaving ? [leaving, scene] : [scene];
   const enter = !leaving ? '' : scene.quiet || leaving?.quiet || leaving?.tone === scene.tone ? 'enter-fade' : 'enter-sweep';
-  const leap = (i: number) => { contents.current?.close(); goTo(i, i > index ? 1 : -1); };
+  const leap = (i: number) => { contents.current?.close(); goTo(i, i > index ? 1 : -1, true); };
   const switchSound = () => { setSound(!sound); setSoundState(!sound); };
 
   return (
     <StoryContext value={shared}>
       <div ref={frame} className={`story ${mode} tone-${scene.tone} ${scene.quiet ? 'quiet' : ''} step-${came.step > 0 ? 'on' : 'back'}`}
-        onPointerDown={press} onPointerUp={release} onPointerMove={aim} onClickCapture={spent} onClick={tap} onContextMenu={(e) => { if (pressed.current.held) e.preventDefault(); }}>
+        onPointerDown={press} onPointerUp={release} onPointerCancel={() => { down.current = null; drop(); }} onPointerMove={aim} onClickCapture={spent} onClick={tap} onContextMenu={(e) => { if (pressed.current.held) e.preventDefault(); }}>
         {layers.map((s) => <div key={s.id} className={`field tone-${s.tone} ${s === scene ? `field-new ${enter}` : 'field-old'}`} />)}
-        <CityLayer mode={scene.map} scene={scene.id} asking={scene.opener} open={Boolean(answers[scene.id])} dark={dark} mine={answers['turns-mine']} walkers={Math.round(walkers / DOT)} />
+        <CityLayer mode={scene.map} still={still} leaving={leaving?.id === 'cover'} scene={scene.id} asking={scene.opener} open={Boolean(answers[scene.id])} dark={dark} mine={answers['turns-mine']} walkers={Math.round(walkers / DOT)} />
 
         <header className="bar">
           <nav className="progress" aria-label="Sections and stories">
@@ -333,8 +380,8 @@ export function Story() {
           </nav>
           <div className="bar-row">
             <p className="where">
-              {/* a section of one story already carries its name, on the line above */}
-              {!(telling && story && PARTS[story.part].title === chapter.title) && <b>{telling && !last ? chapter.title : index > 0 && 'Cebu Wrapped 2026'}</b>}
+              {/* on a wide screen a section of one story already carries its name, on the line above */}
+              <b className={telling && story && PARTS[story.part].title === chapter.title ? 'twice' : undefined}>{telling && !last ? chapter.title : index > 0 && 'Cebu Wrapped 2026'}</b>
               {telling && <span>{chapter.when}{inChapter.length > 1 && <em> {inChapter.indexOf(scene) + 1} of {inChapter.length}</em>}</span>}
             </p>
             <div className="tools">
@@ -352,7 +399,7 @@ export function Story() {
         </main>
 
         <footer className="foot">
-          <p className="from">{index === 0 ? <span className="hint">{HOW}</span> : scene.opener && mode === 'playing' ? 'Answer, or just let it play.' : index === 1 ? HOW : last ? <a className="button more" href="#/other">What else happened</a> : scene.from}</p>
+          <p className="from">{scene.opener && mode === 'playing' ? 'Answer, or just let it play.' : last ? <a className="button more" href="#/other">What else happened</a> : scene.from}</p>
           <div className="steps" onClick={unfocus}>
             {/* seen only when reached with the keyboard; a screen reader always has them. Each lies on the side of the screen that does the same thing */}
             {index > 0 && <button type="button" className="turn turn-back" onClick={() => go(-1)} aria-label="Back"><Icon name="back" /></button>}
@@ -366,7 +413,7 @@ export function Story() {
           <div className="sheet-body">
             <div className="sheet-head"><h2>{index === 0 ? 'About Cebu Wrapped' : 'Behind this scene'}</h2><Close /></div>
             {index === 0 && <p>{capital(HOW_MANY)} stories from Cebu in 2026, told from public records and news reports, not from a survey. Most happened in Cebu City; a scene says so when a figure covers a wider area. Figures run to 23 December, or to the last month published.</p>}
-            {index > 0 && !scene.sources.length && <p>{scene.part !== undefined ? 'This opens a section. Its stories are grouped by what they have in common, not because one led to another. Each has its own sources.' : scene.opener ? 'The next scene gives the story and its sources. Whether you remembered stays in this tab: nothing is sent or saved.' : 'Your answers stay in this tab: nothing is sent or saved.'}</p>}
+            {index > 0 && !scene.sources.length && <p>{scene.part !== undefined ? 'This opens a section. Its stories are grouped by what they have in common, not because one led to another. Each has its own sources.' : scene.opener ? 'The next scene gives the story and its sources. Whether you remembered is kept in this tab until you close it. Nothing is sent to us.' : 'Your answers are kept in this tab until you close it. Nothing is sent to us.'}</p>}
             {More && <div className="notes"><More /></div>}
             {scene.sources.length > 0 && <MetricList ids={scene.sources} />}
             <p className="credit">{BOUNDARY_CREDIT} <a href="#/sources">All sources and methods</a></p>
@@ -394,9 +441,9 @@ export function Story() {
                 </ol>
               </section>
             ))}
-            <p><button type="button" className="button" onClick={() => leap(0)}>Start again</button></p>
+            <p><button type="button" className="button" onClick={() => { setAnswers({}); leap(0); }}>Start again</button></p>
             <p className="ways"><a className="button" href="#/other">Other things that happened</a> <a className="button" href="#/report">Read it as one page</a> <a className="button" href="#/sources">Sources and methods</a></p>
-            <p className="credit">The story plays by itself. Move with a tap, a swipe, the arrow keys or the wheel. Hold to pause, or press Space or the pause button to stop it.</p>
+            <p className="credit">The story plays by itself. Tap or click the right side to go on and the left side to go back, or use a swipe, the arrow keys or the wheel. Hold to pause, or press Space or the pause button to stop it.</p>
           </div>
         </dialog>
       </div>

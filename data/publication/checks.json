@@ -280,6 +280,7 @@
  "timeline 2026-11-20": "November 20",
  "walk line runs Fuente to Basilica": "16 points",
  "waiting wording m4/walk-cdn.html walking from Fuente Osme\u00f1a Cir": "walking from Fuente Osme\u00f1a Circle to the Basilica Minore del",
+ "streets for the cover": "1807 main, 6351 small, 464 around the city",
  "saved wording SIN-04": "featured 43 contingents",
  "saved wording SIN-05": "concluded before 8 p.m.",
  "saved wording SIN-06": "ended around 11 p.m",
@@ -377,6 +378,7 @@
   "plans.json": "6430a3c9c51058efe3380405730e64143b2b2fc17f2db5893a3be501aed1537d",
   "prices_100.json": "ec584f6156f1b1f619d2ab1f4ff98229f07c764e963e83b6c682d4761c3015b2",
   "showed.json": "fd297a59a345ba19f41c1c01b490a97952858c250731f43090029b788b70b64d",
+  "streets.json": "ff313c32fef7d91ade0f4526402f565b52486e3cbfebcb6552fca716d7918550",
   "timeline.json": "3d3dba09cb9c47286071d16903bea822c2257482f513175013a15854f24af23d",
   "topnotchers.json": "267f313a1d6946311cc6482696b9b0b239aa7089cae21608b45e5db8d92181f0",
   "waiting.json": "8f6ab6934cc24b8e55772672e30bd1ff1e4912c0b771abc4cf75b3e9dab6b219"

@@ -3,7 +3,7 @@
  * a number counting. Letting go carries on from the same instant. It is held by the reader, by an open panel, or by the tab being away,
  * and for as long as a finger or mouse button stays down.
  */
-type Reason = 'reader' | 'panel' | 'away' | 'finger';
+type Reason = 'reader' | 'panel' | 'away' | 'finger' | 'zoom';
 const held = new Set<Reason>();
 let gone = 0;
 let since = performance.now();

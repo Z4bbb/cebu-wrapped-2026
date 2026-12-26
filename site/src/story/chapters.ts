@@ -1,7 +1,7 @@
 import type { Sound } from './sound';
 
 /** Seven flat colours, each with a job; styles.css says which. */
-export type Tone = 'night' | 'amber' | 'white' | 'plain' | 'sea' | 'haze' | 'court';
+export type Tone = 'dark' | 'night' | 'amber' | 'white' | 'plain' | 'sea' | 'haze' | 'court';
 
 /** The four sections. They group stories by what they share; none of them says that one story caused another. */
 export interface Part {
@@ -33,7 +33,7 @@ export interface Chapter {
 }
 
 export const CHAPTERS: Chapter[] = [
-  { title: 'How much of 2026 do you remember?', tone: 'night', when: '' },
+  { title: 'How much of 2026 do you remember?', tone: 'dark', when: '' },
 
   { part: 0, title: 'Before Sunrise', tone: 'night', when: '8 January', clue: { date: '8 January', line: '4:20 in the morning. The city was dark, and people were already walking.' }, sound: 'crickets' },
   { part: 0, title: 'The City in Motion', tone: 'amber', when: '18 January', clue: { date: '18 January', line: 'The biggest street party of the year. This time, it ended early.' } },

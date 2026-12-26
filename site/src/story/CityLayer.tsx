@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { boxOf, boxOfBarangays, HEIGHT, pad, project, shapes, WIDTH, type Box } from '../components/cityShape';
+import { boxOf, boxOfBarangays, HEIGHT, pad, project, shapes, silhouette, WIDTH, type Box } from '../components/cityShape';
 import { waves } from '../chapters/kit';
 import { courts, places } from '../data';
+import { StreetLights } from './StreetLights';
 
 export const BINALIW = shapes.find((s) => s.name === 'Binaliw')!.psgc;
 
@@ -50,20 +51,20 @@ const Shapes = ({ mode, dark, mine }: { mode: Mode; dark?: Set<string>; mine?: s
 /** One small court for every court on the list: its two halves from above, and the gap between them is the net. */
 function Courts({ s, open }: { s: number; open: boolean }) {
   const [w, h] = [11 / s, 5.6 / s];
-  let n = 0;
+  const all = SPOTS.flatMap((spot) => {
+    const across = Math.max(1, Math.round(Math.sqrt(spot.courts / 2)));
+    const down = Math.ceil(spot.courts / across);
+    return Array.from({ length: spot.courts }, (_, i) => {
+      const x = spot.at[0] + ((i % across) - across / 2) * w * 1.16;
+      const y = spot.at[1] + (Math.floor(i / across) - down / 2) * h * 1.3;
+      const [half, r] = [w * 0.48, h * 0.24];
+      const side = (from: number) => `M${from + r},${y}h${half - 2 * r}q${r},0 ${r},${r}v${h - 2 * r}q0,${r} ${-r},${r}h${2 * r - half}q${-r},0 ${-r},${-r}v${2 * r - h}q0,${-r} ${r},${-r}Z`;
+      return side(x) + side(x + w - half);
+    });
+  });
   return (
     <g className={`courts ${open ? 'open' : ''}`}>
-      {SPOTS.map((spot) => {
-        const across = Math.max(1, Math.round(Math.sqrt(spot.courts / 2)));
-        const down = Math.ceil(spot.courts / across);
-        return Array.from({ length: spot.courts }, (_, i) => {
-          const x = spot.at[0] + ((i % across) - across / 2) * w * 1.16;
-          const y = spot.at[1] + (Math.floor(i / across) - down / 2) * h * 1.3;
-          const [half, r] = [w * 0.48, h * 0.24];
-          const side = (from: number) => `M${from + r},${y}h${half - 2 * r}q${r},0 ${r},${r}v${h - 2 * r}q0,${r} ${-r},${r}h${2 * r - half}q${-r},0 ${-r},${-r}v${2 * r - h}q0,${-r} ${r},${-r}Z`;
-          return <path key={`${spot.place}${i}`} style={{ '--i': n++ / courts.courts } as CSSProperties} d={side(x) + side(x + w - half)} />;
-        });
-      })}
+      {waves(all, 20).map((some, k) => <path key={k} style={{ '--i': k / 20 } as CSSProperties} d={some.join('')} />)}
       <text className="spot-name" x={SPOTS[0].at[0] + 26 / s} y={SPOTS[0].at[1] + 4 / s} fontSize={13 / s}>{SPOTS[0].place}, {SPOTS[0].courts}</text>
     </g>
   );
@@ -88,6 +89,12 @@ function Walk({ s, count, asking }: { s: number; count: number; asking?: boolean
   );
 }
 
+/** The one barangay marked on its map is named beside it, at the size of the other labels. */
+function Named({ s }: { s: number }) {
+  const [, y0, x1, y1] = boxOfBarangays([BINALIW]);
+  return <text x={x1 + 10 / s} y={(y0 + y1) / 2 + 5 / s} fontSize={16 / s}>Binaliw</text>;
+}
+
 const LABEL: Partial<Record<Mode, string>> = {
   cover: 'Map of Cebu City drawn from its 80 barangays',
   courts: `Map of Cebu City with ${courts.courts} small pickleball courts, gathered by barangay. ${SPOTS[0].place} has the most listed, ${SPOTS[0].courts}.`,
@@ -101,7 +108,7 @@ interface CityProps { mode: Mode; walkers: number; /** The scene's question has 
 
 /** The one map behind the whole story. It flies to wherever the current scene leaves an empty `[data-slot]`, and runs on under the words;
  * a scene with no slot has the whole city, larger than the screen. */
-export function CityLayer({ mode, open, walkers: count, scene, asking, dark, mine }: CityProps & { scene: string; /** The scene is a question: show the map without its answer. */ asking?: boolean }) {
+export function CityLayer({ mode, open, walkers: count, scene, asking, dark, mine, still, leaving }: CityProps & { scene: string; still: boolean; /** The cover has just been left. */ leaving?: boolean; /** The scene is a question: show the map without its answer. */ asking?: boolean }) {
   const [at, setAt] = useState({ x: 0, y: 0, s: 0.5, fly: false, from: 0 });
   // it flies between two places the reader can see, and simply appears when it was away: it must not cross the words
   const was = useRef<Mode>('off');
@@ -142,14 +149,20 @@ export function CityLayer({ mode, open, walkers: count, scene, asking, dark, min
     if (slot) watch.observe(slot);
     return () => watch.disconnect();
   }, [mode, scene, open]);
+  // where the cover's map stood: the streets fade there while the map flies on
+  const cover = useRef(at);
+  if (mode === 'cover') cover.current = at;
   return (
     <div className="frame">
     <svg className={`city city-${mode} ${at.fly ? 'flies' : ''}`} width={WIDTH} height={HEIGHT} viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       style={{ '--s': at.s, '--from': at.from, transform: `translate(${at.x}px, ${at.y}px) scale(${at.s})` } as CSSProperties} role={LABEL[mode] && !asking ? 'img' : undefined} aria-label={asking ? undefined : LABEL[mode]} aria-hidden={LABEL[mode] && !asking ? undefined : true}>
+      {mode === 'cover' && <path className="edge" d={silhouette} pathLength={1} />}
       <Shapes mode={mode} dark={asking ? undefined : dark} mine={asking ? undefined : mine} />
       {mode === 'courts' && <Courts s={at.s} open={open} />}
       {mode === 'dawn' && <Walk s={at.s} count={count} asking={asking} />}
+      {mode === 'binaliw' && <Named s={at.s} />}
     </svg>
+    {(mode === 'cover' || leaving) && cover.current.from !== 0 && <StreetLights x={cover.current.x} y={cover.current.y} s={cover.current.s} still={still} leaving={mode !== 'cover'} />}
     </div>
   );
 }
@@ -164,6 +177,7 @@ export function CityFigure({ mode, walkers: count, dark }: { mode: Mode; walkers
       <Shapes mode={mode} dark={dark} />
       {mode === 'courts' && <Courts s={s} open />}
       {mode === 'dawn' && <Walk s={s} count={count} />}
+      {mode === 'binaliw' && <Named s={s} />}
     </svg>
   );
 }

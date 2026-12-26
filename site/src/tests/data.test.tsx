@@ -8,6 +8,7 @@ import { yearPoster } from '../components/posterDraw';
 import { shapes } from '../components/cityShape';
 import { COURT, PLAN } from '../chapters/court';
 import { cost, courts, metric, num, prices, top } from '../data';
+import { dated } from '../components/sources';
 import { GROUPS, Other } from '../pages/Other';
 import { Report } from '../pages/Report';
 import { Sources } from '../pages/Sources';
@@ -208,6 +209,25 @@ describe('the story', () => {
     const changed = structuredClone(cost);
     changed.comparison[0].cebu_city_pct = 1;
     expect(() => buildCost(changed)).toThrow(/no longer supports/);
+  });
+
+  it('draws each food as long as its change, to the right if dearer and to the left if cheaper', () => {
+    const drawn = [...scene('climb').matchAll(/<li class="(\w*)" style="--w:([\d.]+);--i:\d+"><span>([^<]+)<\/span><i [^>]*><\/i><b>([+−])([\d.]+)%<\/b>/g)];
+    expect(drawn.length).toBe(9);
+    const scale = Number(drawn[0][2]) / Number(drawn[0][5]);
+    for (const [, fell, long, name, sign, pct] of drawn) {
+      expect(Number(long) / Number(pct), name).toBeCloseTo(scale, 1);
+      expect(fell === 'fell', name).toBe(sign === '−');
+    }
+  });
+
+  it('gives every source a date a person can read, and never a day off', () => {
+    const m = metric('BRGY-POP');
+    expect(dated({ ...m, published_or_updated: 'Thu, 08 Jan 2026 09:36:09 PST', collected: '2026-12-23' })).toBe('published 8 January 2026, read 23 December 2026');
+    expect(dated({ ...m, published_or_updated: '2026-07-04T23:30:00+08:00', collected: '2026-12-23' })).toBe('published 4 July 2026, read 23 December 2026');
+    expect(dated({ ...m, published_or_updated: 'not recorded', collected: '2026-12-23' })).toBe('read 23 December 2026');
+    for (const id of new Set(SCENES.flatMap((s) => s.sources))) expect(dated(metric(id)), id).toMatch(/\d{4}/);
+    for (const id of new Set(SCENES.flatMap((s) => s.sources))) expect(dated(metric(id)), id).not.toMatch(/PST|T\d\d:|Invalid|\d{4}-\d\d/);
   });
 
   it('labels a complete year as a full year', () => {
