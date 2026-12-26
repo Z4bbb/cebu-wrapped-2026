@@ -11,7 +11,7 @@ export function Haze() {
     <div className="lay split lay-haze">
       <div className="words">
         <h2 {...reveal(0, 'say')}>The number was <Giant>{String(first)}</Giant></h2>
-        <p {...reveal(1, 'lede')}>Smoke from forest fires in Indonesia had reached Metro Cebu. Cebu City, Lapu-Lapu and Talisay stopped in-person classes.</p>
+        <p {...reveal(1, 'lede')}>That was the air quality index in Metro Cebu on 2 September. Smoke had come from forest fires in Indonesia, and Cebu City, Lapu-Lapu and Talisay stopped in&#8209;person classes.</p>
         <p {...reveal(2, 'lede')}>On 20 September the air quality index reached {peak}. At {emergency}, it would have been an emergency.</p>
         <div {...reveal(2, 'meter')} aria-hidden="true">
           <u style={vars({ '--at': peak / emergency })} />

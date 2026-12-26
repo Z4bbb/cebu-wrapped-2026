@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { buildCost } from '../chapters/costModel';
 import { parseCsv } from '../data/csv';
 import { yearPoster } from '../components/posterDraw';
+import { shapes } from '../components/cityShape';
 import { COURT, PLAN } from '../chapters/court';
 import { cost, courts, metric, num, prices, top } from '../data';
 import { GROUPS, Other } from '../pages/Other';
@@ -95,7 +96,11 @@ describe('the story', () => {
     const html = scene('kinds') + scene('turns') + scene('longer');
     for (const phrase of ['at least 462', 'By turns', 'north of the city', 'no public total', 'at least in part']) expect(html).toContain(phrase);
     expect(renderToStaticMarkup(<Report />)).toContain('an alert is not a blackout on your street');
-    expect(namedOn('brownout-0817').size).toBe(24);
+    // Mabolo and Santo Niño were once missing from these lists
+    const psgc = (name: string) => shapes.find((s) => s.name === name)!.psgc;
+    expect(['brownout-0513', 'brownout-0817'].map((d) => namedOn(d).size)).toEqual([21, 25]);
+    for (const d of ['brownout-0513', 'brownout-0817']) expect(namedOn(d).has(psgc('Mabolo')), d).toBe(true);
+    expect(namedOn('brownout-0513').has(psgc('Santo Niño (Central)'))).toBe(true);
     expect(html).not.toMatch(/worst|most affected|crisis/i);
     expect(html).not.toContain('15.69'); // the price of power is told in What Home Cost
   });
@@ -132,7 +137,8 @@ describe('the story', () => {
 
   it('puts both accounts of the strike on one screen and settles neither', () => {
     const html = scene('accounts');
-    for (const phrase of ['60 to 70%', 'No significant change at key intersections', 'we could not settle it']) expect(html).toContain(phrase);
+    for (const phrase of ['It said 60 to 70%', 'It said it saw no “significant changes” at key intersections', 'we could not settle it']) expect(html.replaceAll('&ldquo;', '“').replaceAll('&rdquo;', '”')).toContain(phrase);
+    expect(html.match(/class="jeeps"/g), 'the city gave no count to draw').toHaveLength(1);
   });
 
   it('works out every ₱100 portion from the average price', () => {
@@ -146,7 +152,7 @@ describe('the story', () => {
   it('counts each first placer and each court once', () => {
     expect(new Set(top.first.map((f) => f.name)).size).toBe(num('TOP-01'));
     for (const f of top.first) expect(f.url, f.name).toMatch(/^https:/);
-    expect(heard('sheet')).toContain('at least 13 times');
+    expect(heard('sheet')).toContain('at least 15 times');
     expect(courts.spots.reduce((a, s) => a + s.courts, 0)).toBe(num('CRT-01'));
     expect(story()).toContain('760 players entered');
     expect(story()).not.toMatch(/760 (regular|people play)/);
@@ -155,6 +161,23 @@ describe('the story', () => {
   it('gives estimates, scope and limits beside the figures', () => {
     const html = story();
     for (const phrase of ['estimate for those on foot', 'registered marchers', 'does not cover structural strength', 'wider than Cebu City', 'A directory is not a census', 'December is not yet published', 'national', 'hundreds of names shared the ten places']) expect(html).toContain(phrase);
+  });
+
+  it('says who made each claim, on the screen that makes it', () => {
+    expect(heard('sinulog')).toContain('SunStar reported');
+    expect(heard('sinulog')).not.toMatch(/officials said that/i);
+    expect(heard('fuel')).toMatch(/modern jeepney drivers.*a transport leader said/);
+    expect(heard('walk')).toContain('police estimate was 160,000');
+    expect(heard('after')).toMatch(/From late February.*Consolacion/);
+  });
+
+  it('speaks of no dated event as still to come once the reports have passed it', () => {
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const latest = register.map((m) => m.collected).filter((d) => /^\d{4}-/.test(d)).sort().at(-1)!;
+    for (const [said, day, month] of (story() + other()).replace(/<[^>]+>/g, ' ').matchAll(/(?:is|are|was|were|will be) (?:set|scheduled|due|held) (?:for|on) (\d{1,2}) ([A-Z][a-z]+)/g)) {
+      if (/(was|were) held/.test(said)) continue;
+      expect(`2026-${String(MONTHS.indexOf(month) + 1).padStart(2, '0')}-${day.padStart(2, '0')}` > latest, said).toBe(true);
+    }
   });
 
   it('claims no mood, cause or trend, and leaves out what was dropped', () => {

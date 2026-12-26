@@ -40,7 +40,7 @@ export const CHAPTERS: Chapter[] = [
   { part: 0, title: 'A City That Showed Up', tone: 'white', when: '27 June', clue: { date: '27 June', line: 'From the Capitol to Plaza Independencia, the road filled with people.' } },
 
   { part: 1, title: 'What Was Left Behind', tone: 'plain', when: '8 January, and after' },
-  { part: 1, title: 'Two Weeks in March', tone: 'sea', when: '19 to 27 March', clue: { date: '19 March', line: 'On some routes, the jeepney didn’t come.' } },
+  { part: 1, title: 'Two Strikes in March', tone: 'sea', when: '19 to 27 March', clue: { date: '19 March', line: 'On some routes, the jeepney didn’t come.' } },
   { part: 1, title: 'When the Lights Went Out', tone: 'night', when: 'May to September', clue: { date: '13 May', line: 'Late in the afternoon, the power went out in parts of the city. On purpose.' }, sound: 'hum' },
   { part: 1, title: 'Smoke From Somewhere Else', tone: 'haze', when: 'September to October', clue: { date: '2 September', line: 'Classrooms emptied, and the air had a number.' } },
   { part: 1, title: 'What Home Cost', tone: 'amber', when: 'January to November' },

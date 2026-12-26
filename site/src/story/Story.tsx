@@ -6,7 +6,7 @@ import { MetricList } from '../components/sources';
 import { CityLayer, DOT } from './CityLayer';
 import { beginScene, hold, isHeld, sceneTime } from './clock';
 import { setScore } from './score';
-import { PLAY } from '../chapters/kit';
+import { GUESS_TIME, PLAY } from '../chapters/kit';
 import { StoryContext, type Memory, type StoryState } from './context';
 import { capital, HOW_MANY, inPart, PARTS, STORIES } from './chapters';
 import { CHAPTERS, SCENES } from './scenes';
@@ -16,17 +16,22 @@ const indexOf = (hash: string) => Math.max(0, SCENES.findIndex((s) => s.id === h
 /** The scene the reader last saw, so that the page view and sources can lead back to it. */
 export const lastScene = { id: 'cover' };
 /** The reader's choices, kept while they visit the page view or the sources. */
-const kept = { answers: {} as Record<string, string>, memories: {} as Record<number, Memory>, read: new Set<number>() };
+const kept = { answers: {} as Record<string, string>, memories: {} as Record<number, Memory>, read: new Set<number>(), byHand: false };
 const CONTROL = 'a, button, select, input, label, summary, dialog, [data-hold]';
 const LAST = CHAPTERS.length - 1;
+const LAST_SCENE = SCENES.length - 1;
 /** The reader's answer, carried over to the story it was about. */
 const SAID: Partial<Record<string, string>> = { yes: 'You remembered this one.', forgot: 'You’d forgotten this one.', new: 'This one was news to you.' };
 /** How long the last scene stays in the page while the next one covers it. */
 const LEAVING = 650;
-/** By hand: the reader turns the pages. Playing: they turn themselves. Paused: held where it stood, until it is played again or a page is turned. */
+/** Playing, as the story starts: the pages turn themselves. By hand: the reader turns them. Paused: held where it stood, until it is played again or a page is turned. */
 type Mode = 'idle' | 'playing' | 'paused';
 const POINTS = typeof matchMedia === 'function' && matchMedia('(hover: hover)').matches;
-const HOW = POINTS ? 'Click the right side to go on, the left to go back. Space plays and pauses.' : 'Tap the right side to go on, the left to go back.';
+const HOW = `${POINTS ? 'Click' : 'Tap'} right for next, left to go back. Hold to pause.`;
+/** A press this long is a hold, not a tap. */
+const HOLD = 280;
+/** The share of a scene's own stretch of the line that its question takes; the answer has the rest. */
+const ASKING = 1 / 3;
 
 export function Story() {
   const [index, setIndex] = useState(() => indexOf(location.hash));
@@ -44,7 +49,7 @@ export function Story() {
   const last = index === SCENES.length - 1;
 
   const frame = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<Mode>('idle');
+  const [mode, setMode] = useState<Mode>(still || kept.byHand ? 'idle' : 'playing');
   const playingNow = useRef(false);
   playingNow.current = mode === 'playing';
   const togglePlay = useCallback(() => {
@@ -63,10 +68,11 @@ export function Story() {
     setCame({ from: here.id, step });
     setIndex(to);
     history.replaceState(null, '', `#/${target.id}`);
+    if (index === LAST_SCENE && to === 0 && !still) setMode('playing');
     if (target.silent) hush();
     else if (step > 0 && target.sound && !target.quiz) play(target.sound);
     else hush();
-  }, [index]);
+  }, [index, still]);
 
   const go = useCallback((step: number) => {
     // on a screen too short for the scene, next first shows the rest of it
@@ -124,14 +130,14 @@ export function Story() {
       const tall = box && box.scrollHeight > box.clientHeight + 4;
       const step = e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === 'ArrowDown' && !tall) ? 1
         : e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === 'ArrowUp' && !tall) ? -1 : 0;
-      if (e.key === ' ' && !on.closest('button, a')) { e.preventDefault(); if (index === 0) { setMode('playing'); playingNow.current = true; goTo(1, 1); } else if (!last) togglePlay(); }
+      if (e.key === ' ' && !on.closest('button, a')) { e.preventDefault(); if (!last) togglePlay(); }
       else if (step) { e.preventDefault(); go(step); }
       else if (e.key === 'Home') goTo(0, -1);
       else if (e.key === 'End') goTo(SCENES.length - 1, 1);
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [go, goTo, index, last, togglePlay]);
+  }, [go, goTo, last, togglePlay]);
 
   // one push of a wheel or trackpad is one scene, however long its tail of momentum
   const wheel = useRef({ busy: false, last: 0, sum: 0 });
@@ -158,46 +164,90 @@ export function Story() {
   const answered = Boolean(scene.quiz && answers[scene.id]);
   const asked = Boolean(scene.quiz) && !answered;
   const due = useRef(6000);
+  /** How far this scene's stretch of the line has filled, the moment it was last moved, and the scene it belongs to. */
+  const line = useRef({ run: 0, at: 0, scene: '' });
   useLayoutEffect(() => {
     const root = frame.current;
     if (!root) return;
     beginScene();
-    due.current = setScore(root, { playing: playingNow.current, quiet: scene.quiet, act: scene.act, asks: Boolean(scene.opener) });
+    const told = setScore(root, { playing: playingNow.current, quiet: scene.quiet, act: scene.act, asks: Boolean(scene.opener), lead: scene.lead });
+    due.current = asked ? GUESS_TIME * 1000 : scene.stay ? scene.stay * 1000 : told;
+    // a new scene starts its own stretch from nothing, before it is painted; an answer carries on from where its question stopped
+    line.current = { run: line.current.scene === scene.id ? line.current.run : 0, at: 0, scene: scene.id };
+    root.querySelector<HTMLElement>('.progress')?.style.setProperty('--run', String(line.current.run));
   }, [scene, answered]);
 
-  // playing: the page turns when the scene has had its time. A guess waits for the reader, however long that takes
+  // playing: the page turns when the scene has had its time. A guess is left open for ten seconds, and then the answer is shown
   useEffect(() => {
     if (mode !== 'playing') return;
-    // taken up in the middle of a scene: what is left of it, and never less than a breath
-    due.current = Math.max(due.current, sceneTime() + 2500);
+    // taken up in the middle of a scene: what is left of it, and never less than a breath. A guess first met by hand has its ten seconds from here
+    if (!asked) due.current = Math.max(due.current, sceneTime() + 2500);
+    else if (wasMode.current === 'idle') due.current = sceneTime() + GUESS_TIME * 1000;
+    line.current.at = sceneTime();
+    const count = frame.current?.querySelector('.scene-now .countdown b');
     const bar = frame.current?.querySelector<HTMLElement>('.progress');
     let shown = false;
     const tick = setInterval(() => {
       if (isHeld()) return;
-      bar?.style.setProperty('--run', String(asked ? 0 : Math.min(1, sceneTime() / due.current)));
+      // the line only ever moves on: each tick it covers its share of what is left, even when the scene is given more time
+      const time = sceneTime();
+      const l = line.current;
+      const goal = asked ? ASKING : 1;
+      l.run += Math.max(0, goal - l.run) * Math.min(1, Math.max(0, time - l.at) / Math.max(1, due.current - l.at));
+      l.at = time;
+      bar?.style.setProperty('--run', l.run.toFixed(4));
+      if (count) count.textContent = String(Math.max(1, Math.ceil((due.current - time) / 1000)));
       // a screen too small for the whole scene: past the middle, it moves down to the rest
       const box = stage.current;
       if (box && !shown && !asked && sceneTime() > due.current * 0.55) { shown = true; if (box.scrollHeight - box.clientHeight - box.scrollTop > 4) box.scrollTo({ top: box.scrollHeight, behavior: document.documentElement.classList.contains('motion') ? 'smooth' : 'auto' }); }
-      if (asked || document.activeElement instanceof HTMLSelectElement || sceneTime() < due.current) return;
+      if (document.activeElement instanceof HTMLSelectElement || sceneTime() < due.current) return;
       if (go(1) === 'scrolled') due.current += 5000;
     }, 100);
     // someone is choosing or looking something up: give them time
-    const busy = (e: Event) => { if ((e.target as HTMLElement).closest?.('[data-hold]')) due.current = Math.max(due.current, sceneTime() + 7000); };
+    const busy = (e: Event) => { if (!asked && (e.target as HTMLElement).closest?.('[data-hold]')) due.current = Math.max(due.current, sceneTime() + 7000); };
     window.addEventListener('pointerdown', busy);
     window.addEventListener('keydown', busy);
     return () => { clearInterval(tick); window.removeEventListener('pointerdown', busy); window.removeEventListener('keydown', busy); };
   }, [mode, asked, scene, go]);
+  const wasMode = useRef<Mode>(mode);
+  useEffect(() => { wasMode.current = mode; if (!last) kept.byHand = mode !== 'playing'; }, [mode, last]);
   useEffect(() => { if (last) setMode('idle'); }, [last]);
   useEffect(() => {
     const away = () => hold('away', document.hidden);
+    away();
     document.addEventListener('visibilitychange', away);
     return () => { document.removeEventListener('visibilitychange', away); hold('away', false); hold('reader', false); hold('panel', false); };
   }, []);
 
+  // press and hold: the story stands still for as long as the finger stays down
+  const pressed = useRef({ timer: 0, held: false });
+  useEffect(() => {
+    const up = () => { clearTimeout(pressed.current.timer); hold('finger', false); };
+    const away = () => { up(); pressed.current.held = false; };
+    for (const e of ['pointerup', 'pointercancel']) window.addEventListener(e, up);
+    window.addEventListener('blur', away);
+    return () => { up(); for (const e of ['pointerup', 'pointercancel']) window.removeEventListener(e, up); window.removeEventListener('blur', away); };
+  }, []);
+  const holdable = (e: { target: EventTarget }) => { const on = e.target as HTMLElement; return !on.closest(CONTROL) || Boolean(on.closest('.steps .turn')); };
+
   // tap a side, or swipe
   const down = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
-  const press = (e: PointerEvent) => { down.current = { x: e.clientX, y: e.clientY }; swiped.current = false; };
+  const press = (e: PointerEvent) => {
+    down.current = { x: e.clientX, y: e.clientY };
+    swiped.current = false;
+    clearTimeout(pressed.current.timer);
+    pressed.current.held = false;
+    if (e.button === 0 && holdable(e)) pressed.current.timer = window.setTimeout(() => { pressed.current.held = true; hold('finger', true); }, HOLD);
+  };
+  /** The click that ends a hold or a swipe turns no page. */
+  const spent = (e: MouseEvent) => {
+    if (!pressed.current.held && !swiped.current) return;
+    pressed.current.held = false;
+    swiped.current = false;
+    e.stopPropagation();
+    e.preventDefault();
+  };
   const release = (e: PointerEvent) => {
     const from = down.current;
     down.current = null;
@@ -206,11 +256,12 @@ export function Story() {
     if (Math.abs(dx) > 45 && Math.abs(dx) > 1.4 * Math.abs(e.clientY - from.y)) { swiped.current = true; go(dx < 0 ? 1 : -1); }
   };
   const tap = (e: MouseEvent) => {
-    if (swiped.current) { swiped.current = false; return; }
     if ((e.target as HTMLElement).closest(CONTROL) || getSelection()?.toString()) return;
     go(e.clientX < innerWidth * 0.3 ? -1 : 1);
   };
   const aim = (e: PointerEvent) => {
+    const from = down.current;
+    if (from && !pressed.current.held && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 12) clearTimeout(pressed.current.timer);
     if (e.pointerType === 'mouse') e.currentTarget.setAttribute('data-side', (e.target as HTMLElement).closest(CONTROL) ? '' : e.clientX < innerWidth * 0.3 ? 'back' : 'next');
   };
 
@@ -221,7 +272,6 @@ export function Story() {
     next: () => goTo(index + 1, 1),
     visit: (n) => goTo(SCENES.findIndex((s) => s.chapter === n), -1),
     playing: mode === 'playing',
-    play: () => { setMode('playing'); playingNow.current = true; goTo(1, 1); },
   }), [answers, memories, goTo, index, mode]);
   const chapter = CHAPTERS[scene.chapter];
   const dark = useMemo(() => namedOn(answers.turns ?? ''), [answers.turns]);
@@ -232,9 +282,8 @@ export function Story() {
     const c = CHAPTERS[n];
     const own = SCENES.filter((s) => s.chapter === n);
     const place = own.indexOf(scene);
-    const seen = n < scene.chapter ? 1 : n > scene.chapter ? 0 : (place + 1) / own.length;
-    // playing, the segment fills as the scene goes by
-    const fill = n === scene.chapter && mode !== 'idle' ? `calc((${place} + var(--run, 0)) / ${own.length})` : seen;
+    // one meaning, however the reader moves: what has been gone through is full, and the scene on now fills as it plays
+    const fill = n < scene.chapter || last ? 1 : n > scene.chapter ? 0 : `calc((${place} + var(--run, 0)) / ${own.length})`;
     const name = n === LAST ? 'the ending' : c.clue && n > scene.chapter ? `story ${n}, ${c.clue.date}` : `story ${n}, ${c.title}`;
     return (
       <button type="button" key={n} aria-current={n === scene.chapter ? 'step' : undefined} aria-label={`Go to ${name}`}
@@ -257,7 +306,7 @@ export function Story() {
   return (
     <StoryContext value={shared}>
       <div ref={frame} className={`story ${mode} tone-${scene.tone} ${scene.quiet ? 'quiet' : ''} step-${came.step > 0 ? 'on' : 'back'}`}
-        onPointerDown={press} onPointerUp={release} onPointerMove={aim} onClick={tap}>
+        onPointerDown={press} onPointerUp={release} onPointerMove={aim} onClickCapture={spent} onClick={tap} onContextMenu={(e) => { if (pressed.current.held) e.preventDefault(); }}>
         {layers.map((s) => <div key={s.id} className={`field tone-${s.tone} ${s === scene ? `field-new ${enter}` : 'field-old'}`} />)}
         <CityLayer mode={scene.map} scene={scene.id} asking={scene.opener} open={Boolean(answers[scene.id])} dark={dark} mine={answers['turns-mine']} walkers={Math.round(walkers / DOT)} />
 
@@ -278,7 +327,7 @@ export function Story() {
               {telling && <span>{chapter.when}{inChapter.length > 1 && <em> {inChapter.indexOf(scene) + 1} of {inChapter.length}</em>}</span>}
             </p>
             <div className="tools">
-              <button type="button" aria-pressed={sound} onClick={switchSound} aria-label="Sound" title={sound ? 'Sound is on' : 'Sound is off'}><Icon name={sound ? 'on' : 'off'} /><span className="tool-word">{sound ? 'Sound on' : 'Sound off'}</span></button>
+              {!last && <button type="button" className="tool-play" aria-label={mode === 'playing' ? 'Pause' : 'Play the story'} title={mode === 'playing' ? 'Pause' : 'Play the story'} onClick={(e) => { unfocus(e); togglePlay(); }}><Icon name={mode === 'playing' ? 'pause' : 'play'} /></button>}
               <button type="button" onClick={() => openPanel(info.current)} aria-label="Sources and limits for this scene" title="Sources and limits"><Icon name="info" /></button>
               <button type="button" onClick={() => openPanel(contents.current)} aria-label="Contents and settings" title="Contents and settings"><Icon name="menu" /></button>
             </div>
@@ -292,15 +341,15 @@ export function Story() {
         </main>
 
         <footer className="foot">
-          <p className="from">{asked && mode === 'playing' ? 'The story is waiting for your guess.' : scene.opener && mode === 'playing' ? 'Answer, or just let it play.' : index === 1 ? HOW : last ? <><a href="#/other">What else happened</a> <a href="#/report">Read it as one page</a></> : scene.from}</p>
+          <p className="from">{index === 0 ? <span className="hint">{HOW}</span> : scene.opener && mode === 'playing' ? 'Answer, or just let it play.' : index === 1 ? HOW : last ? <><a href="#/other">What else happened</a> <a href="#/report">Read it as one page</a></> : scene.from}</p>
           <div className="steps" onClick={unfocus}>
-            <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="Back"><Icon name="back" /></button>
-            {index > 0 && !last && <button type="button" className="step-play" aria-label={mode === 'playing' ? 'Pause' : 'Play the story'} title={mode === 'playing' ? 'Pause' : 'Play the story'} onClick={togglePlay}><Icon name={mode === 'playing' ? 'pause' : 'play'} /></button>}
-            {!last && <button type="button" className="step-on" onClick={() => go(1)} aria-label={index === 0 ? 'Start at my own pace' : 'Next'}>{index === 0 && <span>At my own pace</span>}<Icon name="next" /></button>}
+            {/* seen only when reached with the keyboard; a screen reader always has them. Each lies on the side of the screen that does the same thing */}
+            {index > 0 && <button type="button" className="turn turn-back" onClick={() => go(-1)} aria-label="Back"><Icon name="back" /></button>}
+            {!last && <button type="button" className="turn turn-on" onClick={() => go(1)} aria-label="Next"><Icon name="next" /></button>}
             {last && <button type="button" className="step-on" onClick={() => goTo(0, -1)}><span>Start over</span><Icon name="again" /></button>}
           </div>
         </footer>
-        <p className="sr-only" aria-live="polite">Scene {index + 1} of {SCENES.length}: {scene.label}{asked && mode === 'playing' ? ". The story is waiting for your guess." : ""}</p>
+        <p className="sr-only" aria-live="polite">Scene {index + 1} of {SCENES.length}: {scene.label}{asked && mode === 'playing' ? `. The answer comes in ${GUESS_TIME} seconds. Pause to take longer.` : ''}</p>
 
         <dialog ref={info} onClose={() => hold('panel', false)} className="sheet" aria-label="Sources and limits" onClick={(e) => e.target === info.current && info.current?.close()}>
           <div className="sheet-body">
@@ -315,6 +364,10 @@ export function Story() {
         <dialog ref={contents} onClose={() => hold('panel', false)} className="sheet" aria-label="Contents and settings" onClick={(e) => e.target === contents.current && contents.current?.close()}>
           <div className="sheet-body">
             <div className="sheet-head"><h2>Contents</h2><Close /></div>
+            <div className="settings">
+              <label><input type="checkbox" checked={sound} onChange={switchSound} /> Sound</label>
+              <label><input type="checkbox" checked={!still} onChange={() => setStill(!still)} /> Motion</label>
+            </div>
             {[...PARTS.map((p, k) => ({ title: p.title, own: inPart(k).map((x) => x.n), k })), { title: 'The end', own: [LAST], k: -1 }].map((g) => (
               <section className="contents" key={g.title}>
                 {(g.k < 0 || g.own.length > 1) && <h3>{g.k >= 0 ? <button type="button" aria-current={scene.part === g.k ? 'step' : undefined} onClick={() => leap(SCENES.findIndex((s) => s.part === g.k))}>{g.title}</button> : g.title}</h3>}
@@ -331,12 +384,8 @@ export function Story() {
               </section>
             ))}
             <p><button type="button" className="button" onClick={() => leap(0)}>Start again</button></p>
-            <div className="settings">
-              <label><input type="checkbox" checked={sound} onChange={switchSound} /> Sound</label>
-              <label><input type="checkbox" checked={!still} onChange={() => setStill(!still)} /> Motion</label>
-            </div>
             <p className="ways"><a className="button" href="#/other">Other things that happened</a> <a className="button" href="#/report">Read it as one page</a> <a className="button" href="#/sources">Sources and methods</a></p>
-            <p className="credit">Move with a tap, a swipe, the arrow keys or the wheel. Space plays and pauses. Nothing advances on its own unless you press play.</p>
+            <p className="credit">The story plays by itself. Move with a tap, a swipe, the arrow keys or the wheel. Hold to pause, or press Space or the pause button to stop it.</p>
           </div>
         </dialog>
       </div>
@@ -349,8 +398,6 @@ const Close = () => <form method="dialog"><button className="close" aria-label="
 const PATHS = {
   play: PLAY,
   pause: 'M9 6.5v11M15 6.5v11',
-  on: 'M4 9v6h4l5 4V5L8 9ZM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12',
-  off: 'M4 9v6h4l5 4V5L8 9ZM17 9.5l5 5M22 9.5l-5 5',
   info: 'M12 11v6M12 7v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
   menu: 'M4 7h16M4 12h16M4 17h10',
   next: 'M5 12h14M13 6l6 6-6 6',

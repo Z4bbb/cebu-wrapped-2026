@@ -21,7 +21,7 @@ The reasons are in the [thematic revision](THEMATIC_REVISION_PLAN.md).
 | Section | Stories |
 |---|---|
 | **On Foot** | Before Sunrise (the Walk with Jesus, 8 January). The City in Motion (Sinulog, 18 January). A City That Showed Up (the Grand Pride Parade, 27 June) |
-| **What the City Leans On** | What Was Left Behind (Binaliw, 8 January, and after). Two Weeks in March (the transport strikes). When the Lights Went Out (brownouts, May to September). Smoke From Somewhere Else (the haze, September to October). What Home Cost (prices, January to November) |
+| **What the City Leans On** | What Was Left Behind (Binaliw, 8 January, and after). Two Strikes in March (the transport strikes). When the Lights Went Out (brownouts, May to September). Smoke From Somewhere Else (the haze, September to October). What Home Cost (prices, January to November) |
 | **Making Room** | A Court of Its Own (pickleball, all year). The New Stage (the arena, July to November) |
 | **Cebu at the Top** | Cebu at the Top (board exams, February to November). One story, so no introduction |
 | | Your 2026 (the year in eleven stories; the 16 December dawn Mass scene was removed at the owner's request) |

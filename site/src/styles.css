@@ -1,7 +1,7 @@
 /* Cebu Wrapped 2026. One typeface with rounded corners; seven fields of colour; one map of Cebu City.
    Every field has two quieter shades of itself. --land is ground at rest: the map, the floor of a court. --tile is a place kept empty,
    or something to press: the jeepney that did not run, the note that is not there, the lantern not lit. Full colour is what is there.
-   Nothing is outlined. A line on screen is a line in the world: a road, a net, a wire. */
+   Nothing is outlined. A line on screen is a line in the world: a road, a net, a wire. The one exception is the cover, where the city is drawn before it is lit. */
 @font-face { font-family: 'Rubik Variable'; font-display: swap; font-weight: 300 900; src: url(@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
 @font-face { font-family: 'Rubik Variable'; font-display: swap; font-weight: 300 900; src: url(@fontsource-variable/rubik/files/rubik-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA; }
 /* Rubik has no peso sign. This file is fetched for that one character. */
@@ -19,12 +19,12 @@
   --sans: 'Rubik Variable', 'Peso', Arial, sans-serif;
   --edge: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
   --bar: 4.7rem;
-  --foot: 4.6rem;
+  --foot: 3.7rem;
   --ease: cubic-bezier(.2, .8, .2, 1);
   --glide: cubic-bezier(.5, 0, .15, 1);
   font-family: var(--sans);
 }
-@media (min-width: 60rem) { :root { --edge: max(3rem, 3.4vw); --bar: 6.7rem; --foot: 5.2rem; } }
+@media (min-width: 60rem) { :root { --edge: max(3rem, 3.4vw); --bar: 6.7rem; --foot: 4rem; } }
 
 /* a tablet held upright and a very large screen are read from further away, so everything steps up together */
 @media (min-width: 44rem) and (max-width: 59.99rem) and (min-height: 56rem) { html { font-size: 128%; } }
@@ -114,22 +114,25 @@ svg.pic { height: 0; overflow: visible; }
 .tools { display: flex; gap: .35rem; margin-right: -.2rem; flex: none; }
 .tools button { min-width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center; gap: .4rem; border: 0; border-radius: 9rem; background: color-mix(in srgb, currentColor 10%, transparent); color: inherit; cursor: pointer; font-size: .84rem; font-weight: 550; transition: background-color .2s; }
 .tools button:hover { background: color-mix(in srgb, currentColor 20%, transparent); }
-.tool-word { display: none; }
-@media (min-width: 60rem) { .tool-word { display: inline; } .tools button:has(.tool-word) { padding: 0 1rem 0 .75rem; } }
+.tool-play .icon path { stroke-width: 2.6; } .tool-play[aria-label^='Play'] .icon { fill: currentColor; }
 .icon { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
 .foot { position: absolute; inset: auto 0 0; z-index: 3; height: calc(var(--foot) + env(safe-area-inset-bottom)); padding: 0 var(--edge) env(safe-area-inset-bottom); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.from { font-size: .76rem; line-height: 1.35; max-width: 32rem; color: var(--soft); }
+/* the words come first: an unseen button must not cover a link */
+.from { position: relative; z-index: 1; font-size: .76rem; line-height: 1.35; max-width: 32rem; color: var(--soft); }
 @media (max-width: 22rem) { .story .from a { display: none; } }
 .from a { display: inline-block; padding: .3rem .6rem .3rem 0; color: var(--fg); }
 .steps { display: flex; gap: .5rem; flex: none; }
 .steps button { min-width: 3.1rem; height: 3.1rem; display: flex; align-items: center; justify-content: center; gap: .5rem; border: 0; border-radius: 9rem; background: color-mix(in srgb, currentColor 12%, transparent); color: inherit; font-weight: 600; cursor: pointer; transition: background-color .2s, scale .2s var(--ease); }
 .steps button:active, .choices button:active, .goods button:active, .button:active { scale: .97; }
-.steps button:disabled { visibility: hidden; }
-.steps .step-play { position: relative; padding: 0; width: 3.1rem; }
-.steps .step-play .icon path, .button .icon path { stroke-width: 2.6; } .step-play[aria-label^='Play'] .icon, .button .icon { fill: currentColor; }
-.button .icon { margin: 0 .35rem 0 -.3rem; }
-.cover-play .button { min-height: 3.3rem; padding: .4rem 1.7rem .4rem 1.5rem; font-size: 1.1rem; }
-@media (max-width: 30rem) { .steps { gap: .4rem; } .steps .step-on:not(:has(span)) { min-width: 3.4rem; padding: 0; } }
+/* Back and Next, for the keyboard and for screen readers: one at each edge, seen only while it has the keyboard */
+.steps .turn { position: absolute; bottom: calc(.4rem + env(safe-area-inset-bottom)); opacity: 0; } .turn-back { left: var(--edge); } .turn-on { right: var(--edge); }
+.steps .turn:focus-visible { z-index: 2; opacity: 1; background: var(--fg); color: var(--bg); }
+.foot:has(.turn-back:focus-visible) .from { margin-left: 4rem; } .foot:has(.turn-on:focus-visible) .from { margin-right: 4rem; }
+/* how to move, on the cover */
+.from:has(.hint) { max-width: none; margin: 0 auto; pointer-events: none; }
+.hint { display: block; padding: .6rem 1rem; border-radius: 9rem; background: var(--tile); color: var(--fg); font-size: clamp(.74rem, 3.4vw, .84rem); white-space: nowrap; font-weight: 500; text-align: center; }
+@media (min-width: 60rem), (max-height: 480px) { .from:has(.hint) { margin: 0; } }
+.countdown { flex-basis: 100%; font-size: .9rem; color: var(--soft); font-variant-numeric: tabular-nums; } .countdown b { color: var(--fg); font-weight: 650; } .idle .countdown { visibility: hidden; } .report .countdown { display: none; }
 .steps .step-on { background: var(--fg); color: var(--bg); min-width: 4.6rem; padding: 0 1.1rem; }
 
 /* ---------- the map ---------- */
@@ -141,6 +144,10 @@ svg.pic { height: 0; overflow: visible; }
 .city > .named { fill: var(--ink); }
 .city text { font-weight: 550; fill: var(--fg); }
 .city-cover { --gap: var(--bg); } .city-cover > path { fill: var(--lamp); }
+/* on a phone's cover the city runs under the words, so each barangay is lit by where it lies on the screen: none behind the words, all of them below. A wide screen has it whole, and all lit. It says nothing about the places */
+.story .city-cover { --gap: color-mix(in srgb, var(--lamp) 34%, var(--bg)); --seam: 1.3px; }
+.story .city-cover > path { fill-opacity: clamp(0, (var(--at) - var(--from, .4)) * 8, 1); }
+@media (min-width: 60rem) { .story .city-cover { --seam: 2px; } }
 .city-off { opacity: 0; }
 .city-ground { --seam: 2.5px; }
 .city-dawn { --seam: 2px; }
@@ -288,10 +295,11 @@ svg.road { flex: 1 1 0; } .story svg.road { min-height: 0; }
 .jeep.gone .body, .jeep.gone .wheel { fill: var(--tile); }
 .jeep.maybe .body, .jeep.maybe .wheel { fill: #7FA9B0; }
 .jeeps { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.4rem, 1.6svh, 1rem) clamp(.4rem, 1.2vw, 1rem); max-width: 26rem; }
+.crossing { display: block; width: 100%; max-width: 26rem; } .crossing path { fill: none; } .crossing .street { stroke: var(--tile); stroke-width: 34; } .crossing .dash { stroke: var(--soft); stroke-width: 1.6; stroke-dasharray: 9 8; } .crossing .stop { stroke: var(--soft); stroke-width: 3; stroke-linecap: round; }
 .accounts { display: flex; flex-direction: column; justify-content: center; gap: clamp(.9rem, 3svh, 2rem); }
 .accounts figcaption { padding-top: .5rem; font-size: clamp(.95rem, 2.2svh, 1.25rem); line-height: 1.35; }
 .accounts figcaption b { display: block; font-weight: 600; }
-@media (min-width: 60rem) { .accounts { flex-direction: row; align-items: center; justify-content: space-between; gap: 5rem; } .accounts figure { flex: 1; } .jeeps { max-width: none; } }
+@media (min-width: 60rem) { .accounts { flex-direction: row; align-items: center; justify-content: space-between; gap: 5rem; } .accounts figure { flex: 1; } .jeeps, .crossing { max-width: none; } }
 .pay { display: flex; flex-direction: column; justify-content: center; gap: clamp(.9rem, 3.5svh, 2.6rem); }
 .pay figcaption { font-weight: 550; font-size: clamp(.9rem, 2.1svh, 1.15rem); padding-bottom: .5rem; }
 .notes-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.3rem, .8vw, .6rem); }
@@ -348,12 +356,12 @@ h2[tabindex='-1'] { outline: none; }
 /* ---------- 9 ---------- */
 .results { display: flex; flex-direction: column; justify-content: center; }
 .lay-sheet .fig { font-size: 1.35em; }
-.results li { flex: 0 1 min(2.9rem, 3.5svh); display: grid; align-items: center; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: .5rem; font-size: clamp(.8rem, min(3.6vw, 1.85svh), 1.02rem); line-height: 1.2; min-height: 1.3rem; }
+.results li { flex: 0 1 min(2.9rem, 3.03svh); display: grid; align-items: center; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .3rem; font-size: clamp(.8rem, min(3.6vw, 1.85svh), 1.02rem); line-height: 1.2; min-height: 1.12rem; }
 .results li > span:first-child { color: var(--accent); font-weight: 600; } .results li > span { color: var(--soft); }
 .results b { font-weight: 600; } .results sup { line-height: 0; }
 .results em { display: none; }
 @media (min-width: 60rem) {
-  .results li { grid-template-columns: 2.4rem minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.25fr); column-gap: 1rem; flex-basis: min(3.4rem, 5.2svh); }
+  .results li { grid-template-columns: 2.4rem minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.25fr); column-gap: 1rem; flex-basis: min(3.4rem, 4.5svh); }
   .lay-sheet .fig { font-size: 1.6em; }
   .results em { display: block; font-style: normal; font-size: .88em; }
   .lay-sheet { grid-template: 1fr auto / minmax(0, 1fr) minmax(0, 1.75fr); column-gap: 3rem; }
@@ -470,7 +478,7 @@ h2[tabindex='-1'] { outline: none; }
 .settings input { width: 1.2rem; height: 1.2rem; accent-color: var(--sea); }
 
 /* ---------- short screens ---------- */
-@media (max-height: 700px) and (max-width: 59.99rem) { :root { --bar: 4.5rem; --foot: 3.7rem; } .steps button { height: 2.75rem; } .lede { line-height: 1.32; } .scene { padding-top: 0; } .clock { gap: .5rem; } .clock .line { height: 3rem; } .clock figcaption { font-size: .82rem; padding-bottom: .15rem; } .results li { font-size: .74rem; letter-spacing: -.01em; } .court li { padding-top: .2rem; } .three { gap: .55rem; } .climbs { font-size: .82rem; min-height: 14rem; --names: 11.4rem; } .outs { gap: .6rem; } .outs i { height: 1.2rem; } .outs p { font-size: .88rem; padding-bottom: .2rem; } .outs-hours { margin-top: -.3rem; } .finder { gap: .25rem; } .finder p { min-height: 1.4em; line-height: 1.35; } .lay-turns .words { gap: .45rem; } .lay-recall { gap: .5rem; } .lay-pay .giant { --tall: 6svh; } .lay-pay .notes-row i { height: 1.1rem; font-size: .72rem; } .lay-pay .pay { gap: .5rem; } .lay-pay { gap: .5rem; } .lay-part .when-date { font-size: 2.3rem; } .lay-sheet, .lay-sheet .words { gap: .4rem; } .length i { height: .5rem; margin-bottom: .15rem; } .length { font-size: .8rem; line-height: 1.25; } .lay-kinds .three p { font-size: .88rem; line-height: 1.3; } .lay-kinds .three li { gap: .15rem; } .lay-kinds .three b { font-size: 1.1rem; } .dates li { min-height: 1.5rem; } .dates .gap { margin-top: .15rem; } .goods button { min-height: 2rem; padding: 0 .55rem; font-size: .8rem; } }
+@media (max-height: 700px) and (max-width: 59.99rem) { :root { --bar: 4.5rem; --foot: 3.3rem; } .steps button { height: 2.75rem; } .lede { line-height: 1.32; } .scene { padding-top: 0; } .clock { gap: .5rem; } .clock .line { height: 3rem; } .clock figcaption { font-size: .82rem; padding-bottom: .15rem; } .results li { font-size: .74rem; letter-spacing: -.01em; } .court li { padding-top: .2rem; } .three { gap: .55rem; } .climbs { font-size: .82rem; min-height: 14rem; --names: 11.4rem; } .outs { gap: .6rem; } .outs i { height: 1.2rem; } .outs p { font-size: .88rem; padding-bottom: .2rem; } .outs-hours { margin-top: -.3rem; } .finder { gap: .25rem; } .finder p { min-height: 1.4em; line-height: 1.35; } .lay-turns .words { gap: .45rem; } .lay-recall { gap: .5rem; } .lay-pay .giant { --tall: 6svh; } .lay-pay .notes-row i { height: 1.1rem; font-size: .72rem; } .lay-pay .pay { gap: .5rem; } .lay-pay { gap: .5rem; } .lay-part .when-date { font-size: 2.3rem; } .lay-sheet, .lay-sheet .words { gap: .4rem; } .length i { height: .5rem; margin-bottom: .15rem; } .length { font-size: .8rem; line-height: 1.25; } .lay-kinds .three p { font-size: .88rem; line-height: 1.3; } .lay-kinds .three li { gap: .15rem; } .lay-kinds .three b { font-size: 1.1rem; } .dates li { min-height: 1.5rem; } .dates .gap { margin-top: .15rem; } .goods button { min-height: 2rem; padding: 0 .55rem; font-size: .8rem; } }
 /* a tablet on its side */
 @media (min-width: 60rem) and (max-width: 70rem) and (max-height: 800px) { .story .lay-kinds .three { gap: .5rem; } .story .lay-kinds .three li { padding-top: .4rem; } .story .lay-people .three li { padding: .7rem 0; } }
 /* a phone on its side: words on the left, the picture beside them, and smaller bars */
@@ -513,8 +521,9 @@ html.motion .story .city.flies { transition: transform 1.2s var(--glide), opacit
 /* leaving, it goes before the next colour reaches it */
 html.motion .story .city-off { transition: opacity .22s; }
 html.motion .city > path { transition: fill .6s, stroke .6s, stroke-width 1.2s var(--glide); }
-/* the city wakes from north to south, each barangay a lamp */
-html.motion .story .city-cover > path { animation: wake .9s ease-out calc(.35s + var(--at) * 1.2s) backwards; }
+/* the city draws its own outline, and then its barangays light up one by one */
+html.motion .story .city-cover > path { stroke-dasharray: 1; animation: draw 1.7s var(--glide) calc(var(--k) * .5s) backwards, wake .5s ease-out calc(1.3s + var(--k) * 2.2s) backwards; }
+html.motion .playing .hint { animation: fade .8s ease 3.4s backwards; }
 html.motion .city-haze > path { transition: fill 2.5s, stroke 2.5s; }
 /* scenes hand over: the new colour comes in on a wide curve while the old words fade, the map flies on across it, and there is never an empty frame */
 html.motion .story { transition: color .4s; }
@@ -533,7 +542,6 @@ html.motion .story .scene-now .when-date.r { animation-name: settle; animation-d
 html.motion .quiet .scene-now .r, html.motion .quiet .scene-now .when-date.r { animation: fade 1s ease var(--t) backwards; }
 html.motion .quiet .city { transition-duration: 1.6s; }
 html.motion .ring circle { transition: stroke-dashoffset .2s linear; }
-html:not(.motion) html.motion .progress b { transition: scale .4s; }
 html.motion .playing .progress b { transition: scale .12s linear; }
 html.motion .story .flag { animation: fade .25s calc(var(--t) + .2s + var(--i) * 1.5s * var(--pace)) backwards; }
 html.motion .story .courts path { animation: fade .2s calc(var(--map-t) + var(--i) * 1.6s * var(--pace)) backwards; }
@@ -578,7 +586,7 @@ html.motion .sheet[open] { animation: rise .3s var(--ease); }
 @keyframes settle { from { opacity: 0; transform: translateY(1.2rem); } }
 @keyframes checked { from { stroke: var(--tile); } }
 @keyframes fill-in { from { fill: var(--tile); stroke: var(--tile); } }
-@keyframes wake { from { fill: var(--land); } }
+@keyframes wake { from { fill-opacity: 0; } }
 @keyframes spent { from { background: var(--pale); } 99% { background: var(--pale); transform: translateY(.5rem); opacity: 0; } }
 @keyframes missing { from { fill: var(--pale); stroke: var(--still, var(--sea)); } }
 @keyframes readings { from { transform: scaleX(0); } 38%, 60% { transform: scaleX(.726); } }

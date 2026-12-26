@@ -36,8 +36,8 @@ export function Arena() {
   return (
     <div className="lay split lay-giant lay-arena">
       <div className="words">
-        <h2 {...reveal(0, 'say')}>On 10 October, <Giant from={0}>{fmt(crowd)}</Giant> people sat in one room and watched volleyball.</h2>
-        <p {...reveal(1, 'lede')}>It was a record for SM Seaside Cebu Arena, three months after BINI opened it.</p>
+        <h2 {...reveal(0, 'say')}>On 10 October, <Giant from={0}>{fmt(crowd)}</Giant> people came to watch volleyball.</h2>
+        <p {...reveal(1, 'lede')}>It was reported as a record for SM Seaside Cebu Arena, three months after BINI opened it.</p>
         <p {...reveal(3, 'aside')}>Each light is {SEATS} people.</p>
       </div>
       <Hall lit />

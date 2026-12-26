@@ -76,12 +76,16 @@ function read(section: Element | null) {
   heading.focus({ preventScroll: true });
 }
 
-/** A question the reader may answer before a scene shows its figure. Going on without answering shows it too. */
+/** How long a guess is left open while the story plays itself, in seconds. */
+export const GUESS_TIME = 10;
+/** A question the reader may answer before a scene shows its figure. Going on without answering shows it too, and so does the end of the countdown. */
 export function Choices({ scene, options, sound = 'settle' }: { scene: string; options: [string, ReactNode][]; sound?: Sound }) {
   const { setAnswer } = useStory();
   return (
     <div className="choices" data-hold="">
       {options.map(([id, label]) => <button type="button" key={id} onClick={(e) => { const at = e.currentTarget.closest('section'); setAnswer(scene, id); play(sound); setTimeout(() => read(at)); }}>{label}</button>)}
+      {/* Story.tsx counts it down */}
+      <p className="countdown" aria-hidden="true">Answer in <b>{GUESS_TIME}</b></p>
     </div>
   );
 }

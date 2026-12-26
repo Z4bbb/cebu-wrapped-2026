@@ -1,5 +1,7 @@
 # The playable story
 
+**Changed 26 December 2026:** the story starts by itself, a guess gives its answer after ten seconds, and the arrows are gone. The audit below is kept as it was written; "How it works" is current.
+
 23 December 2026. How the primary reference plays, what was wrong with ours as something to use, and how playback works now.
 
 ## The reference: 311 Wrapped, Williamsburg
@@ -47,8 +49,14 @@ Not seen: the ending and replay card (its direct link went back to the start), a
 - `useActs` in `chapters/kit.tsx`: steps a scene through several things while playing (the four brownout days, the scale). The reader's own choice stops it.
 - In CSS, a drawing starts from `--t` (its block), the map from `--map-t`, and both stretch by `--pace`.
 
-Three states: by hand, playing, paused. Turning a page while paused leaves the story paused. A typed address never starts it. It stops at the ending, the year in eleven stories. Memory questions are optional and do not stop it; the two guesses do.
+Three states: playing, paused, by hand. It opens playing, unless the reader's device asks for reduced motion, or they had stopped it before visiting the sources. Turning a page while playing goes on playing; turning one while paused leaves it by hand. Typing another address into an open story does not play it. It stops at the ending, and "Start over" plays again.
+
+- **Cover:** seven seconds. The city draws its outline, the barangays light up, the question arrives, then the hint on how to move. `lead` and `stay` in `scenes.tsx` set the times. Which barangays are lit depends only on where the words are on the screen.
+- **Moving:** tap or click right or left, swipe, wheel, arrow keys. Back and Next are unseen until reached with Tab, and always there for a screen reader. Pause is at the top; pressing and holding also pauses, for as long as it is held.
+- **Guesses:** ten seconds, counted down beside the choices, then the answer, without claiming the reader guessed. Pausing or opening a panel stops the countdown.
+- **The line at the top:** what has been gone through is full, and the current scene fills as it plays. Within a scene it only moves on. A question has the first third of its scene's stretch.
+- **Sound:** off until switched on, in the contents panel.
 
 ## Checks
 
-`npm run check:visual` and `npm run check:journeys`, with `npm run preview -- --port 4333` running. The second starts, holds, resumes, answers and plays the story to its end.
+`npm run check:visual` and `npm run check:journeys`, with `npm run preview -- --port 4333` running. The second lets the story start, holds it, resumes, guesses, watches the line at the top and plays to the end. `ONLY=control,guess` runs just those.

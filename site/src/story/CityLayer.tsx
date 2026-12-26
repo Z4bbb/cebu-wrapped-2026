@@ -43,8 +43,8 @@ const VIEWS: Record<Mode, Box> = {
   dawn: pad(boxOf(street), 34),
 };
 
-const Shapes = ({ mode, dark, mine }: { mode: Mode; dark?: Set<string>; mine?: string }) => shapes.map((s) => (
-  <path key={s.psgc} className={[mode === 'binaliw' && s.psgc === BINALIW && 'named', mode === 'power' && dark?.has(s.psgc) && 'dark', mode === 'power' && mine === s.psgc && 'mine'].filter(Boolean).join(' ') || undefined} d={s.d} pathLength={1} style={{ '--at': s.y / HEIGHT } as CSSProperties} />
+const Shapes = ({ mode, dark, mine }: { mode: Mode; dark?: Set<string>; mine?: string }) => shapes.map((s, i) => (
+  <path key={s.psgc} className={[mode === 'binaliw' && s.psgc === BINALIW && 'named', mode === 'power' && dark?.has(s.psgc) && 'dark', mode === 'power' && mine === s.psgc && 'mine'].filter(Boolean).join(' ') || undefined} d={s.d} pathLength={1} style={{ '--at': s.y / HEIGHT, '--k': ((i * 37) % shapes.length) / shapes.length } as CSSProperties} />
 ));
 
 /** One small court for every court on the list: its two halves from above, and the gap between them is the net. */
@@ -102,7 +102,7 @@ interface CityProps { mode: Mode; walkers: number; /** The scene's question has 
 /** The one map behind the whole story. It flies to wherever the current scene leaves an empty `[data-slot]`, and runs on under the words;
  * a scene with no slot has the whole city, larger than the screen. */
 export function CityLayer({ mode, open, walkers: count, scene, asking, dark, mine }: CityProps & { scene: string; /** The scene is a question: show the map without its answer. */ asking?: boolean }) {
-  const [at, setAt] = useState({ x: 0, y: 0, s: 0.5, fly: false });
+  const [at, setAt] = useState({ x: 0, y: 0, s: 0.5, fly: false, from: 0 });
   // it flies between two places the reader can see, and simply appears when it was away: it must not cross the words
   const was = useRef<Mode>('off');
   useEffect(() => { was.current = mode; }, [mode]);
@@ -116,9 +116,25 @@ export function CityLayer({ mode, open, walkers: count, scene, asking, dark, min
       const from = stage.getBoundingClientRect();
       const [x0, y0, x1, y1] = VIEWS[mode];
       const wide = from.width > 960 || from.height <= 480;
+      if (mode === 'cover') {
+        const left = area.left - from.left;
+        const top = area.top - from.top;
+        if (wide) {
+          // beside the words: the whole city, as tall as the room under the header, and every barangay lit
+          const low = from.height * 0.97;
+          const s = Math.min((low - top) / HEIGHT, area.width / WIDTH);
+          setAt({ fly: was.current !== 'off', s, x: left + (area.width - WIDTH * s) / 2, y: (top + low - HEIGHT * s) / 2, from: -1 });
+          return;
+        }
+        // on a phone it is larger than the screen, runs off its edges and under the words, and its lights begin below them
+        const s = Math.max((from.width * 1.4) / WIDTH, (from.height * 0.8) / HEIGHT);
+        const y = from.height * 1.02 - HEIGHT * s;
+        setAt({ fly: was.current !== 'off', s, x: from.width * 0.4 - (WIDTH / 2) * s, y, from: (top + 45 - y) / (HEIGHT * s) });
+        return;
+      }
       const s = Math.min(area.width / (x1 - x0), area.height / (y1 - y0)) * (slot ? 1 : wide ? 1.45 : 1.7) || 0.5;
       const middle = area.left - from.left + area.width * (slot ? 0.5 : wide ? 0.74 : 0.62);
-      setAt({ fly: was.current !== 'off', s, x: middle - ((x0 + x1) / 2) * s, y: area.top - from.top + area.height / 2 - ((y0 + y1) / 2) * s });
+      setAt({ fly: was.current !== 'off', s, x: middle - ((x0 + x1) / 2) * s, y: area.top - from.top + area.height / 2 - ((y0 + y1) / 2) * s, from: 0 });
     };
     place();
     const watch = new ResizeObserver(place);
@@ -129,7 +145,7 @@ export function CityLayer({ mode, open, walkers: count, scene, asking, dark, min
   return (
     <div className="frame">
     <svg className={`city city-${mode} ${at.fly ? 'flies' : ''}`} width={WIDTH} height={HEIGHT} viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      style={{ '--s': at.s, transform: `translate(${at.x}px, ${at.y}px) scale(${at.s})` } as CSSProperties} role={LABEL[mode] && !asking ? 'img' : undefined} aria-label={asking ? undefined : LABEL[mode]} aria-hidden={LABEL[mode] && !asking ? undefined : true}>
+      style={{ '--s': at.s, '--from': at.from, transform: `translate(${at.x}px, ${at.y}px) scale(${at.s})` } as CSSProperties} role={LABEL[mode] && !asking ? 'img' : undefined} aria-label={asking ? undefined : LABEL[mode]} aria-hidden={LABEL[mode] && !asking ? undefined : true}>
       <Shapes mode={mode} dark={asking ? undefined : dark} mine={asking ? undefined : mine} />
       {mode === 'courts' && <Courts s={at.s} open={open} />}
       {mode === 'dawn' && <Walk s={at.s} count={count} asking={asking} />}

@@ -8,14 +8,14 @@ const words = (e: Element) => (e.textContent ?? '').trim().split(/\s+/).filter(B
 const clamp = (low: number, n: number, high: number) => Math.min(high, Math.max(low, n));
 const LEAD = 0.08;
 
-/** Sets the moments and returns how long the scene should stay when the story plays itself, in milliseconds. `act` is how long its drawing needs, in seconds; a scene that `asks` leaves time to answer. */
-export function setScore(story: HTMLElement, { playing, quiet, act = 3, asks }: { playing: boolean; quiet?: boolean; act?: number; asks?: boolean }): number {
+/** Sets the moments and returns how long the scene should stay when the story plays itself, in milliseconds. `act` is how long its drawing needs, in seconds; a scene that `asks` leaves time to answer; `lead` holds the first words back until its drawing has begun. */
+export function setScore(story: HTMLElement, { playing, quiet, act = 3, asks, lead: wait }: { playing: boolean; quiet?: boolean; act?: number; asks?: boolean; lead?: number }): number {
   const scene = story.querySelector<HTMLElement>('.scene-now');
   if (!scene) return 6000;
   const blocks = [...scene.querySelectorAll<HTMLElement>('.r')];
   const order = (b: HTMLElement) => Number(b.style.getPropertyValue('--d'));
   const drawn = (b: HTMLElement) => Boolean(b.closest('.pic'));
-  const lead = quiet ? 0.2 : LEAD;
+  const lead = playing && wait ? wait : quiet ? 0.2 : LEAD;
   const least = Math.min(...blocks.map(order));
   /** Puts blocks one after another from a moment, and returns when the last has been read. A block that is already on keeps its moment, or it would play again. */
   const lay = (some: HTMLElement[], from: number, [short, long]: [number, number]) => {

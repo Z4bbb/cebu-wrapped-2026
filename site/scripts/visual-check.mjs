@@ -96,10 +96,10 @@ const layout = async ([name, width, height]) => {
     }
     if (id === 'turns') {
       const dark = () => page.locator('.city .dark').count();
-      ok(await dark() === 20, `${name}: ${await dark()} barangays dark on 13 May`);
+      ok(await dark() === 21, `${name}: ${await dark()} barangays dark on 13 May`);
       await page.locator('.goods button').nth(3).click();
-      await page.getByLabel('Find your barangay').selectOption({ label: 'Lahug' }); await again('looking up a barangay');
-      ok(await dark() === 24, `${name}: ${await dark()} barangays dark on 17 August`);
+      await page.getByLabel('Find your barangay').selectOption({ label: 'Mabolo' }); await again('looking up a barangay');
+      ok(await dark() === 25, `${name}: ${await dark()} barangays dark on 17 August`);
       ok((await page.locator('.finder p').textContent()).includes('13 May, 17 August'), `${name}: the lookup gave the wrong days`);
     }
     if (id === 'recall') {
@@ -137,19 +137,24 @@ const moving = async () => {
   // mouse: sides, buttons, wheel, dialogs
   await page.mouse.click(1000, 400); await settle(page); ok(await at(page) === 'part-1', 'click on the right side');
   await page.mouse.click(60, 160); ok(await at(page) === 'cover', 'click on the left side');
-  await page.getByRole('button', { name: 'Start at my own pace' }).click(); await settle(page); ok(await at(page) === 'part-1', 'Start button');
+  // Back and Next are not on screen, but the keyboard finds them, and then they show
+  const seenNext = () => page.locator('.turn-on').evaluate((e) => getComputedStyle(e).opacity);
+  ok(await seenNext() === '0', 'the Next button is on screen'); await page.locator('.tools button').last().focus();
+  for (let i = 0; i < 6 && !(await page.evaluate(() => document.activeElement.matches('.turn-on'))); i++) await page.keyboard.press('Tab');
+  ok(await page.evaluate(() => document.activeElement.matches('.turn-on')) && await seenNext() === '1', 'Next cannot be found with Tab, or does not show');
+  await page.keyboard.press('Enter'); await settle(page); ok(await at(page) === 'part-1', 'Next, with the keyboard');
   await page.getByRole('button', { name: 'Contents and settings' }).click();
   await page.keyboard.press('ArrowRight'); ok(await at(page) === 'part-1', 'arrow keys moved the story behind an open dialog');
   await page.locator('.contents button', { hasText: 'Binaliw' }).click(); ok(await at(page) === 'binaliw', `contents went to ${await at(page)}`);
   await page.waitForTimeout(6000); ok(await at(page) === 'binaliw', 'a scene advanced on its own');
   // pressing play turns the pages, answers a passed question, waits for an open panel, and stops when asked
-  await jump(page, 'cover'); await page.getByRole('button', { name: 'Play the story' }).click(); await settle(page); ok(await at(page) === 'part-1', 'play did not start the story');
+  await jump(page, 'cover'); await page.getByRole('button', { name: 'Play the story' }).click(); await page.waitForFunction(() => location.hash === '#/part-1', null, { timeout: 9000 }).catch(() => problems.push('play did not start the story'));
   await page.getByRole('button', { name: 'Contents and settings' }).click(); await page.waitForTimeout(11000); ok(await at(page) === 'part-1', 'play went on behind an open panel');
   await page.keyboard.press('Escape'); await page.waitForFunction(() => location.hash === '#/when-walk', null, { timeout: 15000 }).catch(() => problems.push('play did not turn the page'));
   await page.getByRole('button', { name: 'Pause' }).click(); ok(await page.getByRole('button', { name: 'Play the story' }).count() === 1, 'pause did not stop the story');
   // on a screen too short for the scene, next shows the rest before it moves on
   const short = await open('short', 320, 568, { hash: '#/room' });
-  await short.getByRole('button', { name: 'Next' }).click(); await short.waitForTimeout(150);
+  await short.getByRole('button', { name: 'Next' }).press('Enter'); await short.waitForTimeout(150);
   ok(await at(short) === 'room' && await short.evaluate(() => document.querySelector('.stage').scrollTop > 0), 'short screen: next skipped the rest of the scene');
   await short.screenshot({ path: 'shots/short-room.png' });
   await short.close();
@@ -224,7 +229,8 @@ const sounding = async () => {
   const page = await open('sound', 1280, 720, { init });
   for (let i = 0; i < 2; i++) { await page.keyboard.press('ArrowRight'); await settle(page); }
   ok(await page.evaluate(() => window.made) === 0, 'audio was created while sound was off');
-  await page.getByRole('button', { name: 'Sound', exact: true }).click(); await page.waitForTimeout(300);
+  const inMenu = async (act) => { await page.getByRole('button', { name: 'Contents and settings' }).click(); const got = await act(page.getByRole('checkbox', { name: 'Sound' })); await page.keyboard.press('Escape'); return got; };
+  await inMenu((c) => c.check()); await page.waitForTimeout(300);
   ok(await page.evaluate(() => window.started) > 0, 'turning sound on made no sound');
   for (const [from, steps, to] of [['pride', 3, 'after'], ['longer', 3, 'source']]) {
     await jump(page, from);
@@ -235,7 +241,7 @@ const sounding = async () => {
     for (let i = 0; i < 4; i++) { await page.keyboard.press('ArrowRight'); await settle(page); }
     ok(await page.evaluate(() => window.started) > before, `no sound came back after ${to}`);
   }
-  await page.reload(); ok(await page.getByRole('button', { name: 'Sound', exact: true }).getAttribute('aria-pressed') === 'true', 'the sound choice was not remembered');
+  await page.reload(); ok(await inMenu((c) => c.isChecked()), 'the sound choice was not remembered');
   await page.close();
   // the sounds themselves, rendered offline: audible, never clipping, and over when they should be
   const dev = await createServer({ server: { port: 4392 }, logLevel: 'error' });
@@ -266,13 +272,14 @@ const motion = async () => {
   await still.close();
   const page = await open('motion', 390, 844, { still: false });
   ok(await page.evaluate(() => document.getAnimations().length) > 0, 'the cover has no entrance');
-  ok(await page.evaluate(() => getComputedStyle(document.querySelector('.lay-cover h1')).opacity) === '1', 'the question is not there from the first frame');
+  ok(await page.locator('.lay-cover .brand').isVisible(), 'the name is not there from the first frame');
+  await page.waitForTimeout(2500); ok(await page.evaluate(() => getComputedStyle(document.querySelector('.lay-cover h1')).opacity) === '1', 'the question comes too late');
   // no blank screen between scenes: from the tap on, the old words or the new ones can be read
   for (const id of ['cover', 'walk', 'sinulog', 'when-courts', 'ceiling']) {
     await jump(page, id); await page.waitForTimeout(700);
     const faint = await page.evaluate(() => new Promise((done) => {
       const seen = () => Math.max(...[...document.querySelectorAll('.scene')].map((s) => { const h = s.querySelector('h1, h2'); return h ? Number(getComputedStyle(s).opacity) * Number(getComputedStyle(h).opacity) : 0; }));
-      document.querySelector('.steps .step-on').click();
+      document.querySelector('.turn-on').click();
       const t0 = performance.now(); let gap = 0; let last = t0;
       const look = (now) => { if (seen() < 0.15) gap += now - last; last = now; if (now - t0 < 900) requestAnimationFrame(look); else done(gap); };
       requestAnimationFrame(look);
@@ -298,6 +305,8 @@ const motion = async () => {
 /** Every drawing moves once and comes to rest. */
 const resting = () => Promise.all(['when-sinulog', 'when-turns', 'when-haze', 'when-courts', 'when-arena', 'recall'].map(async (id) => {
   const page = await open('rest', 390, 844, { still: false, hash: `#/${id}` });
+  // read by hand: a typed address does not play
+  await jump(page, 'cover'); await jump(page, id);
   await page.waitForTimeout(5300);
   ok(await page.evaluate(() => document.getAnimations().length) === 0, `${id}: still moving after five seconds`);
   await page.close();

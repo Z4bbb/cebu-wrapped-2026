@@ -21,7 +21,7 @@ export const JeepneyShape = () => (
   </>
 );
 const Jeepney = ({ is = '', i }: { is?: '' | 'gone' | 'maybe'; i: number }) => <svg className={`jeep ${is}`} style={vars({ '--i': i })} viewBox="0 0 66 32" aria-hidden="true"><JeepneyShape /></svg>;
-const Street = ({ gone, maybe = 0 }: { gone: number; maybe?: number }) => (
+const Street = ({ gone, maybe }: { gone: number; maybe: number }) => (
   <div className="jeeps">{Array.from({ length: 10 }, (_, i) => <Jeepney key={i} i={i} is={i < gone ? 'gone' : i < gone + maybe ? 'maybe' : ''} />)}</div>
 );
 
@@ -35,17 +35,26 @@ export function Accounts() {
       <div className="pic accounts">
         <figure {...reveal(2)}>
           <Street gone={low / 10} maybe={(high - low) / 10} />
-          <figcaption><b>Piston Cebu, which led it</b>{low} to {high}% of service was disrupted.</figcaption>
+          <figcaption><b>Piston Cebu, which led it</b>It said {low} to {high}% of service was disrupted.</figcaption>
         </figure>
         <figure {...reveal(3)}>
-          <Street gone={0} />
-          <figcaption><b>The city&rsquo;s transport office</b>No significant change at key intersections, 6 to 9 a.m.</figcaption>
+          <Crossing />
+          <figcaption><b>The city&rsquo;s transport office</b>It said it saw no &ldquo;significant changes&rdquo; at key intersections, 6 to 9&nbsp;a.m.</figcaption>
         </figure>
       </div>
       <p {...reveal(4, 'aside')}>They were not measuring the same thing, and we could not settle it from the record.</p>
     </div>
   );
 }
+
+/** Two streets meeting: where the transport office said it looked. No vehicles, because it gave no count. */
+const Crossing = () => (
+  <svg className="crossing" viewBox="0 0 330 74" aria-hidden="true">
+    <path className="street" d="M0,37H330M165,0V74" />
+    <path className="dash" d="M8,37H128M202,37H322" />
+    <path className="stop" d="M138,20V54M192,20V54M148,10H182M148,64H182" />
+  </svg>
+);
 
 /** Hundred-peso notes. Every row has the same fifteen places, so what is missing in April is as plain as what is left. */
 const Notes = ({ sure, maybe = 0 }: { sure: number; maybe?: number }) => (
@@ -55,10 +64,9 @@ export function Fuel() {
   return (
     <div className="lay split lay-pay">
       <div className="words">
-        <h2 {...reveal(0, 'say')}>By April, many drivers struggled to take home <Giant>{`₱${now}`}</Giant> a day.</h2>
-        <p {...reveal(1, 'lede')}>Before the fuel spike it was around ₱1,000 to ₱1,500, said the head of a federation of jeepney cooperatives.</p>
+        <h2 {...reveal(0, 'say')}>In April, many modern jeepney drivers struggled to take home <Giant>{`₱${now}`}</Giant> a day, a transport leader said.</h2>
+        <p {...reveal(1, 'lede')}>Before the fuel spike, it was around ₱1,000 to ₱1,500.</p>
         <p {...reveal(2, 'lede')}>Transport leaders put the drop in vehicles on the road at about {num('JEE-01')}%.</p>
-        <p {...reveal(4, 'aside')}>The minimum jeepney fare went from ₱{num('TRN-00')} to ₱{num('TRN-01')} in late September.</p>
       </div>
       <div className="pic pay">
         <figure {...reveal(2)}><figcaption>A day&rsquo;s pay before</figcaption><Notes sure={before / 100} maybe={(most - before) / 100} /></figure>
@@ -72,12 +80,12 @@ export const AccountsMore = () => (
   <>
     <p>The organisers&rsquo; figure came from <Cite id="STR-01">their own 7:30 a.m. assessment</Cite>, and differed widely by route. The transport office disputed it, and said its monitoring showed little difference from a day without a strike. The first strike was on <Cite id="STR-03">19 March</Cite>.</p>
     <p>Between the two, on 24 March, the President declared <Cite id="STR-04">a state of national energy emergency</Cite>.</p>
-    <p>Each drawing is ten jeepneys standing for the whole: the faded ones are the share said to be disrupted, and the one between is the gap between 60 and 70 percent.</p>
+    <p>The ten jeepneys stand for the whole: the faded ones are the share the organisers said was disrupted, and the one between is the gap between 60 and 70 percent. The transport office gave no count, so its side shows only an intersection.</p>
   </>
 );
 export const FuelMore = () => (
   <>
-    <p>These are <Cite id="JEE-02">transport leaders&rsquo; accounts</Cite> for Cebu, wider than the city, not a survey of drivers. The pay is for modern jeepney drivers, after expenses. They also said fewer people were riding, as offices moved to work from home.</p>
-    <p>In April, diesel in Cebu City cost <Cite id="COL-DSL-APR">{num('COL-DSL-APR')}% more</Cite> than a year earlier, by the official price index.</p>
+    <p>These are <Cite id="JEE-02">transport leaders&rsquo; accounts</Cite> for Cebu, wider than the city, not a survey of drivers. The pay is for modern jeepney drivers, after expenses, as described by the president of the Cebu Federation of Transport Cooperatives. They also said fewer people were riding, as offices moved to work from home.</p>
+    <p>In April, diesel in Cebu City cost <Cite id="COL-DSL-APR">{num('COL-DSL-APR')}% more</Cite> than a year earlier, by the official price index. The minimum jeepney fare went from ₱{num('TRN-00')} to <Cite id="TRN-01">₱{num('TRN-01')}</Cite> in late September.</p>
   </>
 );
