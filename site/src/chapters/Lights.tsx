@@ -27,7 +27,7 @@ export function Turns() {
   const { answer, setAnswer, page } = useStory();
   const day = DAYS.find((d) => d.id === answer('turns')) ?? DAYS[0];
   // played, the map goes through the four days
-  const mineNow = useActs((k) => setAnswer('turns', DAYS[k].id), DAYS.length, 8, 4.5);
+  const mineNow = useActs((k) => setAnswer('turns', DAYS[k].id), DAYS.length, 6, 3.6);
   const mine = answer('turns-mine');
   const name = shapes.find((s) => s.psgc === mine)?.name;
   const on = DAYS.filter((d) => lists[mine]?.includes(d.id)).map((d) => d.label);

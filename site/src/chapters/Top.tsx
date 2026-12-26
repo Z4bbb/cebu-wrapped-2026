@@ -25,9 +25,9 @@ export function Sheet() {
 }
 
 const STORIES = [
-  { f: who('Vistal'), big: 'Two questions short', text: 'That was how far Junry Vistal finished from a national top ten in 2019. Seven years later, in a different exam, the result was first.' },
-  { f: who('Miñoza'), big: 'After the fire', text: 'Jude Bernard Miñoza lost books, IDs and school supplies to a fire during college. The family started over somewhere new.' },
-  { f: who('Ardiente'), big: '3,000 in a day', text: 'Rohan Ardiente built up to 2,000 or more practice questions a day. On one of those days it was about 3,000.' },
+  { f: who('Vistal'), big: 'Two questions short', text: 'Junry Vistal missed a national top ten by that much in 2019. This year, in another exam: first.' },
+  { f: who('Miñoza'), big: 'After the fire', text: 'Jude Bernard Miñoza lost books, IDs and supplies to a fire in college.' },
+  { f: who('Ardiente'), big: '3,000 in a day', text: 'About how many practice questions Rohan Ardiente did on one day.' },
 ];
 export function People() {
   return (
@@ -35,10 +35,9 @@ export function People() {
       <h2 {...reveal(0, 'say')}>Three of those names.</h2>
       <ul className="pic three">
         {STORIES.map((s, i) => (
-          <li key={s.big} {...reveal(1 + i)}><b>{s.big}</b><p>{s.text}</p><p className="aside">First, {s.f.exam.toLowerCase()} exam, {s.f.month === 'Aug' ? 'August' : s.f.month === 'Sep' ? 'September' : 'October'}. {s.f.school}</p></li>
+          <li key={s.big} {...reveal(1 + i)}><b>{s.big}</b><p>{s.text}</p><p className="aside">First, {s.f.exam.toLowerCase()} exam.</p></li>
         ))}
       </ul>
-      <p {...reveal(4, 'lede')}>At least {num('TOP-03')} people from Cebu schools made a national top ten this year.</p>
     </div>
   );
 }
@@ -51,8 +50,8 @@ export const SheetMore = () => (
 );
 export const PeopleMore = () => (
   <>
-    <p>The three told their own stories in published interviews: <Link url={STORIES[0].f.url}>Vistal</Link>, <Link url={STORIES[1].f.url}>Miñoza</Link>, <Link url={STORIES[2].f.url}>Ardiente</Link>.</p>
-    <p>The {num('TOP-03')} are people schools and reports placed in a top ten, each counted once. Teachers make up most of them. Their lists are long because of ties: hundreds of names shared the ten places nationwide. One radio station counted <Cite id="TOP-04">{num('TOP-04')} teachers from Cebu</Cite> in September alone; we use only names we could tie to a school.</p>
+    <p>The three told their own stories in published interviews: <Link url={STORIES[0].f.url}>Vistal</Link>, <Link url={STORIES[1].f.url}>Miñoza</Link>, <Link url={STORIES[2].f.url}>Ardiente</Link>. Miñoza&rsquo;s family started over somewhere new after the fire. Ardiente had built up to 2,000 or more questions a day.</p>
+    <p>At least {num('TOP-03')} people from Cebu schools made a national top ten this year. They are people schools and reports placed in a top ten, each counted once. Teachers make up most of them. Their lists are long because of ties: hundreds of names shared the ten places nationwide. One radio station counted <Cite id="TOP-04">{num('TOP-04')} teachers from Cebu</Cite> in September alone; we use only names we could tie to a school.</p>
     <ul>{schools.map((s) => <li key={s.school}>{s.school}: {s.people}. {s.how}.</li>)}</ul>
   </>
 );

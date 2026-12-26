@@ -30,7 +30,7 @@ export function Accounts() {
     <div className="lay wide side">
       <div className="words">
         <h2 {...reveal(0, 'say')}>Same strike, two accounts.</h2>
-        <p {...reveal(1, 'lede')}>Drivers&rsquo; groups stopped work on 19 and 27 March over the price of fuel. This is what each side said about the second morning.</p>
+        <p {...reveal(1, 'lede')}>Drivers&rsquo; groups stopped work on 19 and 27 March over the price of fuel. Each side described the second morning.</p>
       </div>
       <div className="pic accounts">
         <figure {...reveal(2)}>
@@ -39,10 +39,10 @@ export function Accounts() {
         </figure>
         <figure {...reveal(3)}>
           <Crossing />
-          <figcaption><b>The city&rsquo;s transport office</b>It said it saw no &ldquo;significant changes&rdquo; at key intersections, 6 to 9&nbsp;a.m.</figcaption>
+          <figcaption><b>The city&rsquo;s transport office</b>It said it saw no &ldquo;significant changes&rdquo; at key intersections.</figcaption>
         </figure>
       </div>
-      <p {...reveal(4, 'aside')}>They were not measuring the same thing, and we could not settle it from the record.</p>
+      <p {...reveal(4, 'aside')}>They measured different things, and we could not settle it.</p>
     </div>
   );
 }
@@ -77,7 +77,7 @@ export function Fuel() {
 
 export const AccountsMore = () => (
   <>
-    <p>The organisers&rsquo; figure came from <Cite id="STR-01">their own 7:30 a.m. assessment</Cite>, and differed widely by route. The transport office disputed it, and said its monitoring showed little difference from a day without a strike. The first strike was on <Cite id="STR-03">19 March</Cite>.</p>
+    <p>The organisers&rsquo; figure came from <Cite id="STR-01">their own 7:30 a.m. assessment</Cite>, and differed widely by route. The transport office disputed it, and said its monitoring from 6 to 9&nbsp;a.m. showed little difference from a day without a strike. The first strike was on <Cite id="STR-03">19 March</Cite>.</p>
     <p>Between the two, on 24 March, the President declared <Cite id="STR-04">a state of national energy emergency</Cite>.</p>
     <p>The ten jeepneys stand for the whole: the faded ones are the share the organisers said was disrupted, and the one between is the gap between 60 and 70 percent. The transport office gave no count, so its side shows only an intersection.</p>
   </>

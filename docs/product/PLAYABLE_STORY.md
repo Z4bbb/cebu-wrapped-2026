@@ -52,6 +52,8 @@ Not seen: the ending and replay card (its direct link went back to the start), a
 Three states: playing, paused, by hand. It opens playing, unless the reader's device asks for reduced motion, or they had stopped it before visiting the sources. Turning a page while playing goes on playing; turning one while paused leaves it by hand. Typing another address into an open story does not play it. It stops at the ending, and "Start over" plays again.
 
 - **Cover:** seven seconds. The city draws its outline, the barangays light up, the question arrives, then the hint on how to move. `lead` and `stay` in `scenes.tsx` set the times. Which barangays are lit depends only on where the words are on the screen.
+- **Pace:** a scene stays for 1.2 seconds and then about 220 words a minute, never under 7 seconds or over 18. A clue has about six. Only words that are read are counted (`PACE` in `score.ts`). A scene that needs more than 18 seconds has too many words: cut them. The whole story takes about 6½ minutes, which the cover says and `journey-check.mjs` checks.
+- **Screen:** kept from going dark while the story plays, in browsers that allow it, and let go on pause and at the ending.
 - **Moving:** tap or click right or left, swipe, wheel, arrow keys. Back and Next are unseen until reached with Tab, and always there for a screen reader. Pause is at the top; pressing and holding also pauses, for as long as it is held.
 - **Guesses:** ten seconds, with no timer on the screen, then the answer, without claiming the reader guessed. Pausing or opening a panel stops the clock.
 - **The line at the top:** what has been gone through is full, and the current scene fills as it plays. Within a scene it only moves on. A question has the first third of its scene's stretch.

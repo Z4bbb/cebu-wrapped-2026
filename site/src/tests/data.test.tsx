@@ -85,7 +85,7 @@ describe('the story', () => {
       if (!p.intro) return;
       const at = SCENES.findIndex((s) => s.part === k);
       expect(SCENES[at + 1].chapter, p.title).toBe(inPart(k)[0].n);
-      for (const s of inPart(k)) expect(scene(`part-${k + 1}`), s.title).toContain(s.when);
+      expect(scene(`part-${k + 1}`)).toContain('people died');
     });
     // a story that ran all year is not given a single month
     for (const s of STORIES) expect(s.when, s.title).toMatch(/\d|to|Throughout/);

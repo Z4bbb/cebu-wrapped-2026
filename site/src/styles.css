@@ -195,7 +195,7 @@ svg.pic { height: 0; overflow: visible; }
 .choices button, .goods button { min-height: 3.1rem; padding: 0 1.3rem; border: 0; border-radius: 9rem; background: var(--tile); font-weight: 550; font-size: 1rem; cursor: pointer; transition: background-color .2s, color .2s, scale .2s var(--ease); }
 .choices button[aria-pressed='true'], .goods button[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
 @media (hover: hover) { .choices button:hover, .goods button:hover { background: var(--fg); color: var(--bg); } }
-.lay-cover .brand { font-size: clamp(1rem, 2.4svh, 1.3rem); letter-spacing: -.01em; color: var(--lamp); }
+.lay-cover .brand { font-size: clamp(1rem, 2.4svh, 1.3rem); letter-spacing: -.01em; color: var(--lamp); } .lay-cover .brand span { font-weight: 450; font-size: .76em; color: var(--soft); margin-left: .3em; white-space: nowrap; }
 .lay-cover h1 { font-size: clamp(1.8rem, min(8.6vw, 5.2svh), 4.6rem); line-height: 1.08; letter-spacing: -.03em; }
 .lay-cover .giant { --tall: 16svh; }
 @media (min-width: 60rem) { .lay-cover h1 { font-size: min(4.6vw, 8.4svh); } .lay-cover .giant { --tall: 30svh; } }
@@ -204,8 +204,7 @@ svg.pic { height: 0; overflow: visible; }
 .lay-part .words { gap: clamp(1rem, 3svh, 2rem); }
 .lay-part .when-date { font-size: clamp(2.7rem, min(13vw, 10svh), 6.6rem); }
 .lay-part { justify-content: space-between; } .lay-part .when-line { max-width: 22em; }
-.part-list p { font-weight: 600; } .part-list { font-size: clamp(1rem, min(4.2vw, 2.4svh), 1.35rem); padding-bottom: .8rem; }
-.part-list ul { display: flex; flex-wrap: wrap; gap: .1rem 1.6rem; color: var(--soft); max-width: 40rem; }
+.part-count { font-weight: 600; font-size: clamp(1rem, min(4.2vw, 2.4svh), 1.35rem); }
 @media (min-width: 60rem) { .story .lay-part { justify-content: center; gap: 4svh; } .lay-part .words { max-width: 46rem; } }
 
 /* ---------- the pictures that ask ---------- */

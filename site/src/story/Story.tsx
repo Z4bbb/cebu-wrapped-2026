@@ -207,6 +207,19 @@ export function Story() {
     window.addEventListener('keydown', busy);
     return () => { clearInterval(tick); window.removeEventListener('pointerdown', busy); window.removeEventListener('keydown', busy); };
   }, [mode, asked, scene, go]);
+  // a phone left to play must not go dark. The browser lets go of the lock whenever the tab is hidden, so it is asked for again
+  useEffect(() => {
+    if (mode !== 'playing' || !('wakeLock' in navigator)) return;
+    let lock: WakeLockSentinel | undefined;
+    let over = false;
+    const keep = async () => {
+      if (document.hidden) return;
+      try { const got = await navigator.wakeLock.request('screen'); if (over) got.release(); else lock = got; } catch { /* refused, as on a low battery: the story plays on */ }
+    };
+    keep();
+    document.addEventListener('visibilitychange', keep);
+    return () => { over = true; document.removeEventListener('visibilitychange', keep); lock?.release(); };
+  }, [mode]);
   const wasMode = useRef<Mode>(mode);
   useEffect(() => { wasMode.current = mode; if (!last) kept.byHand = mode !== 'playing'; }, [mode, last]);
   useEffect(() => { if (last) setMode('idle'); }, [last]);

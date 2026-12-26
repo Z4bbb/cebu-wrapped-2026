@@ -4,11 +4,20 @@
  * Read by hand, a scene is there at once, in one quick run. Played, the headline comes first, then the telling and the drawing side by side, each block
  * waiting until the one before it has been mostly read.
  */
-const words = (e: Element) => (e.textContent ?? '').trim().split(/\s+/).filter(Boolean).length;
+const UNREAD = 'svg, select, button, .sr-only, [aria-hidden="true"]';
+/** The words a reader reads: not the buttons, the menus, the labels in a drawing, or what is there twice for a screen reader. */
+const words = (e: Element) => {
+  const all = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+  let n = 0;
+  while (all.nextNode()) if (!all.currentNode.parentElement!.closest(UNREAD)) n += (all.currentNode.textContent!.match(/[^\s]*[\p{L}\p{N}][^\s]*/gu) ?? []).length;
+  return n;
+};
+/** Seconds: to settle on a new screen, for each word (about 220 a minute), and the shortest and longest a scene stays. A scene that needs longer has too many words. */
+const PACE = { settle: 1.2, word: 0.275, clue: 6, least: 7, most: 18 };
 const clamp = (low: number, n: number, high: number) => Math.min(high, Math.max(low, n));
 const LEAD = 0.08;
 
-/** Sets the moments and returns how long the scene should stay when the story plays itself, in milliseconds. `act` is how long its drawing needs, in seconds; a scene that `asks` leaves time to answer; `lead` holds the first words back until its drawing has begun. */
+/** Sets the moments and returns how long the scene should stay when the story plays itself, in milliseconds. `act` is how long its drawing needs, in seconds; a scene that `asks` is a clue, and brings its choices sooner; `lead` holds the first words back until its drawing has begun. */
 export function setScore(story: HTMLElement, { playing, quiet, act = 3, asks, lead: wait }: { playing: boolean; quiet?: boolean; act?: number; asks?: boolean; lead?: number }): number {
   const scene = story.querySelector<HTMLElement>('.scene-now');
   if (!scene) return 6000;
@@ -29,12 +38,14 @@ export function setScore(story: HTMLElement, { playing, quiet, act = 3, asks, le
   };
   // the headline first; then the telling and the drawing go on side by side, so the picture is never late
   const opening = lay(blocks.filter((b) => order(b) === least), lead, [0.6, 2]);
-  const told = lay(blocks.filter((b) => order(b) > least && !drawn(b)), opening, [0.5, 3.4]);
+  const told = lay(blocks.filter((b) => order(b) > least && !drawn(b)), opening, asks ? [0.5, 1.6] : [0.5, 3.4]);
   const shown = lay(blocks.filter((b) => order(b) > least && drawn(b)), opening, [2, 3.6]);
   const t = Math.max(told, shown);
   const map = playing ? Math.min(opening, 1.6) : 0.3;
   const drawing = opening;
   story.style.setProperty('--map-t', `${map.toFixed(2)}s`);
   story.style.setProperty('--pace', playing ? '1.5' : '1');
-  return Math.max(2800 + Math.min(80, words(scene)) * 270, (t + (asks ? 4 : 1.5)) * 1000, (drawing + act + 2) * 1000);
+  const reading = PACE.settle + words(scene) * PACE.word;
+  if (asks) return Math.max(PACE.clue, reading) * 1000;
+  return clamp(PACE.least, Math.max(reading, t + 1.5, drawing + act + 2), PACE.most) * 1000;
 }
