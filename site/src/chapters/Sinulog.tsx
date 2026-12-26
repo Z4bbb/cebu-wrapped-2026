@@ -27,7 +27,7 @@ export function Sinulog() {
     <div className="lay wide side">
       <div className="words">
         <h2 {...reveal(0, 'say')}>Sinulog was over before 8&nbsp;p.m.</h2>
-        <p {...reveal(1, 'lede')}>It was a first for the festival, SunStar reported. The parade set off at 9 in the morning, and the mayor said ending early would spare people a long wait.</p>
+        <p {...reveal(1, 'lede')}>It was a first for the festival, SunStar reported. The mayor said ending early would spare people a long wait.</p>
       </div>
       <div className="pic clock">
         {DAYS.map((d, k) => (

@@ -53,7 +53,7 @@ Three states: playing, paused, by hand. It opens playing, unless the reader's de
 
 - **Cover:** seven seconds. The city draws its outline, the barangays light up, the question arrives, then the hint on how to move. `lead` and `stay` in `scenes.tsx` set the times. Which barangays are lit depends only on where the words are on the screen.
 - **Moving:** tap or click right or left, swipe, wheel, arrow keys. Back and Next are unseen until reached with Tab, and always there for a screen reader. Pause is at the top; pressing and holding also pauses, for as long as it is held.
-- **Guesses:** ten seconds, counted down beside the choices, then the answer, without claiming the reader guessed. Pausing or opening a panel stops the countdown.
+- **Guesses:** ten seconds, with no timer on the screen, then the answer, without claiming the reader guessed. Pausing or opening a panel stops the clock.
 - **The line at the top:** what has been gone through is full, and the current scene fills as it plays. Within a scene it only moves on. A question has the first third of its scene's stretch.
 - **Sound:** off until switched on, in the contents panel.
 

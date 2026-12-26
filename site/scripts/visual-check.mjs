@@ -26,7 +26,7 @@ const at = (page) => page.evaluate(() => location.hash.replace('#/', '') || 'cov
 const jump = async (page, id) => { await page.evaluate((i) => { location.hash = `#/${i}`; }, id); await page.locator(`section#${id}`).waitFor(); await page.waitForTimeout(250); };
 const settle = (page) => page.waitForTimeout(200);
 
-const scenes = ['cover', 'part-1', 'when-walk', 'walk', 'when-sinulog', 'sinulog', 'when-pride', 'pride', 'part-2', 'binaliw', 'after', 'when-accounts', 'accounts', 'fuel', 'when-turns', 'turns', 'kinds', 'longer', 'when-haze', 'haze', 'source', 'hundred', 'climb', 'light', 'part-3', 'when-courts', 'courts', 'room', 'when-arena', 'arena', 'ceiling', 'when-sheet', 'sheet', 'people', 'recall'];
+const scenes = ['cover', 'when-walk', 'walk', 'when-sinulog', 'sinulog', 'when-pride', 'pride', 'part-2', 'binaliw', 'after', 'when-accounts', 'accounts', 'fuel', 'when-turns', 'turns', 'longer', 'when-haze', 'haze', 'source', 'hundred', 'climb', 'light', 'when-courts', 'courts', 'room', 'when-arena', 'arena', 'ceiling', 'when-sheet', 'sheet', 'people', 'recall'];
 const asking = ['courts', 'hundred'];
 
 /** In the page: everything that is wrong with the scene on screen. */
@@ -46,6 +46,7 @@ const inspect = () => {
     const r = el.getBoundingClientRect();
     if (r.width && !el.classList.contains('sr-only') && (r.right > innerWidth + 2 || r.left < -8)) wrong.push(`"${el.textContent.slice(0, 24)}" is cut at the side`);
   }
+  for (const el of document.querySelectorAll('.foot .button, .foot .steps button:not(.turn)')) { const r = el.getBoundingClientRect(); if (r.width && (r.right > innerWidth - 8 || r.left < 8)) wrong.push(`"${el.textContent.slice(0, 24)}" is cut in the footer`); }
   for (const el of stage.querySelectorAll('.words')) if (el.getBoundingClientRect().width < Math.min(260, innerWidth * 0.3)) wrong.push('the words are squeezed into a sliver');
   for (const el of stage.querySelectorAll('.pic li')) if (el.scrollHeight - el.clientHeight > 5) wrong.push(`"${el.textContent.slice(0, 24)}" runs into the next line`);
   // nothing in a scene may lie on top of its neighbour
@@ -135,22 +136,22 @@ const moving = async () => {
   await page.keyboard.press('Home'); ok(await at(page) === 'cover', 'keys: Home');
   await page.keyboard.press('ArrowLeft'); ok(await at(page) === 'cover', 'keys: went before the start');
   // mouse: sides, buttons, wheel, dialogs
-  await page.mouse.click(1000, 400); await settle(page); ok(await at(page) === 'part-1', 'click on the right side');
+  await page.mouse.click(1000, 400); await settle(page); ok(await at(page) === 'when-walk', 'click on the right side');
   await page.mouse.click(60, 160); ok(await at(page) === 'cover', 'click on the left side');
   // Back and Next are not on screen, but the keyboard finds them, and then they show
   const seenNext = () => page.locator('.turn-on').evaluate((e) => getComputedStyle(e).opacity);
   ok(await seenNext() === '0', 'the Next button is on screen'); await page.locator('.tools button').last().focus();
   for (let i = 0; i < 6 && !(await page.evaluate(() => document.activeElement.matches('.turn-on'))); i++) await page.keyboard.press('Tab');
   ok(await page.evaluate(() => document.activeElement.matches('.turn-on')) && await seenNext() === '1', 'Next cannot be found with Tab, or does not show');
-  await page.keyboard.press('Enter'); await settle(page); ok(await at(page) === 'part-1', 'Next, with the keyboard');
+  await page.keyboard.press('Enter'); await settle(page); ok(await at(page) === 'when-walk', 'Next, with the keyboard');
   await page.getByRole('button', { name: 'Contents and settings' }).click();
-  await page.keyboard.press('ArrowRight'); ok(await at(page) === 'part-1', 'arrow keys moved the story behind an open dialog');
+  await page.keyboard.press('ArrowRight'); ok(await at(page) === 'when-walk', 'arrow keys moved the story behind an open dialog');
   await page.locator('.contents button', { hasText: 'Binaliw' }).click(); ok(await at(page) === 'binaliw', `contents went to ${await at(page)}`);
   await page.waitForTimeout(6000); ok(await at(page) === 'binaliw', 'a scene advanced on its own');
   // pressing play turns the pages, answers a passed question, waits for an open panel, and stops when asked
-  await jump(page, 'cover'); await page.getByRole('button', { name: 'Play the story' }).click(); await page.waitForFunction(() => location.hash === '#/part-1', null, { timeout: 9000 }).catch(() => problems.push('play did not start the story'));
-  await page.getByRole('button', { name: 'Contents and settings' }).click(); await page.waitForTimeout(11000); ok(await at(page) === 'part-1', 'play went on behind an open panel');
-  await page.keyboard.press('Escape'); await page.waitForFunction(() => location.hash === '#/when-walk', null, { timeout: 15000 }).catch(() => problems.push('play did not turn the page'));
+  await jump(page, 'cover'); await page.getByRole('button', { name: 'Play the story' }).click(); await page.waitForFunction(() => location.hash === '#/when-walk', null, { timeout: 9000 }).catch(() => problems.push('play did not start the story'));
+  await page.getByRole('button', { name: 'Contents and settings' }).click(); await page.waitForTimeout(11000); ok(await at(page) === 'when-walk', 'play went on behind an open panel');
+  await page.keyboard.press('Escape'); await page.waitForFunction(() => location.hash === '#/walk', null, { timeout: 15000 }).catch(() => problems.push('play did not turn the page'));
   await page.getByRole('button', { name: 'Pause' }).click(); ok(await page.getByRole('button', { name: 'Play the story' }).count() === 1, 'pause did not stop the story');
   // on a screen too short for the scene, next shows the rest before it moves on
   const short = await open('short', 320, 568, { hash: '#/room' });
@@ -165,11 +166,11 @@ const moving = async () => {
   await jump(page, 'when-arena'); await page.keyboard.press('ArrowRight'); await settle(page); ok(await at(page) === 'arena', 'a clue cannot be passed without answering');
   await jump(page, 'recall'); ok((await page.locator('.dates [aria-pressed=true]').allTextContents()).join().includes('A City That Showed Up'), 'the remembered chapter is not lit at the end');
   // the header always says where the reader is
-  await jump(page, 'kinds');
+  await jump(page, 'longer');
   const header = await page.locator('.bar').innerText();
   for (const word of ['What the City Leans On', '3 of 5', 'When the Lights Went Out', 'May to September']) ok(header.includes(word), `header: no "${word}"`);
   await jump(page, 'recall'); await page.getByRole('button', { name: 'Contents and settings' }).click();
-  await page.locator('.contents h3 button', { hasText: 'Making Room' }).click(); await settle(page); ok(await at(page) === 'part-3', 'a section cannot be reopened from the ending');
+  await page.locator('.contents h3 button', { hasText: 'Making Room' }).click(); await settle(page); ok(await at(page) === 'when-courts', 'a section cannot be reopened from the ending');
   // everything can be reached and used from the keyboard
   await jump(page, 'when-walk');
   await page.locator('.choices button').first().focus(); await page.keyboard.press('Enter'); await settle(page); ok(await at(page) === 'walk', 'keyboard: Enter on a clue');
@@ -227,7 +228,7 @@ const sounding = async () => {
     for (const N of [AudioBufferSourceNode, OscillatorNode]) { const start = N.prototype.start; N.prototype.start = function (...a) { window.started++; return start.apply(this, a); }; }
   };
   const page = await open('sound', 1280, 720, { init });
-  for (let i = 0; i < 2; i++) { await page.keyboard.press('ArrowRight'); await settle(page); }
+  await page.keyboard.press('ArrowRight'); await settle(page);
   ok(await page.evaluate(() => window.made) === 0, 'audio was created while sound was off');
   const inMenu = async (act) => { await page.getByRole('button', { name: 'Contents and settings' }).click(); const got = await act(page.getByRole('checkbox', { name: 'Sound' })); await page.keyboard.press('Escape'); return got; };
   await inMenu((c) => c.check()); await page.waitForTimeout(300);
@@ -268,7 +269,7 @@ const sounding = async () => {
 
 const motion = async () => {
   const still = await open('still', 1280, 720);
-  for (const id of ['cover', 'part-1', 'turns', 'longer', 'when-walk', 'pride', 'walk', 'arena', 'hundred']) { await jump(still, id); ok(await still.evaluate(() => document.getAnimations().length) === 0, `reduced motion: ${id} still moves`); }
+  for (const id of ['cover', 'part-2', 'turns', 'longer', 'when-walk', 'pride', 'walk', 'arena', 'hundred']) { await jump(still, id); ok(await still.evaluate(() => document.getAnimations().length) === 0, `reduced motion: ${id} still moves`); }
   await still.close();
   const page = await open('motion', 390, 844, { still: false });
   ok(await page.evaluate(() => document.getAnimations().length) > 0, 'the cover has no entrance');
@@ -288,7 +289,7 @@ const motion = async () => {
     ok(await page.locator('.scene').count() === 1, `${id}: the old scene was not cleared away`);
   }
 
-  for (const id of ['part-3', 'walk', 'sinulog', 'pride', 'longer', 'arena']) { await jump(page, id); await page.waitForTimeout(700); await page.screenshot({ path: `shots/motion-${id}.png` }); }
+  for (const id of ['part-2', 'walk', 'sinulog', 'pride', 'longer', 'arena']) { await jump(page, id); await page.waitForTimeout(700); await page.screenshot({ path: `shots/motion-${id}.png` }); }
   // quick tapping must never lose its place or break
   await jump(page, 'cover');
   for (let i = 0; i < 12; i++) { await page.keyboard.press('ArrowRight'); await page.waitForTimeout(40); }

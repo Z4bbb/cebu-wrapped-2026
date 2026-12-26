@@ -42,7 +42,7 @@ export function After() {
         <text className="far" x="0" y={length + 6}>{road} km by road to Aloguinsan</text>
       </svg>
       <div className="columns">
-        <p {...reveal(2, 'lede')}>The city set aside ₱{num('GAR-08')} billion for garbage this year. A first try at hiring a disposal contractor failed in May. In three more, nobody bid.</p>
+        <p {...reveal(2, 'lede')}>The city set aside ₱{num('GAR-08')} billion for garbage this year. Three times it opened bidding for a disposal contractor, and nobody bid.</p>
         <p {...reveal(3, 'lede')}>In December, the city said it hoped to use Binaliw again early next year.</p>
       </div>
     </div>
@@ -58,7 +58,7 @@ export const BinaliwMore = () => (
 export const AfterMore = () => (
   <>
     <p>Consolacion&rsquo;s landfill turned city trucks away on 20 February over an unsigned payment agreement, and the long haul began. By December it cost about <Cite id="GAR-02">₱{fmt(num('GAR-02'))} a ton</Cite>.</p>
-    <p>An earlier opening, in May, had one bidder, who was disqualified. The ₱{num('GAR-08')} billion is a budget, not audited spending.</p>
+    <p>Before the three openings that drew nobody, one in May had a single bidder, who was disqualified. The ₱{num('GAR-08')} billion is a budget, not audited spending.</p>
     <p>Going back to Binaliw <Cite id="BIN-08">depends on money</Cite> the city owes the operator. By August the landfill had been allowed to take in up to {num('BIN-05')} tons a day.</p>
   </>
 );

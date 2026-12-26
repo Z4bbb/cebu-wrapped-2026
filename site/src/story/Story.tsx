@@ -184,7 +184,6 @@ export function Story() {
     if (!asked) due.current = Math.max(due.current, sceneTime() + 2500);
     else if (wasMode.current === 'idle') due.current = sceneTime() + GUESS_TIME * 1000;
     line.current.at = sceneTime();
-    const count = frame.current?.querySelector('.scene-now .countdown b');
     const bar = frame.current?.querySelector<HTMLElement>('.progress');
     let shown = false;
     const tick = setInterval(() => {
@@ -196,7 +195,6 @@ export function Story() {
       l.run += Math.max(0, goal - l.run) * Math.min(1, Math.max(0, time - l.at) / Math.max(1, due.current - l.at));
       l.at = time;
       bar?.style.setProperty('--run', l.run.toFixed(4));
-      if (count) count.textContent = String(Math.max(1, Math.ceil((due.current - time) / 1000)));
       // a screen too small for the whole scene: past the middle, it moves down to the rest
       const box = stage.current;
       if (box && !shown && !asked && sceneTime() > due.current * 0.55) { shown = true; if (box.scrollHeight - box.clientHeight - box.scrollTop > 4) box.scrollTo({ top: box.scrollHeight, behavior: document.documentElement.classList.contains('motion') ? 'smooth' : 'auto' }); }
@@ -341,12 +339,12 @@ export function Story() {
         </main>
 
         <footer className="foot">
-          <p className="from">{index === 0 ? <span className="hint">{HOW}</span> : scene.opener && mode === 'playing' ? 'Answer, or just let it play.' : index === 1 ? HOW : last ? <><a href="#/other">What else happened</a> <a href="#/report">Read it as one page</a></> : scene.from}</p>
+          <p className="from">{index === 0 ? <span className="hint">{HOW}</span> : scene.opener && mode === 'playing' ? 'Answer, or just let it play.' : index === 1 ? HOW : last ? <a className="button more" href="#/other">What else happened</a> : scene.from}</p>
           <div className="steps" onClick={unfocus}>
             {/* seen only when reached with the keyboard; a screen reader always has them. Each lies on the side of the screen that does the same thing */}
             {index > 0 && <button type="button" className="turn turn-back" onClick={() => go(-1)} aria-label="Back"><Icon name="back" /></button>}
             {!last && <button type="button" className="turn turn-on" onClick={() => go(1)} aria-label="Next"><Icon name="next" /></button>}
-            {last && <button type="button" className="step-on" onClick={() => goTo(0, -1)}><span>Start over</span><Icon name="again" /></button>}
+            {last && <button type="button" className="step-again" onClick={() => goTo(0, -1)}><span>Start over</span><Icon name="again" /></button>}
           </div>
         </footer>
         <p className="sr-only" aria-live="polite">Scene {index + 1} of {SCENES.length}: {scene.label}{asked && mode === 'playing' ? `. The answer comes in ${GUESS_TIME} seconds. Pause to take longer.` : ''}</p>
@@ -370,7 +368,7 @@ export function Story() {
             </div>
             {[...PARTS.map((p, k) => ({ title: p.title, own: inPart(k).map((x) => x.n), k })), { title: 'The end', own: [LAST], k: -1 }].map((g) => (
               <section className="contents" key={g.title}>
-                {(g.k < 0 || g.own.length > 1) && <h3>{g.k >= 0 ? <button type="button" aria-current={scene.part === g.k ? 'step' : undefined} onClick={() => leap(SCENES.findIndex((s) => s.part === g.k))}>{g.title}</button> : g.title}</h3>}
+                {(g.k < 0 || g.own.length > 1) && <h3>{g.k >= 0 ? <button type="button" aria-current={scene.part === g.k ? 'step' : undefined} onClick={() => leap(SCENES.findIndex((s) => s.chapter === g.own[0]))}>{g.title}</button> : g.title}</h3>}
                 <ol>
                   {g.own.map((n) => (
                     <li key={n}>

@@ -16,7 +16,7 @@ audio files.
 | Sections, titles, dates, clues, colours | `story/chapters.ts` |
 | Order of scenes and their sources | `story/scenes.tsx` |
 | Shell: tap, swipe, wheel, keys, header, dialogs | `story/Story.tsx` |
-| Section introductions and their drawings | `chapters/Part.tsx` |
+| The one section introduction (it warns that people died) | `chapters/Part.tsx` |
 | The one map behind the story | `story/CityLayer.tsx` |
 | Pictures for the questions | `chapters/clues.tsx` |
 | Sound | `story/sound.ts` |

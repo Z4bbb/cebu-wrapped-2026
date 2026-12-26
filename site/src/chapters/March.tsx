@@ -30,7 +30,7 @@ export function Accounts() {
     <div className="lay wide side">
       <div className="words">
         <h2 {...reveal(0, 'say')}>Same strike, two accounts.</h2>
-        <p {...reveal(1, 'lede')}>Fuel had become too expensive, drivers&rsquo; groups said. They stopped work on 19 March, and again on 27 March. This is what each side said about that second morning.</p>
+        <p {...reveal(1, 'lede')}>Drivers&rsquo; groups stopped work on 19 and 27 March over the price of fuel. This is what each side said about the second morning.</p>
       </div>
       <div className="pic accounts">
         <figure {...reveal(2)}>
@@ -66,7 +66,6 @@ export function Fuel() {
       <div className="words">
         <h2 {...reveal(0, 'say')}>In April, many modern jeepney drivers struggled to take home <Giant>{`₱${now}`}</Giant> a day, a transport leader said.</h2>
         <p {...reveal(1, 'lede')}>Before the fuel spike, it was around ₱1,000 to ₱1,500.</p>
-        <p {...reveal(2, 'lede')}>Transport leaders put the drop in vehicles on the road at about {num('JEE-01')}%.</p>
       </div>
       <div className="pic pay">
         <figure {...reveal(2)}><figcaption>A day&rsquo;s pay before</figcaption><Notes sure={before / 100} maybe={(most - before) / 100} /></figure>
@@ -85,7 +84,7 @@ export const AccountsMore = () => (
 );
 export const FuelMore = () => (
   <>
-    <p>These are <Cite id="JEE-02">transport leaders&rsquo; accounts</Cite> for Cebu, wider than the city, not a survey of drivers. The pay is for modern jeepney drivers, after expenses, as described by the president of the Cebu Federation of Transport Cooperatives. They also said fewer people were riding, as offices moved to work from home.</p>
+    <p>These are <Cite id="JEE-02">transport leaders&rsquo; accounts</Cite> for Cebu, wider than the city, not a survey of drivers. The pay is for modern jeepney drivers, after expenses, as described by the president of the Cebu Federation of Transport Cooperatives. They put the drop in vehicles on the road at <Cite id="JEE-01">about {num('JEE-01')}%</Cite>, and said fewer people were riding, as offices moved to work from home.</p>
     <p>In April, diesel in Cebu City cost <Cite id="COL-DSL-APR">{num('COL-DSL-APR')}% more</Cite> than a year earlier, by the official price index. The minimum jeepney fare went from ₱{num('TRN-00')} to <Cite id="TRN-01">₱{num('TRN-01')}</Cite> in late September.</p>
   </>
 );

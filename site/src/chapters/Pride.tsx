@@ -34,7 +34,7 @@ export function Pride() {
     <div className="lay wide side lay-pride">
       <div className="words">
         <h2 {...reveal(0, 'say')}><Giant from={0}>{fmt(marchers)}</Giant> people were registered to march in Cebu&rsquo;s first Grand Pride Parade.</h2>
-        <p {...reveal(1, 'lede')}>They came from across the province, with families, students and allies. {num('PRI-02')} barangays in the city took part.</p>
+        <p {...reveal(1, 'lede')}>They came from across the province, with families, students and allies.</p>
       </div>
       <Parade width={1200} rows={4} className="for-wide" /><Parade width={560} rows={9} className="for-narrow" />
       <p {...reveal(3, 'aside')}>Each figure is {PER} registered marchers, by the organizers&rsquo; count.</p>

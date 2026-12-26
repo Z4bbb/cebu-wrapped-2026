@@ -23,7 +23,7 @@ The reasons are in the [thematic revision](THEMATIC_REVISION_PLAN.md).
 | **On Foot** | Before Sunrise (the Walk with Jesus, 8 January). The City in Motion (Sinulog, 18 January). A City That Showed Up (the Grand Pride Parade, 27 June) |
 | **What the City Leans On** | What Was Left Behind (Binaliw, 8 January, and after). Two Strikes in March (the transport strikes). When the Lights Went Out (brownouts, May to September). Smoke From Somewhere Else (the haze, September to October). What Home Cost (prices, January to November) |
 | **Making Room** | A Court of Its Own (pickleball, all year). The New Stage (the arena, July to November) |
-| **Cebu at the Top** | Cebu at the Top (board exams, February to November). One story, so no introduction |
+| **Cebu at the Top** | Cebu at the Top (board exams, February to November). One story |
 | | Your 2026 (the year in eleven stories; the 16 December dawn Mass scene was removed at the owner's request) |
 
 Everything else worth keeping is one short, sourced entry on `#/other`.
@@ -48,3 +48,13 @@ Everything else worth keeping is one short, sourced entry on `#/other`.
 
 Plain and short. Say what happened, then who said it. Limits go in one line on the scene, and in full behind the "i"
 button. No praise or score for remembering.
+
+## Changed on 26 December 2026
+
+- Only *What the City Leans On* has an introduction screen, because it warns that people died. *On Foot* and *Making Room* open on their first story.
+- The three kinds of brownout, and the count of planned interruptions, moved from a screen of their own to the notes behind *The power went out by turns*.
+- The brownout story ends on 30 September, when the Regional Development Council **asked** the President to declare a power emergency. The Daily Tribune wrote that it had declared one. We found no report that the President acted.
+- A scene has one headline, one or two short sentences and one picture. A caveat that changes the meaning stays on the screen; the rest is in the notes.
+- *What else happened* now has dengue in the city and in the province, which are never added together, and the people still displaced by Typhoon Tino and by the 2025 earthquake, from DSWD's own reports.
+- For city dengue deaths to early September 2025, SunStar gives six and GMA seven. Both are given.
+- A later provincial dengue total (63 deaths to 28 November) was seen only in a search excerpt. The page could not be saved, so 59 to 20 November is used.

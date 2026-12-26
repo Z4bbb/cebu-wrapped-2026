@@ -84,6 +84,7 @@ Evidence: A = official dataset or publication; B = credible report naming its of
 
 | ID | Metric | Value | Unit | Geography | Period | Level | Class | Eligibility |
 |---|---|---|---|---|---|---|---|---|
+| PWR-15 | Regional council asked the President to declare a state of power emergency | 30 Sep 2026 | date | Cebu and Bohol | 30 Sep 2026 | B | press report | eligible with caveat |
 | PWR-01 | Visayas grid yellow alerts | 93 | alerts | Visayas grid (not only Cebu City) | 1 Jan-3 Sep 2026 | B | press-relayed official figure | eligible with caveat |
 | PWR-02 | Visayas grid red alerts | 30 | alerts | Visayas grid (not only Cebu City) | 1 Jan-3 Sep 2026 | B | press-relayed official figure | eligible with caveat |
 | PWR-03 | Areas on the rotational brownout schedule in one afternoon | 187 | areas | Metro Cebu and nearby towns | 17 Aug 2026 | B | press-relayed utility schedule | eligible with caveat |
@@ -104,6 +105,7 @@ Evidence: A = official dataset or publication; B = credible report naming its of
 
 ### Provenance
 
+- **PWR-15**: InsiderPH. <https://insiderph.com/rdc-7-seeks-power-emergency-declaration-for-cebu-bohol>. Published/updated: not recorded. Collected: 2026-12-26. Method: As reported. Limits: A request, not a declaration. The Daily Tribune wrote that the council 'declared' it, and that it needs formal action by the Office of the President. No report of that action found by 26 December 2026. Check: Wording found in saved page.
 - **PWR-01**: PowerPhilippines, citing NGCP data. <https://powerphilippines.com/visayas-logs-123-grid-alerts-in-2026-as-doe-eyes-2028-supply-relief/>. Published/updated: 2026-09-04T06:19:29+00:00. Collected: 2026-12-23. Method: As reported. Limits: Alerts, not blackouts. A Tribune figure (94 and 40 to 14 Sep) does not name its source and is not used. Check: Wording found in saved page.
 - **PWR-02**: PowerPhilippines, citing NGCP data. <https://powerphilippines.com/visayas-logs-123-grid-alerts-in-2026-as-doe-eyes-2028-supply-relief/>. Published/updated: 2026-09-04T06:19:29+00:00. Collected: 2026-12-23. Method: As reported. Limits: A red alert does not mean a given barangay lost power. Check: Wording found in saved page.
 - **PWR-03**: CDN, from the Visayan Electric schedule. <https://cebudailynews.inquirer.net/758032/another-wave-of-rolling-brownouts-hits-187-areas-in-metro-cebu>. Published/updated: Mon, 17 Aug 2026 15:27:00 PST. Collected: 2026-12-23. Method: As reported. Limits: Scheduled areas across several cities; not a count of Cebu City barangays or households. Check: Wording found in saved page.
@@ -231,6 +233,9 @@ Evidence: A = official dataset or publication; B = credible report naming its of
 | DEN-04 | Reported cases, same season a year earlier | 1516 | cases | Cebu City | Jan 2025-6 Sep 2025 | B | press-relayed official figure | eligible with caveat |
 | DEN-05 | Deaths, early September comparison | 20 | deaths | Cebu City | 1 Jan-5 Sep 2026 | B | press-relayed official figure | eligible with caveat |
 | DEN-06 | Deaths, same season a year earlier | 7 | deaths | Cebu City | Jan 2025-6 Sep 2025 | B | press-relayed official figure | eligible with caveat |
+| DEN-07 | Deaths, same season a year earlier, as reported in 2026 | 6 | deaths | Cebu City | Jan-early Sep 2025 | B | press-relayed official figure | eligible with caveat |
+| DEN-08 | Reported cases, province | 8882 | cases | Cebu Province (without Cebu City) | 1 Jan-20 Nov 2026 | B | press-relayed official figure | eligible with caveat |
+| DEN-09 | Deaths, province | 59 | deaths | Cebu Province (without Cebu City) | 1 Jan-20 Nov 2026 | B | press-relayed official figure | eligible with caveat |
 
 ### Provenance
 
@@ -239,6 +244,25 @@ Evidence: A = official dataset or publication; B = credible report naming its of
 - **DEN-03, DEN-05**: SunStar, citing City Health Department data. <https://www.sunstar.com.ph/cebu/cebu-city-province-report-sharp-rise-in-dengue-cases>. Published/updated: 2026-09-14T13:18:54Z. Collected: 2026-12-23. Method: As reported. Limits: City Health Department series; do not chain with the DOH-7 figure. Check: Wording found in saved page.
 - **DEN-04**: GMA Regional TV, citing City Health Department. <https://www.gmanetwork.com/regionaltv/news/110228/dengue-cases-in-cebu-city-drop-but-7-deaths-logged/story/>. Published/updated: 2025-09-16T20:06:00+00:00. Collected: 2026-12-23. Method: As reported. Limits: One day longer than the 2026 window. SunStar cites 1,485 for the 2025 period. Check: Wording found in saved page.
 - **DEN-06**: GMA Regional TV, citing City Health Department. <https://www.gmanetwork.com/regionaltv/news/110228/dengue-cases-in-cebu-city-drop-but-7-deaths-logged/story/>. Published/updated: 2025-09-16T20:06:00+00:00. Collected: 2026-12-23. Method: As reported. Limits: One day longer than the 2026 window. Check: Wording found in saved page.
+- **DEN-07**: SunStar, citing City Health Department data. <https://www.sunstar.com.ph/cebu/cebu-city-province-report-sharp-rise-in-dengue-cases>. Published/updated: 2026-09-14T13:18:54Z. Collected: 2026-12-23. Method: As reported. Limits: GMA Regional TV reported seven (DEN-06) in September 2025. We give both. Check: Wording found in saved page.
+- **DEN-08**: The Freeman, citing the Provincial Health Office. <https://www.philstar.com/the-freeman/cebu-news/2026/11/24/2572277/59-deaths-january-cebu-tops-central-visayas-dengue-cases>. Published/updated: 2026-11-24T00:00:00+08:00. Collected: 2026-12-26. Method: As reported. Limits: The province's own count, for its 50 towns and component cities. Never added to the city's figures. Check: Wording found in saved page.
+- **DEN-09**: The Freeman, citing the Provincial Health Office. <https://www.philstar.com/the-freeman/cebu-news/2026/11/24/2572277/59-deaths-january-cebu-tops-central-visayas-dengue-cases>. Published/updated: 2026-11-24T00:00:00+08:00. Collected: 2026-12-26. Method: As reported. Limits: DOH Central Visayas had 40 for the province to 14 November. A later total of 63 to 28 November was seen only in a search excerpt, so it is not used. Check: Wording found in saved page.
+
+## displaced
+
+| ID | Metric | Value | Unit | Geography | Period | Level | Class | Eligibility |
+|---|---|---|---|---|---|---|---|---|
+| DIS-01 | People still in evacuation centers after Typhoon Tino | 190 | people | Cebu City | 5 Oct 2026, 6 p.m. | A | official record | eligible |
+| DIS-02 | People still in evacuation centers after Typhoon Tino, in May | 1199 | people | Cebu City | 13 May 2026, 6 p.m. | A | official record | eligible |
+| DIS-03 | People still displaced by the earthquake of 30 September 2025 | 10234 | people | Cebu Province | 17 Sep 2026, 6 p.m. | A | official record | eligible |
+| DIS-04 | People still in evacuation centers after the earthquake | 753 | people | Cebu Province | 17 Sep 2026, 6 p.m. | A | official record | eligible |
+
+### Provenance
+
+- **DIS-01**: DSWD situation report no. 83, Annex B. <https://dromic.dswd.gov.ph/wp-content/uploads/2026/10/DSWD-DROMIC-Report-83-on-the-Effects-of-Typhoon-Tino-as-of-05-October-2026-6PM.pdf>. Published/updated: not recorded. Collected: 2026-12-26. Method: As reported. Limits: In one center, 38 families. Counts people inside evacuation centers only. Check: Wording found in saved page.
+- **DIS-02**: DSWD situation report no. 76, Annex B. <https://dromic.dswd.gov.ph/wp-content/uploads/2026/05/DSWD-DROMIC-Report-76-on-the-Effects-of-Typhoon-Tino-as-of-13-May-2026-6PM.pdf>. Published/updated: not recorded. Collected: 2026-12-26. Method: As reported. Limits: In 11 centers, 300 families. Counts people inside evacuation centers only. Check: Wording found in saved page.
+- **DIS-03**: DSWD situation report no. 56, Annex F. <https://dromic.dswd.gov.ph/wp-content/uploads/2026/09/DSWD-DROMIC-Report-56-on-the-Effects-of-Magnitude-6.9-Earthquake-in-the-City-of-Bogo-Cebu-as-of-17-September-2026-6PM.pdf>. Published/updated: not recorded. Collected: 2026-12-26. Method: As reported. Limits: Those in evacuation centers and those staying with relatives or friends. 9,049 are in Daanbantayan. None are listed in Cebu City. Check: Wording found in saved page.
+- **DIS-04**: DSWD situation report no. 56, Annex B. <https://dromic.dswd.gov.ph/wp-content/uploads/2026/09/DSWD-DROMIC-Report-56-on-the-Effects-of-Magnitude-6.9-Earthquake-in-the-City-of-Bogo-Cebu-as-of-17-September-2026-6PM.pdf>. Published/updated: not recorded. Collected: 2026-12-26. Method: As reported. Limits: In two centers, in Bogo and San Remigio. Check: Wording found in saved page.
 
 ## flood
 

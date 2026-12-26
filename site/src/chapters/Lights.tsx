@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { shapes } from '../components/cityShape';
 import { mentions, metric, num } from '../data';
 import { useStory } from '../story/context';
@@ -58,22 +57,6 @@ export function Turns() {
   );
 }
 
-/** How long each kind lasted, all three on one scale. */
-const Length = ({ hours, children }: { hours: number; children: ReactNode }) => <span className="length"><i style={vars({ '--w': hours / 8 })} />{children}</span>;
-export function Kinds() {
-  return (
-    <div className="lay wide lay-kinds">
-      <h2 {...reveal(0, 'say')}>Not every brownout was the same kind.</h2>
-      <ol className="pic three">
-        <li {...reveal(1)}><b>Planned</b><Length hours={8}>eight hours or longer, most of them</Length><p>New poles, lines and repairs, a few streets at a time. The power company announced at least {num('PWR-14')} of these for places in Cebu City.</p></li>
-        <li {...reveal(2)}><b>By turns</b><Length hours={num('PWR-05')}>about an hour each, at first</Length><p>Too little power for the whole Visayas. Announced the same day, by the hour, and moved from place to place.</p></li>
-        <li {...reveal(3)}><b>Sudden</b><Length hours={num('PWR-09') / 60}>about {num('PWR-09')} minutes</Length><p>On 19 May a line from Leyte tripped. At least {num('PWR-08')} barangays north of the city lost power.</p></li>
-      </ol>
-      <p {...reveal(4, 'aside')}>We found no public total of the year&rsquo;s outages, or of the homes affected.</p>
-    </div>
-  );
-}
-
 const OUTS: [string, number, string][] = [
   ['May', num('PWR-05'), 'about an hour'],
   ['3 September', num('PWR-10'), 'around two hours in places'],
@@ -83,9 +66,8 @@ export function Longer() {
   return (
     <div className="lay split">
       <div className="words">
-        <h2 {...reveal(0, 'say')}>From 24 August, it was called a daily occurrence.</h2>
-        <p {...reveal(1, 'lede')}>That month, traffic lights had gone dark along Colon Street and Osmeña Boulevard. Officers directed the cars by hand.</p>
-        <p {...reveal(4, 'turn')}>On 3 September, the day of the longer cuts, classrooms were already empty. That was the smoke.</p>
+        <h2 {...reveal(0, 'say')}>From 24 August, brownouts were called a daily occurrence.</h2>
+        <p {...reveal(4, 'lede')}>On 30 September, the region&rsquo;s development council asked the President to declare a power emergency in Cebu and Bohol. We found no report of an answer.</p>
       </div>
       <ul {...reveal(2, 'pic outs')}>
         {OUTS.map(([when, hours, what], i) => <li key={what} style={vars({ '--i': i })}><p><b>{when}</b> {what}</p><i style={vars({ '--w': hours / 3 })} /></li>)}
@@ -97,16 +79,20 @@ export function Longer() {
 
 export const TurnsMore = () => (
   <>
+    <p>Not every brownout was the same kind, and we found no public total of the year&rsquo;s outages, or of the homes affected.</p>
+    <ul>
+      <li><b>By turns</b>, shown here: too little power for the whole Visayas. Announced the same day, by the hour, for about an hour each at first.</li>
+      <li><b>Planned</b>: new poles, lines and repairs, a few streets at a time, most for eight hours or longer. We counted <Cite id="PWR-14">at least {num('PWR-14')} of these</Cite> for places in Cebu City in Visayan Electric&rsquo;s weekly notices, 4 January to 23 December. No notice was found for 13 to 19 September. They say what was planned, not what happened.</li>
+      <li><b>Sudden</b>: on 19 May a line from Leyte tripped, and at least <Cite id="PWR-08">{num('PWR-08')} barangays north of the city</Cite>, in Mandaue, Consolacion and Liloan, lost power for about {num('PWR-09')} minutes.</li>
+    </ul>
     <p>The utility names &ldquo;portions of&rdquo; a barangay, so a dark shape was not all dark. The lists: {DAYS.map((d, i) => <span key={d.id}>{i > 0 && '; '}<Link url={event(d.id).url}>{d.label}</Link></span>)}. Names shared with another city, such as Banilad in May, are left off. The national register calls Santo Niño &ldquo;Central&rdquo;.</p>
     <p>To 3 September the grid operator had issued <Cite id="PWR-01">{num('PWR-01')} yellow and {num('PWR-02')} red alerts</Cite>. Those cover all the Visayas; an alert is not a blackout on your street. Officials blamed power plants that had broken down, not the lines in the city.</p>
   </>
 );
-export const KindsMore = () => (
-  <p>We counted <Cite id="PWR-14">Visayan Electric&rsquo;s weekly notices</Cite> from 4 January to 23 December, one for each job, place and time, and left out those marked cancelled. No notice was found for 13 to 19 September. They say what was planned, not what happened. The 19 May outage reached <Cite id="PWR-08">Mandaue, Consolacion and Liloan</Cite>, not Cebu City.</p>
-);
 export const LongerMore = () => (
   <>
     <p>&ldquo;A daily occurrence in Cebu&rdquo; is <Cite id="PWR-07">InsiderPH&rsquo;s description</Cite> in early September, for an area wider than the city. We found no day-by-day record, and no report of the day it ended. Alerts were still being issued in November.</p>
-    <p>On 3 September Visayan Electric had to <Cite id="PWR-10">cut about 130 megawatts</Cite>. The traffic lights were reported by <Cite id="PWR-12">The Freeman</Cite> on 12 August. Classes were suspended <Cite id="PWR-13">because of haze</Cite>, not because of the brownouts.</p>
+    <p>On 3 September Visayan Electric had to <Cite id="PWR-10">cut about 130 megawatts</Cite>. Traffic lights had gone dark in August on Colon Street, Osmeña Boulevard and P. del Rosario Street, <Cite id="PWR-12">The Freeman</Cite> reported. Classes were suspended <Cite id="PWR-13">because of haze</Cite>, not because of the brownouts.</p>
+    <p>The Regional Development Council&rsquo;s <Cite id="PWR-15">request</Cite> was to speed up new power plants and lines. One newspaper wrote that the council had declared the emergency itself, but it takes formal action by the Office of the President. Looked for up to 26 December.</p>
   </>
 );

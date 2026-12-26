@@ -11,8 +11,8 @@ export function Haze() {
     <div className="lay split lay-haze">
       <div className="words">
         <h2 {...reveal(0, 'say')}>The number was <Giant>{String(first)}</Giant></h2>
-        <p {...reveal(1, 'lede')}>That was the air quality index in Metro Cebu on 2 September. Smoke had come from forest fires in Indonesia, and Cebu City, Lapu-Lapu and Talisay stopped in&#8209;person classes.</p>
-        <p {...reveal(2, 'lede')}>On 20 September the air quality index reached {peak}. At {emergency}, it would have been an emergency.</p>
+        <p {...reveal(1, 'lede')}>That was Metro Cebu&rsquo;s air quality index on 2 September. Smoke had come from forest fires in Indonesia, and three cities stopped in&#8209;person classes.</p>
+        <p {...reveal(2, 'lede')}>On 20 September it reached {peak}. At {emergency}, it would have been an emergency.</p>
         <div {...reveal(2, 'meter')} aria-hidden="true">
           <u style={vars({ '--at': peak / emergency })} />
           {[first, peak].map((n) => <i key={n} style={vars({ '--at': n / emergency })}><b>{n}</b></i>)}
@@ -36,7 +36,7 @@ export function Source() {
 
 export const HazeMore = () => (
   <>
-    <p>The index is for Metro Cebu, not the city alone. The {peak} was <Cite id="HAZ-04">one hourly reading</Cite>, at 1 a.m., and the highest reported.</p>
+    <p>The three cities were Cebu City, Lapu-Lapu and Talisay. The index is for Metro Cebu, not the city alone. The {peak} was <Cite id="HAZ-04">one hourly reading</Cite>, at 1 a.m., and the highest reported.</p>
     <p>We found no published count of illnesses tied to the haze, so none is given here.</p>
   </>
 );

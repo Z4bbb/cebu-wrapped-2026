@@ -11,7 +11,7 @@ import { cost, courts, metric, num, prices, top } from '../data';
 import { GROUPS, Other } from '../pages/Other';
 import { Report } from '../pages/Report';
 import { Sources } from '../pages/Sources';
-import { namedOn } from '../chapters/Lights';
+import { namedOn, TurnsMore } from '../chapters/Lights';
 import { BINALIW_CHAPTER, HOW_MANY, inPart, PARTS, STORIES } from '../story/chapters';
 import { CHAPTERS, SCENES } from '../story/scenes';
 
@@ -56,7 +56,7 @@ describe('publication data', () => {
 
 describe('the story', () => {
   it('keeps its order, and opens every story but Binaliw and the prices on a clue', () => {
-    expect(SCENES.filter((s) => !s.opener).map((s) => s.id)).toEqual(['cover', 'part-1', 'walk', 'sinulog', 'pride', 'part-2', 'binaliw', 'after', 'accounts', 'fuel', 'turns', 'kinds', 'longer', 'haze', 'source', 'hundred', 'climb', 'light', 'part-3', 'courts', 'room', 'arena', 'ceiling', 'sheet', 'people', 'recall']);
+    expect(SCENES.filter((s) => !s.opener).map((s) => s.id)).toEqual(['cover', 'walk', 'sinulog', 'pride', 'part-2', 'binaliw', 'after', 'accounts', 'fuel', 'turns', 'longer', 'haze', 'source', 'hundred', 'climb', 'light', 'courts', 'room', 'arena', 'ceiling', 'sheet', 'people', 'recall']);
     expect(CHAPTERS).toHaveLength(13); // cover, eleven stories, ending
     expect(HOW_MANY).toBe('eleven');
     const clued = [1, 2, 3, 5, 6, 7, 9, 10, 11]; // 4 is Binaliw; 8 opens on a guess about rice instead
@@ -77,11 +77,12 @@ describe('the story', () => {
     expect(crossing.sort((a, b) => a - b)).toEqual([0, 20]);
   });
 
-  it('groups the stories in four sections, introduced before their first story, and dates every one', () => {
+  it('groups the stories in four sections, warns before the one with deaths, and dates every story', () => {
     expect(PARTS.map((_, k) => inPart(k).length)).toEqual([3, 5, 2, 1]);
     expect(STORIES.map((s) => s.part)).toEqual([...STORIES.map((s) => s.part)].sort());
+    expect(PARTS.map((p) => Boolean(p.intro)), 'only the section with deaths in it is introduced').toEqual([false, true, false, false]);
     PARTS.forEach((p, k) => {
-      if (inPart(k).length === 1) return; // a section of one needs no introduction
+      if (!p.intro) return;
       const at = SCENES.findIndex((s) => s.part === k);
       expect(SCENES[at + 1].chapter, p.title).toBe(inPart(k)[0].n);
       for (const s of inPart(k)) expect(scene(`part-${k + 1}`), s.title).toContain(s.when);
@@ -93,8 +94,8 @@ describe('the story', () => {
   });
 
   it('tells planned, rotating and sudden brownouts apart, and gives no total', () => {
-    const html = scene('kinds') + scene('turns') + scene('longer');
-    for (const phrase of ['at least 462', 'By turns', 'north of the city', 'no public total', 'at least in part']) expect(html).toContain(phrase);
+    const html = text(renderToStaticMarkup(<TurnsMore />)) + scene('turns') + scene('longer');
+    for (const phrase of ['at least 462', 'By turns', 'Planned', 'Sudden', 'asked the President', 'no report of an answer', 'north of the city', 'no public total', 'at least in part']) expect(html).toContain(phrase);
     expect(renderToStaticMarkup(<Report />)).toContain('an alert is not a blackout on your street');
     // Mabolo and Santo Niño were once missing from these lists
     const psgc = (name: string) => shapes.find((s) => s.name === name)!.psgc;
@@ -102,6 +103,7 @@ describe('the story', () => {
     for (const d of ['brownout-0513', 'brownout-0817']) expect(namedOn(d).has(psgc('Mabolo')), d).toBe(true);
     expect(namedOn('brownout-0513').has(psgc('Santo Niño (Central)'))).toBe(true);
     expect(html).not.toMatch(/worst|most affected|crisis/i);
+    expect(scene('longer'), 'it was asked for, not declared').not.toMatch(/declared/i);
     expect(html).not.toContain('15.69'); // the price of power is told in What Home Cost
   });
 
@@ -116,6 +118,7 @@ describe('the story', () => {
 
   it('begins and ends on the question it asks', () => {
     expect(heard('cover')).toContain('How much of 2026 do you remember?');
+    expect(heard('cover')).toContain('Eleven stories from Cebu City. Some you were there for.');
     expect(CHAPTERS[1].clue!.line).toContain('4:20 in the morning');
     expect(SCENES.at(-1)!.id).toBe('recall');
     expect(scene('recall')).toContain('The year, in eleven stories');
@@ -189,7 +192,7 @@ describe('the story', () => {
     const entries = GROUPS.flatMap((g) => g.entries);
     for (const e of entries) { expect(e.date.length, e.name).toBeGreaterThan(3); expect(metric(e.id).url, e.name).toMatch(/^http/); }
     const html = other();
-    for (const phrase of ['Michelin', '3,570', '87,000', '11,529 runners registered', '4,732', 'The year was not over', 'no official count that we could find']) expect(html).toContain(phrase);
+    for (const phrase of ['Michelin', '3,570', '87,000', '11,529 runners registered', '4,732', 'six or seven', '8,882 cases and 59 deaths', '190 people in Cebu City', '1,199', '10,234 people in the province', 'The year was not over', 'no official count that we could find']) expect(html).toContain(phrase);
     expect(html).not.toContain('Labitad'); // youth players are not named
     expect(story()).not.toContain('Michelin');
   });

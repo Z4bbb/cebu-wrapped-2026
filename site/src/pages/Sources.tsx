@@ -1,6 +1,7 @@
 import { BOUNDARY_CREDIT } from '../components/cityShape';
 import { MetricList } from '../components/sources';
 import { cost, dengueTop, places, prices } from '../data';
+import { BINALIW_CHAPTER } from '../story/chapters';
 import { CHAPTERS, SCENES } from '../story/scenes';
 import { lastScene } from '../story/Story';
 import { GROUPS } from './Other';
@@ -8,7 +9,7 @@ import { GROUPS } from './Other';
 const LAST = CHAPTERS.length - 1;
 
 export function Sources() {
-  const other = GROUPS.flatMap((g) => g.entries.map((e) => e.id)).flatMap((id) => (id === 'DEN-01' ? [id, 'DEN-02'] : id === 'RAI-01' ? [id, 'RAI-02'] : id === 'BRT-01' ? [id, 'BRT-02', 'BRT-03', 'BRT-04', 'BRT-05', 'TRN-03'] : [id]));
+  const other = GROUPS.flatMap((g) => g.entries.map((e) => e.id)).flatMap((id) => (id === 'DEN-01' ? [id, 'DEN-02', 'DEN-05', 'DEN-06', 'DEN-07'] : id === 'DEN-08' ? [id, 'DEN-09'] : id === 'DIS-01' ? [id, 'DIS-02'] : id === 'DIS-03' ? [id, 'DIS-04'] : id === 'RAI-01' ? [id, 'RAI-02'] : id === 'BRT-01' ? [id, 'BRT-02', 'BRT-03', 'BRT-04', 'BRT-05', 'TRN-03'] : [id]));
   return (
     <main className="page">
       <p><a href={`#/${lastScene.id}`}>← Back to the story</a> · <a href="#/report">The story as one page</a></p>
@@ -22,7 +23,7 @@ export function Sources() {
         return ids.length > 0 && (
           <section key={c.title}>
             <h2>{n < LAST && `${n}. `}{c.title}</h2>
-            {n === 3 && <p>No names, ages or photographs of the dead are published here, and the chapter has no sound, question or share image.</p>}
+            {n === BINALIW_CHAPTER && <p>No names, ages or photographs of the dead are published here, and the chapter has no sound, question or share image.</p>}
             {(n === 1 || n === 2) && <p>Crowd figures are estimates of attendance, not counts of people or residents.</p>}
             <MetricList ids={ids} />
           </section>

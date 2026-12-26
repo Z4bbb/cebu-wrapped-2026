@@ -15,8 +15,8 @@ const btn = (p, name) => p.getByRole('button', { name, exact: true });
 const control = async () => {
   const p = await open(); ok(await btn(p, 'Pause').count() === 1 && await btn(p, 'Play the story').count() === 0, 'it does not play by itself');
   ok((await p.locator('.hint').innerText()).includes('Hold to pause'), 'no hint on how to move'); await p.waitForTimeout(4500); await shot(p, 'cover');
-  await p.waitForFunction(() => location.hash === '#/part-1', null, { timeout: 5000 }).catch(() => bad.push('it does not start by itself')); await p.waitForTimeout(700); await shot(p, 'hint');
-  await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(2300);
+  await p.waitForFunction(() => location.hash === '#/when-walk', null, { timeout: 5000 }).catch(() => bad.push('it does not start by itself')); await p.waitForTimeout(700); await shot(p, 'hint');
+  await p.keyboard.press('ArrowRight'); await p.waitForTimeout(2300);
   await btn(p, 'Pause').click(); const snap = () => p.evaluate(() => [document.querySelector('.giant b').textContent, getComputedStyle(document.querySelector('.progress')).getPropertyValue('--run'), getComputedStyle(document.querySelector('.city')).transform, [...document.querySelectorAll('.walkers-on')].map((e) => getComputedStyle(e).opacity).join(), [...document.querySelectorAll('.scene-now .r')].map((e) => getComputedStyle(e).opacity).join()].join('|'));
   // WebKit draws one more frame before a pause holds
   await p.waitForTimeout(120); const one = await snap(); await p.waitForTimeout(3000); const two = await snap(); ok(one === two, 'paused, but something moved'); console.log('paused at', one.split('|')[0], one.split('|')[1]);
@@ -30,7 +30,7 @@ const control = async () => {
 };
 // The finger stays down and everything stands still; let go, and it carries on without turning the page. A short tap still turns it
 const finger = async () => {
-  const p = await open(W, H, { hasTouch: true, isMobile: true }); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(1500); ok(await at(p) === 'walk', 'not on the walk');
+  const p = await open(W, H, { hasTouch: true, isMobile: true }); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(1500); ok(await at(p) === 'walk', 'not on the walk');
   const run = () => p.evaluate(() => document.querySelector('.giant b').textContent + '|' + getComputedStyle(document.querySelector('.progress')).getPropertyValue('--run')); const cdp = await p.context().newCDPSession(p);
   const touch = (type, points) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
   for (const [x, y, name] of [[300, 300, 'the scene'], [W - 40, H - 25, 'the unseen Next button']]) { await touch('touchStart', [{ x, y }]); await p.waitForTimeout(450); const one = await run(); await p.waitForTimeout(1200); ok(await run() === one, `a finger on ${name} does not hold the story`); await touch('touchEnd', []); await p.waitForTimeout(500); ok(await at(p) === 'walk', `letting go of ${name} turned the page`); ok(await run() !== one, `it did not go on after a hold on ${name}`); }
@@ -46,8 +46,8 @@ const line = async () => {
 // D: a guess is left open for ten seconds, then the answer comes by itself; answered sooner, it goes on sooner
 const guess = async () => {
   const p = await open(); await jump(p, 'when-courts'); await btn(p, 'Play the story').click(); await p.keyboard.press('ArrowRight'); const t0 = Date.now(); await p.waitForTimeout(400); const wrong = await steady(p); await p.waitForTimeout(2900);
-  const left = async () => Number(await p.locator('.countdown b').innerText()); ok(await left() === 7, `after 3 seconds the countdown says ${await left()}`); await shot(p, 'guess');
-  await p.locator('.bar button').last().click(); await p.waitForTimeout(2500); ok(await left() >= 6, 'the countdown went on behind an open panel'); await p.keyboard.press('Escape');
+  ok(!/answer in/i.test(await p.locator('.scene-now').innerText()), 'a timer shows on the guess'); ok(await p.locator('.lay-courts.open').count() === 0, 'the answer came too soon'); await shot(p, 'guess');
+  await p.locator('.bar button').last().click(); await p.waitForTimeout(2500); await p.keyboard.press('Escape');
   await p.locator('.lay-courts.open').waitFor({ timeout: 9000 }).catch(() => bad.push('the answer did not come by itself')); const took = (Date.now() - t0) / 1000; ok(took > 12 && took < 13.8, `the answer came after ${took}s, 2.5 of them held`);
   ok(!(await p.locator('.scene-now').innerText()).includes('Your guess'), 'it speaks of a guess nobody made'); await p.waitForTimeout(1500); const w = await wrong(); ok(!w.length, 'the line jumped at a guess: ' + w.join('; '));
   await jump(p, 'hundred'); await jump(p, 'when-courts'); await p.close(); const q = await open(); await jump(q, 'courts'); await btn(q, 'Play the story').click(); await q.waitForTimeout(600); return answered(q);
@@ -61,11 +61,11 @@ const whole = async (w, h) => {
   while (Date.now() - t0 < 95000) { const h2 = await at(p); if (h2 !== last) { seen.push([h2, Date.now()]); last = h2; } if (h2 === 'recall') break;
     // a shape nobody gave a colour comes out black, which no scene uses
     const plain = await p.evaluate(() => [...document.querySelectorAll('.story svg :is(path, circle, rect, text)')].find((e) => getComputedStyle(e).fill === 'rgb(0, 0, 0)' && e.getClientRects().length && (e.tagName === 'text' || !e.closest('.wire') && Math.min(e.getBBox().width, e.getBBox().height) > 1))?.outerHTML.slice(0, 80)); ok(!plain, `${h2}: no colour given to ${plain}`); await p.waitForTimeout(40); }
-  ok(seen.length === 35 && last === 'recall', `${w}: played ${seen.length} scenes, ended on ${last}`); console.log(w, 'minutes', ((Date.now() - t0) * 8 / 60000).toFixed(1), seen.slice(1).map(([s], i) => `${seen[i][0]} ${Math.round((seen[i + 1][1] - seen[i][1]) * 8 / 1000)}`).join(', ')); await p.close();
+  ok(seen.length === 32 && last === 'recall', `${w}: played ${seen.length} scenes, ended on ${last}`); console.log(w, 'minutes', ((Date.now() - t0) * 8 / 60000).toFixed(1), seen.slice(1).map(([s], i) => `${seen[i][0]} ${Math.round((seen[i + 1][1] - seen[i][1]) * 8 / 1000)}`).join(', ')); await p.close();
 };
 // a panel, a tab left behind and a typed address
 const away = async () => {
-  const p = await open(); for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(2200);
+  const p = await open(); for (let i = 0; i < 2; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(2200);
   const run = () => p.evaluate(() => document.querySelector('.giant b').textContent + getComputedStyle(document.querySelector('.progress')).getPropertyValue('--run'));
   await p.locator('.bar button').last().click(); await p.waitForTimeout(150); const one = await run(); await p.waitForTimeout(2500); ok(await run() === one, 'went on behind an open panel'); await p.keyboard.press('Escape'); await p.waitForTimeout(500); ok(await run() !== one, 'did not go on after the panel closed');
   const tab = (h) => p.evaluate((v) => { Object.defineProperty(document, 'hidden', { value: v, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, h);
@@ -77,7 +77,7 @@ const away = async () => {
 };
 // F: reduced motion: all words there at once, and it still plays
 const calm = async () => {
-  const p = await open(W, H, { reducedMotion: 'reduce' }); await p.waitForTimeout(8000); ok(await at(p) === 'cover', 'reduced motion: it started by itself'); await btn(p, 'Play the story').click(); for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(150);
+  const p = await open(W, H, { reducedMotion: 'reduce' }); await p.waitForTimeout(8000); ok(await at(p) === 'cover', 'reduced motion: it started by itself'); await btn(p, 'Play the story').click(); for (let i = 0; i < 2; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => [...document.querySelectorAll('.scene-now .r')].every((e) => getComputedStyle(e).opacity === '1') && document.getAnimations().length === 0), 'reduced motion hides or moves something'); await p.waitForFunction(() => location.hash !== '#/walk', null, { timeout: 30000 }).catch(() => bad.push('reduced motion: does not play on')); await p.close();
 };
 const all = { whole: () => whole(W, H), control, guess, finger, line, away, calm }; const jobs = Object.keys(all).filter((k) => !process.env.ONLY || process.env.ONLY.split(',').includes(k)).map((k) => all[k]); await Promise.all([0, 1, 2].map(async () => { for (let j = jobs.shift(); j; j = jobs.shift()) await j().catch((e) => bad.push(e.message.split('\n')[0])); }));
