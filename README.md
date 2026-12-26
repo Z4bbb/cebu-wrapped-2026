@@ -22,7 +22,7 @@ The project was called 6000 Wrapped until 23 December 2026; older documents stil
 
 ## The site
 
-A tap-through story in `site/`: a cover, eleven stories in four sections, and an ending, 35 screens in all. Nine stories open on a date and one detail,
+A tap-through story in `site/`: a cover, eleven stories in four sections, and an ending, 32 screens in all. Nine stories open on a date and one detail,
 and ask whether the reader remembers it; two ask for a guess; the answers light up near the end and never leave the browser tab. The
 story of Binaliw has no question, sound or share image. Short entries on the rest of the year are at `#/other`, the
 story as one page at `#/report`, and sources at `#/sources`. Barangay profile pages are served but not part of the story.

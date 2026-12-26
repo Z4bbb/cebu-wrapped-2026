@@ -6,6 +6,7 @@ import { HOW_MANY } from '../story/chapters';
 import { lastScene } from '../story/Story';
 
 claim(num('BRT-01') < num('BRT-03') && num('BRT-02') > 20 * num('BRT-03'), 'ridership was just under a target that had been cut');
+claim(num('DEN-06') === 7 && num('DEN-07') === 6, 'two reports give six and seven deaths for the same months of 2025');
 claim(num('OTH-03') === 23, 'SunStar counted 23 Michelin entries');
 
 interface Entry { date: string; id: string; name: string; text: ReactNode }
@@ -31,7 +32,12 @@ export const GROUPS: { title: string; entries: Entry[] }[] = [
     { date: '30 July', id: 'RAI-01', name: 'An afternoon of rain', text: <>About {num('RAI-01')} millimeters fell on Cebu City and Mandaue between 1 and 3 p.m. Early reports named at least {num('RAI-02')} flooded areas in the city. There was no official count that we could find.</> },
     { date: 'September', id: 'OTH-08', name: 'Dry fields upland', text: <>Only {num('OTH-08')} of the city&rsquo;s 42 irrigation systems were working during the dry spell, the city agriculturist said.</> },
     { date: 'November', id: 'OTH-07', name: 'Shorter school days', text: <>Several schools cut class hours because of the heat.</> },
-    { date: 'To 14 November', id: 'DEN-01', name: 'Dengue', text: <>The city recorded {fmt(num('DEN-01'))} cases and {num('DEN-02')} deaths since January. The year was not over, and deaths can be revised.</> },
+    { date: 'To 14 November', id: 'DEN-01', name: 'Dengue', text: <>Cebu City recorded {fmt(num('DEN-01'))} cases and {num('DEN-02')} deaths since January. By early September there had been {num('DEN-05')} deaths, against six or seven in the same months of 2025; <Cite id="DEN-07">two reports</Cite> <Cite id="DEN-06">differ</Cite>. The year was not over, and deaths can be revised.</> },
+    { date: 'To 20 November', id: 'DEN-08', name: 'Dengue, outside the city', text: <>Cebu province, which does not include Cebu City, recorded {fmt(num('DEN-08'))} cases and {num('DEN-09')} deaths since January, by its own health office&rsquo;s count.</> },
+  ] },
+  { title: 'Still waiting to go home', entries: [
+    { date: '5 October', id: 'DIS-01', name: 'After Typhoon Tino', text: <>Eleven months after the typhoon of November 2025, {num('DIS-01')} people in Cebu City were still in an evacuation center. In May it had been <Cite id="DIS-02">{fmt(num('DIS-02'))}</Cite>.</> },
+    { date: '17 September', id: 'DIS-03', name: 'After the earthquake', text: <>Nearly a year after the earthquake of 30 September 2025 in northern Cebu, {fmt(num('DIS-03'))} people in the province were still displaced. <Cite id="DIS-04">{num('DIS-04')}</Cite> of them were in evacuation centers; the rest were with relatives or friends.</> },
   ] },
   { title: 'Around the city', entries: [
     { date: '7 January', id: 'OTH-11', name: 'Sixth in the Bar', text: <>Jeowy Ompad of the University of San Jose&ndash;Recoletos placed sixth in the 2025 Bar examinations, whose results came out this January.</> },

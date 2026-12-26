@@ -61,7 +61,7 @@ export function Ceiling() {
       <div className="words">
         <h2 {...reveal(0, 'say')}>A month later, a metal rod fell from the ceiling.</h2>
         <p {...reveal(1, 'lede')}>LANY&rsquo;s 12 November concert was cancelled. All {panels} ceiling panels were inspected, and cleared by 21 November.</p>
-        <p {...reveal(2, 'lede')}>The certificate covers only what could be seen in the areas inspectors could reach. It does not cover structural strength or long-term safety.</p>
+        <p {...reveal(2, 'lede')}>The certificate is for what inspectors could see and reach. It does not cover structural strength or long-term safety.</p>
       </div>
       <svg {...reveal(3, 'pic panels')} viewBox="0 0 700 330" role="img" aria-label={`${panels} ceiling panels in curved rows`}>
         {ceiling.map((d, i) => <path key={i} style={vars({ '--i': i / panels })} d={d} />)}

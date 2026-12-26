@@ -6,7 +6,7 @@ import { Cover } from '../chapters/Cover';
 import { Recall } from '../chapters/End';
 import { Haze, HazeMore, Source, SourceMore } from '../chapters/Haze';
 import { Climb, ClimbMore, Hundred, HundredMore, Light, LightMore } from '../chapters/Home';
-import { Kinds, KindsMore, Longer, LongerMore, Turns, TurnsMore } from '../chapters/Lights';
+import { Longer, LongerMore, Turns, TurnsMore } from '../chapters/Lights';
 import { Accounts, AccountsMore, Fuel, FuelMore } from '../chapters/March';
 import { Opener } from '../chapters/Opener';
 import { PartOpener } from '../chapters/Part';
@@ -15,7 +15,7 @@ import { Sinulog, SinulogMore } from '../chapters/Sinulog';
 import { People, PeopleMore, Sheet, SheetMore } from '../chapters/Top';
 import { Walk, WalkMore } from '../chapters/Walk';
 import { prices } from '../data';
-import { CHAPTERS, inPart, PARTS, type Tone } from './chapters';
+import { CHAPTERS, PARTS, type Tone } from './chapters';
 import type { Mode } from './CityLayer';
 import type { Sound } from './sound';
 
@@ -73,9 +73,8 @@ const told: Told[][] = [
     { id: 'fuel', label: 'A day’s pay', map: 'off', act: 5, Body: Fuel, More: FuelMore, sources: ['JEE-04', 'JEE-02', 'JEE-01', 'COL-DSL-APR', 'TRN-00', 'TRN-01'], from: 'The Freeman, 7 April; PSA' },
   ],
   [
-    { id: 'turns', label: 'By turns', map: 'power', act: 20, Body: Turns, More: TurnsMore, sources: ['PWR-05', 'PWR-03', 'PWR-01', 'PWR-02'], from: 'Visayan Electric schedules, as reported' },
-    { id: 'kinds', label: 'Three kinds', map: 'off', Body: Kinds, More: KindsMore, sources: ['PWR-14', 'PWR-08', 'PWR-09'], from: 'Visayan Electric notices, our count; SunStar' },
-    { id: 'longer', label: 'Longer', map: 'off', Body: Longer, More: LongerMore, sources: ['PWR-07', 'PWR-10', 'PWR-11', 'PWR-12', 'PWR-13'], from: 'InsiderPH; The Manila Times; The Freeman' },
+    { id: 'turns', label: 'By turns', map: 'power', act: 20, Body: Turns, More: TurnsMore, sources: ['PWR-05', 'PWR-03', 'PWR-01', 'PWR-02', 'PWR-14', 'PWR-08', 'PWR-09'], from: 'Visayan Electric schedules, as reported' },
+    { id: 'longer', label: 'Longer', map: 'off', Body: Longer, More: LongerMore, sources: ['PWR-07', 'PWR-10', 'PWR-11', 'PWR-15', 'PWR-12', 'PWR-13'], from: 'InsiderPH; The Manila Times, September and October' },
   ],
   [
     { id: 'haze', label: 'The number', map: 'haze', act: 9, Body: Haze, More: HazeMore, sources: ['HAZ-01', 'HAZ-02', 'HAZ-03', 'HAZ-04'], from: 'Environmental Management Bureau, as reported', silent: true, quiet: true },
@@ -106,12 +105,12 @@ const told: Told[][] = [
 /** Two questions are asked on the map that then answers them. */
 const OPENING: Partial<Record<string, Mode>> = { walk: 'dawn', turns: 'power' };
 
-/** A section opens on its introduction. Every chapter with a clue opens on that: a date and a detail, and the question whether the reader remembers. */
+/** A section with a warning to give opens on its introduction. Every chapter with a clue opens on that: a date and a detail, and the question whether the reader remembers. */
 export const SCENES: SceneDef[] = told.flatMap((scenes, chapter) => {
   const { tone, clue, title, sound, part } = CHAPTERS[chapter];
   const all: SceneDef[] = scenes.map((s) => ({ ...s, chapter, tone: s.tone ?? tone }));
   if (clue) all.unshift({ id: `when-${scenes[0].id}`, chapter, label: clue.date, tone, map: OPENING[scenes[0].id] ?? 'off', Body: () => <Opener chapter={chapter} scene={scenes[0].id} />, sources: [], from: '', opener: true, silent: all[0].silent, sound: all[0].silent ? undefined : sound });
-  if (part !== undefined && CHAPTERS[chapter - 1].part !== part && inPart(part).length > 1) {
+  if (part !== undefined && CHAPTERS[chapter - 1].part !== part && PARTS[part].intro) {
     const { title: label, tone: light, quiet } = PARTS[part];
     all.unshift({ id: `part-${part + 1}`, chapter, part, label, tone: light, map: 'ground', Body: () => <PartOpener part={part} />, sources: [], from: '', silent: quiet, quiet });
   }

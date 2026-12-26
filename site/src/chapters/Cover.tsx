@@ -10,7 +10,7 @@ export function Cover() {
       <div className="words">
         <p className="brand">Cebu Wrapped 2026</p>
         <h1 {...reveal(0)}>How much of <Giant>2026</Giant> do you remember?</h1>
-        <p {...reveal(1, 'lede')}>{capital(HOW_MANY)} stories from Cebu. Some you were there for.</p>
+        <p {...reveal(1, 'lede')}>{capital(HOW_MANY)} stories from Cebu City. Some you were there for.</p>
         {page && <p className="aside">Told from public records and news reports.</p>}
       </div>
       <div className="map-slot" data-slot="" />

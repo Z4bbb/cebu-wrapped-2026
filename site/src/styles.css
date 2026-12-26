@@ -119,7 +119,7 @@ svg.pic { height: 0; overflow: visible; }
 .foot { position: absolute; inset: auto 0 0; z-index: 3; height: calc(var(--foot) + env(safe-area-inset-bottom)); padding: 0 var(--edge) env(safe-area-inset-bottom); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 /* the words come first: an unseen button must not cover a link */
 .from { position: relative; z-index: 1; font-size: .76rem; line-height: 1.35; max-width: 32rem; color: var(--soft); }
-@media (max-width: 22rem) { .story .from a { display: none; } }
+@media (max-width: 22rem) { .story .from a:not(.more) { display: none; } .from .button.more { white-space: normal; max-width: 9rem; text-align: center; } }
 .from a { display: inline-block; padding: .3rem .6rem .3rem 0; color: var(--fg); }
 .steps { display: flex; gap: .5rem; flex: none; }
 .steps button { min-width: 3.1rem; height: 3.1rem; display: flex; align-items: center; justify-content: center; gap: .5rem; border: 0; border-radius: 9rem; background: color-mix(in srgb, currentColor 12%, transparent); color: inherit; font-weight: 600; cursor: pointer; transition: background-color .2s, scale .2s var(--ease); }
@@ -132,8 +132,9 @@ svg.pic { height: 0; overflow: visible; }
 .from:has(.hint) { max-width: none; margin: 0 auto; pointer-events: none; }
 .hint { display: block; padding: .6rem 1rem; border-radius: 9rem; background: var(--tile); color: var(--fg); font-size: clamp(.74rem, 3.4vw, .84rem); white-space: nowrap; font-weight: 500; text-align: center; }
 @media (min-width: 60rem), (max-height: 480px) { .from:has(.hint) { margin: 0; } }
-.countdown { flex-basis: 100%; font-size: .9rem; color: var(--soft); font-variant-numeric: tabular-nums; } .countdown b { color: var(--fg); font-weight: 650; } .idle .countdown { visibility: hidden; } .report .countdown { display: none; }
-.steps .step-on { background: var(--fg); color: var(--bg); min-width: 4.6rem; padding: 0 1.1rem; }
+.steps .step-again { background: var(--tile); color: var(--fg); padding: 0 1.1rem; }
+.from .button.more { display: inline-flex; padding: .4rem 1.2rem; background: var(--fg); color: var(--bg); line-height: 1.2; white-space: nowrap; }
+@media (max-width: 30rem) { .from .button.more { padding: .4rem 1rem; font-size: .9rem; } .steps .step-again { padding: 0 .9rem; font-size: .9rem; } }
 
 /* ---------- the map ---------- */
 .city { overflow: visible; }
@@ -331,9 +332,6 @@ svg.road { flex: 1 1 0; } .story svg.road { min-height: 0; }
 @media (min-width: 60rem) { .lay-sheet .giant { --tall: 25svh; } .lay-pay .giant { --tall: 20svh; } .lay-pride .giant { --tall: 17svh; } }
 @media (min-width: 60rem) and (max-height: 820px) { .lay-pride .giant { --tall: 11svh; } .lay-pride svg.pic { min-height: 12rem; } .lay-pride .words { gap: .5rem; } }
 /* how long each kind of brownout lasted */
-.length { display: block; font-weight: 550; font-size: clamp(.86rem, 1.9svh, 1.05rem); }
-.length i { display: block; height: clamp(.7rem, 2.2svh, 1.5rem); width: calc(var(--w) * 100%); min-width: .6rem; border-radius: .4rem; background: var(--moon); margin-bottom: .35rem; transform-origin: left; }
-@media (min-width: 60rem) { .story .lay-kinds .three { flex-direction: column; justify-content: space-evenly; gap: 1rem; padding: 0; } .story .lay-kinds .three li { width: 100%; flex: none; display: grid; grid-template-columns: 11rem 1.5fr 1fr; gap: 2.5rem; align-items: start; padding-top: 1rem; } }
 
 /* ---------- 8 ---------- */
 .meter { position: relative; height: 4.2rem; max-width: 34rem; font-size: .85rem; }
@@ -374,7 +372,6 @@ h2[tabindex='-1'] { outline: none; }
 .three .aside { font-size: clamp(.78rem, 1.75svh, .92rem); }
 /* the three, one to a line: what they did in large type, and the story beside it */
 @media (min-width: 60rem) {
-  .lay-kinds .three p { font-size: clamp(1.05rem, 2.7svh, 1.4rem); }
   .story .lay-people .three { justify-content: stretch; gap: 0; }
   .story .lay-people .three li { flex: 1; display: grid; grid-template: auto 1fr / 1.05fr 1fr; column-gap: 4rem; align-content: center; padding: 1.1rem 0; }
   .story .lay-people .three b { grid-row: 1 / 3; align-self: center; font-weight: 780; letter-spacing: -.045em; font-size: min(4.6vw, 8.6svh); line-height: 1; }
@@ -427,16 +424,16 @@ h2[tabindex='-1'] { outline: none; }
 .dates p span { grid-column: 2; }
 .dates .gap { margin-top: .45rem; }
 .dates button { cursor: pointer; }
-.dates i { justify-self: center; width: .95rem; height: .95rem; background: var(--tile); clip-path: polygon(50% 0, 63% 34%, 100% 36%, 71% 59%, 81% 96%, 50% 75%, 19% 96%, 29% 59%, 0 36%, 37% 34%); transition: background-color .3s, scale .3s var(--ease); }
+.dates i { justify-self: center; width: .95rem; height: .95rem; background: #8290AB; clip-path: polygon(50% 0, 63% 34%, 100% 36%, 71% 59%, 81% 96%, 50% 75%, 19% 96%, 29% 59%, 0 36%, 37% 34%); transition: background-color .3s, scale .3s var(--ease); }
 .dates [aria-pressed='true'] { color: var(--fg); font-weight: 600; }
 .dates [aria-pressed='true'] i { background: var(--lamp); scale: 1.45; }
 .poster { display: flex; flex-direction: column; gap: .6rem; }
-.poster canvas { display: none; }
+.poster canvas { display: none; } .lay-recall .share .turn { margin-bottom: .6rem; }
 @media (min-width: 60rem) {
   .lay-recall { grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.3fr); row-gap: 1.6rem; }
   .lay-recall > .words { justify-content: flex-start; }
   .lay-recall > .pic { grid-area: 1 / 2 / 3 / 3; }
-  .poster canvas { display: block; height: min(38svh, 27rem); width: max-content; align-self: flex-start; border-radius: 1rem; box-shadow: 0 0 0 6px var(--land); }
+  .poster canvas { display: block; height: min(36svh, 27rem); width: max-content; align-self: flex-start; border-radius: 1rem; box-shadow: 0 0 0 6px var(--land); }
 }
 .actions, .ways { display: flex; flex-wrap: wrap; gap: .5rem; }
 .status { font-size: .85rem; }
@@ -478,9 +475,9 @@ h2[tabindex='-1'] { outline: none; }
 .settings input { width: 1.2rem; height: 1.2rem; accent-color: var(--sea); }
 
 /* ---------- short screens ---------- */
-@media (max-height: 700px) and (max-width: 59.99rem) { :root { --bar: 4.5rem; --foot: 3.3rem; } .steps button { height: 2.75rem; } .lede { line-height: 1.32; } .scene { padding-top: 0; } .clock { gap: .5rem; } .clock .line { height: 3rem; } .clock figcaption { font-size: .82rem; padding-bottom: .15rem; } .results li { font-size: .74rem; letter-spacing: -.01em; } .court li { padding-top: .2rem; } .three { gap: .55rem; } .climbs { font-size: .82rem; min-height: 14rem; --names: 11.4rem; } .outs { gap: .6rem; } .outs i { height: 1.2rem; } .outs p { font-size: .88rem; padding-bottom: .2rem; } .outs-hours { margin-top: -.3rem; } .finder { gap: .25rem; } .finder p { min-height: 1.4em; line-height: 1.35; } .lay-turns .words { gap: .45rem; } .lay-recall { gap: .5rem; } .lay-pay .giant { --tall: 6svh; } .lay-pay .notes-row i { height: 1.1rem; font-size: .72rem; } .lay-pay .pay { gap: .5rem; } .lay-pay { gap: .5rem; } .lay-part .when-date { font-size: 2.3rem; } .lay-sheet, .lay-sheet .words { gap: .4rem; } .length i { height: .5rem; margin-bottom: .15rem; } .length { font-size: .8rem; line-height: 1.25; } .lay-kinds .three p { font-size: .88rem; line-height: 1.3; } .lay-kinds .three li { gap: .15rem; } .lay-kinds .three b { font-size: 1.1rem; } .dates li { min-height: 1.5rem; } .dates .gap { margin-top: .15rem; } .goods button { min-height: 2rem; padding: 0 .55rem; font-size: .8rem; } }
+@media (max-height: 700px) and (max-width: 59.99rem) { :root { --bar: 4.5rem; --foot: 3.3rem; } .steps button { height: 2.75rem; } .lede { line-height: 1.32; } .scene { padding-top: 0; } .clock { gap: .5rem; } .clock .line { height: 3rem; } .clock figcaption { font-size: .82rem; padding-bottom: .15rem; } .results li { font-size: .74rem; letter-spacing: -.01em; } .court li { padding-top: .2rem; } .three { gap: .55rem; } .climbs { font-size: .82rem; min-height: 14rem; --names: 11.4rem; } .outs { gap: .6rem; } .outs i { height: 1.2rem; } .outs p { font-size: .88rem; padding-bottom: .2rem; } .outs-hours { margin-top: -.3rem; } .finder { gap: .25rem; } .finder p { min-height: 1.4em; line-height: 1.35; } .lay-turns .words { gap: .45rem; } .lay-recall { gap: .3rem; } .lay-pay .giant { --tall: 6svh; } .lay-pay .notes-row i { height: 1.1rem; font-size: .72rem; } .lay-pay .pay { gap: .5rem; } .lay-pay { gap: .5rem; } .lay-part .when-date { font-size: 2.3rem; } .lay-sheet, .lay-sheet .words { gap: .4rem; } .dates li { min-height: 1.5rem; flex-basis: 1.95rem; } .poster .button { min-height: 2.6rem; } .dates .gap { margin-top: .15rem; } .goods button { min-height: 2rem; padding: 0 .55rem; font-size: .8rem; } }
 /* a tablet on its side */
-@media (min-width: 60rem) and (max-width: 70rem) and (max-height: 800px) { .story .lay-kinds .three { gap: .5rem; } .story .lay-kinds .three li { padding-top: .4rem; } .story .lay-people .three li { padding: .7rem 0; } }
+@media (min-width: 60rem) and (max-width: 70rem) and (max-height: 800px) { .story .lay-people .three li { padding: .7rem 0; } }
 /* a phone on its side: words on the left, the picture beside them, and smaller bars */
 @media (max-height: 480px) {
   :root { --bar: 4.6rem; --foot: 3.3rem; }
@@ -503,8 +500,8 @@ h2[tabindex='-1'] { outline: none; }
   .story .lay-room { grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.2fr); row-gap: .6rem; } .story .lay-room > .court { display: contents; } .lay-room .court > ul { grid-area: 1 / 2 / 3 / 3; }
   .story .lay-room .court > svg, .story .lay-room .court > .court-plan { grid-area: 2 / 1; }
   .story .results li { flex: none; min-height: 1.18rem; } .story .results { gap: 0; }
-  .story .lay-recall { display: flex; flex-direction: column; align-items: stretch; gap: .3rem; } .story .lay-recall > .pic { height: auto; } .lay-recall > .words { gap: .1rem; } .lay-recall .dates { display: grid; grid-template-rows: repeat(6, auto); grid-auto-flow: column; grid-auto-columns: 1fr; column-gap: 1.5rem; } .dates li { min-height: 1.75rem; } .dates .gap { margin-top: 0; } .dates button, .dates p { grid-template-columns: 1.1rem 10.6rem 1fr; }
-  .story :is(.lay-people, .lay-kinds) .three { flex-direction: row; gap: 1.6rem; justify-content: stretch; min-height: 0; } .story :is(.lay-people, .lay-kinds) .three li { flex: 1; display: flex; }
+  .story .lay-recall { display: flex; flex-direction: column; align-items: stretch; gap: .3rem; } .story .lay-recall > .pic { height: auto; } .lay-recall > .words { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 1.2rem; } .story .lay-recall > .share { display: flex; align-items: center; justify-content: space-between; } .lay-recall .share .turn { margin: 0; } .lay-recall .dates { display: grid; grid-template-rows: repeat(6, auto); grid-auto-flow: column; grid-auto-columns: 1fr; column-gap: 1.5rem; } .dates li { min-height: 1.75rem; } .dates .gap { margin-top: 0; } .dates button, .dates p { grid-template-columns: 1.1rem 10.6rem 1fr; }
+  .story .lay-people .three { flex-direction: row; gap: 1.6rem; justify-content: stretch; min-height: 0; } .story .lay-people .three li { flex: 1; display: flex; }
   .story .side.lay-pride > .pic { clip-path: inset(-2rem -50vw -2rem 0); }
   .story .lay-haze { grid-template-columns: minmax(0, 1fr); } .story .lay-haze .giant { --tall: 14svh; } .story .lay-haze .words { max-width: none; gap: .45rem; }
   .story .lay-sheet > .pic { grid-area: 1 / 2 / 3 / 3; } .story .lay-sheet > .aside { grid-area: 2 / 1; align-self: end; }
@@ -551,7 +548,6 @@ html.motion .story .notes-row i { animation: fade .25s calc(var(--t) + var(--i) 
 html.motion .story .notes-row .none { animation: spent .5s ease-in calc(var(--t) + (1s + (14 - var(--i)) * .1s) * var(--pace)) backwards; }
 html.motion .story .jeep.gone :is(.body, .wheel) { animation: missing .6s ease calc(var(--t) + (.7s + var(--i) * .22s) * var(--pace)) backwards; }
 html.motion .story .jeep.maybe :is(.body, .wheel) { animation: missing .6s ease calc(var(--t) + 2.2s * var(--pace)) backwards; }
-html.motion .story .length i { animation: stretch calc(.9s * var(--pace)) var(--ease) calc(var(--t) + .25s) backwards; }
 html.motion .load { transition: d .8s var(--ease); }
 html.motion .story .scene-now .filled { animation: fill-in .2s calc(var(--t) + .2s + var(--i) * 1.6s) backwards; }
 html.motion .story .reach i { animation: stretch calc(1.6s * var(--pace)) linear var(--map-t) backwards; }

@@ -27,7 +27,7 @@ export function Recall() {
           </li>
         ))}
       </ol>
-      {!page && <div {...reveal(3, 'share')} data-hold=""><SharePoster spec={poster} /></div>}
+      {!page && <div {...reveal(3, 'share')} data-hold=""><p className="turn">Cebu was there for all of them.</p><SharePoster spec={poster} /></div>}
     </div>
   );
 }

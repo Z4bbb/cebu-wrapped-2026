@@ -6,17 +6,17 @@ export type Tone = 'night' | 'amber' | 'white' | 'plain' | 'sea' | 'haze' | 'cou
 /** The four sections. They group stories by what they share; none of them says that one story caused another. */
 export interface Part {
   title: string;
-  /** Read on the section's opening screen. A section of one story has no such screen: the story opens it. */
-  intro: string;
+  /** Read on the section's opening screen. Only a section that needs a warning first has one; the others open on their first story. */
+  intro?: string;
   tone: Tone;
   /** No movement or sound where the section holds deaths. */
   quiet?: boolean;
 }
 export const PARTS: Part[] = [
-  { title: 'On Foot', tone: 'night', intro: 'Three days this year, traffic gave way to people.' },
+  { title: 'On Foot', tone: 'night' },
   { title: 'What the City Leans On', tone: 'plain', quiet: true, intro: 'A place for the trash. A ride to work. Light after dark. Air. Dinner. You notice them on the day something goes wrong. These are separate stories, and in the first one, people died.' },
-  { title: 'Making Room', tone: 'court', intro: 'A new game needed floors. Big shows needed a stage. The city found space for both, and then came the questions.' },
-  { title: 'Cebu at the Top', tone: 'white', intro: '' },
+  { title: 'Making Room', tone: 'court' },
+  { title: 'Cebu at the Top', tone: 'white' },
 ];
 
 export interface Chapter {

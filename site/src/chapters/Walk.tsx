@@ -12,9 +12,8 @@ export function Walk() {
     <div className="lay split lay-giant">
       <div className="words">
         <h2 {...reveal(0, 'say')}>About <Giant steady from={num('FIE-02')}>{fmt(walkers)}</Giant> people joined a walk that began before sunrise.</h2>
-        <p {...reveal(2, 'lede')}>The Walk with Jesus follows Osmeña Boulevard, from Fuente Osmeña to the Basilica del Santo Niño.</p>
-        <p {...reveal(3, 'aside')}>One light is {fmt(DOT)} people. The city&rsquo;s estimate for those on foot. The year before, the police estimate was {fmt(num('FIE-02'))}.</p>
-        <p {...reveal(5, 'turn')}>Ten days later, the streets filled again, in daylight.</p>
+        <p {...reveal(2, 'lede')}>The Walk with Jesus follows Osmeña Boulevard to the Basilica del Santo Niño.</p>
+        <p {...reveal(3, 'aside')}>One light is {fmt(DOT)} people, by the city&rsquo;s estimate for those on foot. The year before, the police estimate was {fmt(num('FIE-02'))}.</p>
       </div>
       <div className="map-slot" data-slot="" />
     </div>
