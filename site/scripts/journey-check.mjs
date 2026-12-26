@@ -8,7 +8,7 @@ const out = process.argv[2]; const [W, H] = (process.env.SIZE ?? '390x844').spli
 const shot = (p, name) => out && p.screenshot({ path: `${out}/${name}.png` });
 const bad = []; const ok = (c, m) => { if (!c) bad.push(m); };
 const b = await pw[process.env.ENGINE ?? 'chromium'].launch(process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: process.env.BROWSER_CHANNEL ?? 'msedge' });
-const open = async (w = W, h = H, o = {}) => { const p = await b.newPage({ viewport: { width: w, height: h }, ...o }); p.on('pageerror', (e) => bad.push(e.message)); p.on('console', (m) => m.type() === 'error' && bad.push(m.text())); if (o.fast) await p.addInitScript((k) => { const si = window.setInterval; window.setInterval = (f, t) => si(f, Math.max(16, t / k)); const n = performance.now.bind(performance); performance.now = () => n() * k; }, o.fast); await p.goto('http://localhost:4333/'); await p.waitForTimeout(500); return p; };
+const open = async (w = W, h = H, o = {}) => { const p = await b.newPage({ viewport: { width: w, height: h }, ...o }); p.on('pageerror', (e) => bad.push(e.message)); p.on('console', (m) => m.type() === 'error' && bad.push(m.text())); if (o.fast) await p.addInitScript((k) => { const si = window.setInterval; window.setInterval = (f, t) => si(f, Math.max(16, t / k)); const n = performance.now.bind(performance); performance.now = () => n() * k; window.turns = [['cover', 0]]; const turn = history.replaceState.bind(history); history.replaceState = (a, b, u) => { window.turns.push([String(u).slice(2), performance.now()]); turn(a, b, u); }; }, o.fast); await p.goto('http://localhost:4333/'); await p.waitForTimeout(500); return p; };
 const at = (p) => p.evaluate(() => location.hash.slice(2) || 'cover'); const jump = async (p, id) => { await p.evaluate((i) => { location.hash = '#/' + i; }, id); await p.waitForTimeout(250); };
 const btn = (p, name) => p.getByRole('button', { name, exact: true });
 // A + C: start, pause mid-scene, everything stands still, resume from there, back, skip, replay
@@ -57,11 +57,16 @@ const answered = async (p) => {
 };
 // B: the whole story, played five times as fast, timed
 const whole = async (w, h) => {
-  const p = await open(w, h, { fast: 8 }); const t0 = Date.now(); let last = ''; const seen = [];
+  const p = await open(w, h, { fast: 8 }); const t0 = Date.now(); let last = ''; const seen = []; const read = {};
   while (Date.now() - t0 < 95000) { const h2 = await at(p); if (h2 !== last) { seen.push([h2, Date.now()]); last = h2; } if (h2 === 'recall') break;
+    const [on, words] = await p.evaluate(() => { const here = document.querySelector('.scene-now'); const all = document.createTreeWalker(here, NodeFilter.SHOW_TEXT); let n = 0; while (all.nextNode()) if (!all.currentNode.parentElement.closest('svg, select, button, .sr-only, [aria-hidden=true]')) n += (all.currentNode.textContent.match(/\S*[\p{L}\p{N}]\S*/gu) ?? []).length; return [here.id, n]; }); read[on] = Math.max(read[on] ?? 0, words);
     // a shape nobody gave a colour comes out black, which no scene uses
     const plain = await p.evaluate(() => [...document.querySelectorAll('.story svg :is(path, circle, rect, text)')].find((e) => getComputedStyle(e).fill === 'rgb(0, 0, 0)' && e.getClientRects().length && (e.tagName === 'text' || !e.closest('.wire') && Math.min(e.getBBox().width, e.getBBox().height) > 1))?.outerHTML.slice(0, 80)); ok(!plain, `${h2}: no colour given to ${plain}`); await p.waitForTimeout(40); }
-  ok(seen.length === 32 && last === 'recall', `${w}: played ${seen.length} scenes, ended on ${last}`); console.log(w, 'minutes', ((Date.now() - t0) * 8 / 60000).toFixed(1), seen.slice(1).map(([s], i) => `${seen[i][0]} ${Math.round((seen[i + 1][1] - seen[i][1]) * 8 / 1000)}`).join(', ')); await p.close();
+  // pace: a clue about six seconds, a scene seven to eighteen, and never faster than 220 words a minute, except the exam list, which is looked at rather than read
+  const turns = await p.evaluate(() => window.turns); const secs = turns.slice(1).map(([, t], i) => [turns[i][0], (t - turns[i][1]) / 1000]);
+  for (const [s, t] of secs) { const guess = ['courts', 'hundred'].includes(s) ? 10 : 0; const [low, high] = s.startsWith('when-') ? [5.2, 7.5] : [6.4, 19 + guess]; ok(t >= low && t <= high, `${s} stays ${t.toFixed(1)} s`); if (s !== 'sheet' && s !== 'cover') ok(read[s] / (t - guess) * 60 < 228, `${s}: ${read[s]} words in ${t.toFixed(1)} s is too fast`); }
+  const total = secs.reduce((n, [, t]) => n + t, 0) / 60; ok(total > 6.25 && total < 6.75, `the cover says about 6\u00bd minutes, and it took ${total.toFixed(2)}`); console.log(secs.map(([s, t]) => `${s} ${t.toFixed(1)}s ${read[s]}w`).join(', '));
+  ok(seen.length === 32 && last === 'recall', `${w}: played ${seen.length} scenes, ended on ${last}`); console.log(w, 'minutes', total.toFixed(2)); await p.close();
 };
 // a panel, a tab left behind and a typed address
 const away = async () => {
@@ -80,5 +85,14 @@ const calm = async () => {
   const p = await open(W, H, { reducedMotion: 'reduce' }); await p.waitForTimeout(8000); ok(await at(p) === 'cover', 'reduced motion: it started by itself'); await btn(p, 'Play the story').click(); for (let i = 0; i < 2; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => [...document.querySelectorAll('.scene-now .r')].every((e) => getComputedStyle(e).opacity === '1') && document.getAnimations().length === 0), 'reduced motion hides or moves something'); await p.waitForFunction(() => location.hash !== '#/walk', null, { timeout: 30000 }).catch(() => bad.push('reduced motion: does not play on')); await p.close();
 };
-const all = { whole: () => whole(W, H), control, guess, finger, line, away, calm }; const jobs = Object.keys(all).filter((k) => !process.env.ONLY || process.env.ONLY.split(',').includes(k)).map((k) => all[k]); await Promise.all([0, 1, 2].map(async () => { for (let j = jobs.shift(); j; j = jobs.shift()) await j().catch((e) => bad.push(e.message.split('\n')[0])); }));
+// the screen is kept on while the story plays, and only then
+const awake = async () => {
+  const p = await b.newPage({ viewport: { width: W, height: H } }); p.on('pageerror', (e) => bad.push(e.message));
+  await p.addInitScript(() => { window.locks = 0; Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: async () => { window.locks++; let on = true; return { release: async () => { if (on) window.locks--; on = false; } }; } } }); });
+  await p.goto('http://localhost:4333/'); await p.waitForTimeout(500); const locks = () => p.evaluate(() => window.locks);
+  ok(await locks() === 1, 'the screen may go dark while playing'); await btn(p, 'Pause').click(); await p.waitForTimeout(100); ok(await locks() === 0, 'the screen is kept on while paused');
+  await btn(p, 'Play the story').click(); await p.waitForTimeout(100); ok(await locks() === 1, 'the screen is not kept on after resuming'); await jump(p, 'recall'); ok(await locks() === 0, 'the screen is kept on at the end');
+  await p.evaluate(() => { navigator.wakeLock.request = async () => { throw new Error('refused'); }; }); await btn(p, 'Start over').click(); await p.waitForFunction(() => location.hash === '#/when-walk', null, { timeout: 12000 }).catch(() => bad.push('it does not play when the screen lock is refused')); await p.close();
+};
+const all = { whole: () => whole(W, H), control, guess, finger, line, away, calm, awake }; const jobs = Object.keys(all).filter((k) => !process.env.ONLY || process.env.ONLY.split(',').includes(k)).map((k) => all[k]); await Promise.all([0, 1, 2].map(async () => { for (let j = jobs.shift(); j; j = jobs.shift()) await j().catch((e) => bad.push(e.message.split('\n')[0])); }));
 await b.close(); if (bad.length) process.exitCode = 1; console.log(bad.length ? 'PROBLEMS\n' + [...new Set(bad)].join('\n') : 'journeys: all passed');

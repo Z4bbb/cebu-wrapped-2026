@@ -40,18 +40,17 @@ export function Courts() {
 }
 
 const SIDES: [string, string][] = [
-  ['Safety', 'A councilor asked for inspections of courts inside warehouses. We found no published result.'],
-  ['Space', 'The city studied opening public courts at South Road. No decision had been reported.'],
-  ['Quiet', 'In Mabolo, parishioners questioned a court planned behind their church. A hearing was held on 18 December.'],
-  ['Cost', `One player began with two paddles for about ₱${fmt(num('CRT-07'))}. Within a month, one more, for ₱${fmt(num('CRT-08'))}.`],
+  ['Safety', 'A councilor asked for inspections inside warehouses. We found no published result.'],
+  ['Space', 'The city studied public courts at South Road. No decision had been reported.'],
+  ['Quiet', 'In Mabolo, parishioners questioned a court planned behind their church.'],
+  ['Cost', `One player’s first two paddles cost about ₱${fmt(num('CRT-07'))}. The next, within a month, ₱${fmt(num('CRT-08'))}.`],
 ];
 /** One question in each of a court's four service boxes, seen from above and to scale. */
 export function Room() {
   return (
     <div className="lay split lay-room">
       <div className="words">
-        <h2 {...reveal(0, 'say')}>The courts came with questions.</h2>
-        <p {...reveal(1, 'lede')}>Where they should go, who checks them, who has to live beside them, and what it costs to keep playing.</p>
+        <h2 {...reveal(0, 'say')}>The courts came with four questions.</h2>
       </div>
       <div {...reveal(2, 'pic court')}>
         <div className="court-plan" aria-hidden="true">
@@ -74,7 +73,7 @@ export const CourtsMore = () => (
 export const RoomMore = () => (
   <>
     <p>The <Cite id="CRT-05">inspection resolution</Cite> was taken up on 15 September. The <Cite id="CRT-06">South Road study</Cite> began in June; in August an office said it had <Cite id="SKA-02">no objection</Cite> to courts at the old Sinulog grandstand, with permits and plans still required.</p>
-    <p>In <Cite id="PLA-04">Mabolo</Cite>, parishioners worried the court would disturb the quiet of the church. No decision had been reported by 21 December.</p>
+    <p>In <Cite id="PLA-04">Mabolo</Cite>, parishioners worried the court would disturb the quiet of the church. A hearing was held on 18 December. No decision had been reported by 21 December.</p>
     <p>The paddles are <Cite id="CRT-08">one person&rsquo;s spending</Cite>, not an average.</p>
   </>
 );
