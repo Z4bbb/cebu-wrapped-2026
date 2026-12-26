@@ -3,13 +3,14 @@ import { namedOn } from '../chapters/Lights';
 import { walkers } from '../chapters/Walk';
 import { BOUNDARY_CREDIT } from '../components/cityShape';
 import { MetricList } from '../components/sources';
+import { Backdrop } from './Backdrop';
 import { CityLayer, DOT } from './CityLayer';
 import { beginScene, hold, isHeld, sceneTime } from './clock';
 import { setScore } from './score';
 import { GUESS_TIME, PLAY } from '../chapters/kit';
 import { StoryContext, type Memory, type StoryState } from './context';
 import { capital, HOW_MANY, inPart, PARTS, STORIES } from './chapters';
-import { CHAPTERS, SCENES } from './scenes';
+import { CHAPTERS, SCENES, type SceneDef } from './scenes';
 import { hush, play, setSound, soundOn } from './sound';
 
 const indexOf = (hash: string) => Math.max(0, SCENES.findIndex((s) => s.id === hash.replace(/^#\/?/, '')));
@@ -30,6 +31,8 @@ const LAST_SCENE = SCENES.length - 1;
 const SAID: Partial<Record<string, string>> = { yes: 'You remembered this one.', forgot: 'You’d forgotten this one.', new: 'This one was news to you.' };
 /** How long the last scene stays in the page while the next one covers it: as long as the new colour takes to arrive, in styles.css (.enter-sweep, .enter-fade). */
 const LEAVING = { plain: 780, quiet: 1130 };
+/** Whether the next scene's colour comes across the screen, or only fades in. */
+const sweeps = (from: SceneDef | undefined, to: SceneDef) => Boolean(from && !from.quiet && !to.quiet && from.tone !== to.tone);
 /** Playing, as the story starts: the pages turn themselves. By hand: the reader turns them. Paused: held where it stood, until it is played again or a page is turned. */
 type Mode = 'idle' | 'playing' | 'paused';
 /** A press this long is a hold, not a tap. */
@@ -176,7 +179,7 @@ export function Story() {
     const root = frame.current;
     if (!root) return;
     beginScene();
-    const told = setScore(root, { playing: playingNow.current, quiet: scene.quiet, act: scene.act, asks: Boolean(scene.opener), lead: scene.lead });
+    const told = setScore(root, { playing: playingNow.current, quiet: scene.quiet, act: scene.act, asks: Boolean(scene.opener), lead: scene.lead, sweep: sweeps(SCENES.find((s) => s.id === came.from), scene) });
     due.current = asked ? GUESS_TIME * 1000 : scene.stay ? scene.stay * 1000 : told;
     // a new scene starts its own stretch from nothing, before it is painted; an answer carries on from where its question stopped
     line.current = { run: line.current.scene === scene.id ? line.current.run : 0, at: 0, scene: scene.id };
@@ -357,7 +360,7 @@ export function Story() {
   // the scene being left keeps its place, and its colour, until the new one has arrived
   const leaving = still ? undefined : SCENES.find((s) => s.id === came.from && s !== scene);
   const layers = leaving ? [leaving, scene] : [scene];
-  const enter = !leaving ? '' : scene.quiet || leaving?.quiet || leaving?.tone === scene.tone ? 'enter-fade' : 'enter-sweep';
+  const enter = !leaving ? '' : sweeps(leaving, scene) ? 'enter-sweep' : 'enter-fade';
   const leap = (i: number) => { contents.current?.close(); goTo(i, i > index ? 1 : -1, true); };
   const switchSound = () => { setSound(!sound); setSoundState(!sound); };
 
@@ -366,14 +369,16 @@ export function Story() {
       <div ref={frame} className={`story ${mode} tone-${scene.tone} ${scene.quiet ? 'quiet' : ''} step-${came.step > 0 ? 'on' : 'back'}`}
         onPointerDown={press} onPointerUp={release} onPointerCancel={() => { down.current = null; drop(); }} onPointerMove={aim} onClickCapture={spent} onClick={tap} onContextMenu={(e) => { if (pressed.current.held) e.preventDefault(); }}>
         {layers.map((s) => <div key={s.id} className={`field tone-${s.tone} ${s === scene ? `field-new ${enter}` : 'field-old'}`} />)}
+        <Backdrop scene={scene.id} from={leaving?.id} />
         <CityLayer mode={scene.map} still={still} leaving={leaving?.id === 'cover'} scene={scene.id} asking={scene.opener} open={Boolean(answers[scene.id])} dark={dark} mine={answers['turns-mine']} walkers={Math.round(walkers / DOT)} />
+        <Backdrop scene={scene.id} from={leaving?.id} over />
 
         <header className="bar">
           <nav className="progress" aria-label="Sections and stories">
             {PARTS.map((p, k) => (
               <div key={p.title} role="group" aria-label={p.title} className={story?.part === k ? 'here' : undefined} style={{ '--n': inPart(k).length } as CSSProperties}>
                 <div>{inPart(k).map((s) => segment(s.n))}</div>
-                <span aria-hidden="true">{p.title}{story?.part === k && scene.part === undefined && story.of > 1 && <em> {story.place} of {story.of}</em>}</span>
+                <span aria-hidden="true">{p.title}{story?.part === k && scene.part === undefined && story.of > 1 && <em key={story.n}> {story.place} of {story.of}</em>}</span>
               </div>
             ))}
             <div className={scene.chapter === LAST ? 'here' : undefined} style={{ '--n': 1 } as CSSProperties}><div>{segment(LAST)}</div><span aria-hidden="true">The end</span></div>
@@ -381,8 +386,8 @@ export function Story() {
           <div className="bar-row">
             <p className="where">
               {/* on a wide screen a section of one story already carries its name, on the line above */}
-              <b className={telling && story && PARTS[story.part].title === chapter.title ? 'twice' : undefined}>{telling && !last ? chapter.title : index > 0 && 'Cebu Wrapped 2026'}</b>
-              {telling && <span>{chapter.when}{inChapter.length > 1 && <em> {inChapter.indexOf(scene) + 1} of {inChapter.length}</em>}</span>}
+              <b key={telling && !last ? chapter.title : 'edition'} className={telling && story && PARTS[story.part].title === chapter.title ? 'twice' : undefined}>{telling && !last ? chapter.title : index > 0 && 'Cebu Wrapped 2026'}</b>
+              {telling && <span key={`when ${chapter.title}`}>{chapter.when}{inChapter.length > 1 && <em key={scene.id}> {inChapter.indexOf(scene) + 1} of {inChapter.length}</em>}</span>}
             </p>
             <div className="tools">
               {!last && <button type="button" className="tool-play" aria-label={mode === 'playing' ? 'Pause' : 'Play the story'} title={mode === 'playing' ? 'Pause' : 'Play the story'} onClick={(e) => { unfocus(e); togglePlay(); }}><Icon name={mode === 'playing' ? 'pause' : 'play'} /></button>}
@@ -399,7 +404,7 @@ export function Story() {
         </main>
 
         <footer className="foot">
-          <p className="from">{scene.opener && mode === 'playing' ? 'Answer, or just let it play.' : last ? <a className="button more" href="#/other">What else happened</a> : scene.from}</p>
+          <p className="from" key={scene.id}>{scene.opener && mode === 'playing' ? 'Answer, or just let it play.' : last ? <a className="button more" href="#/other">What else happened</a> : scene.from}</p>
           <div className="steps" onClick={unfocus}>
             {/* seen only when reached with the keyboard; a screen reader always has them. Each lies on the side of the screen that does the same thing */}
             {index > 0 && <button type="button" className="turn turn-back" onClick={() => go(-1)} aria-label="Back"><Icon name="back" /></button>}

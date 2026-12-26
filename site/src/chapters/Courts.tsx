@@ -52,12 +52,13 @@ export function Room() {
       <div className="words">
         <h2 {...reveal(0, 'say')}>The courts came with four questions.</h2>
       </div>
-      <div {...reveal(2, 'pic court')}>
+      <div {...reveal(1, 'pic court')}>
         <div className="court-plan" aria-hidden="true">
           <svg viewBox="-0.3 -1.3 44.6 22.6"><rect className="court-floor" {...PLAN.floor} /><rect className="court-kitchen" {...PLAN.kitchen} /><path className="floor-line" d={PLAN.lines} /><path className="floor-net" d={PLAN.net} /></svg>
-          {SIDES.map(([name], i) => <b key={name} className="r" style={{ ...vars({ '--d': 3 + i }), width: `${BOX.width * 100}%`, height: `${BOX.height * 100}%`, [i % 2 ? 'right' : 'left']: 0, [i < 2 ? 'top' : 'bottom']: 0 }}>{name}</b>)}
+          <div className="play"><div><i /></div></div>
+          {SIDES.map(([name], i) => <b key={name} className="r" style={{ ...vars({ '--d': 2 + i }), width: `${BOX.width * 100}%`, height: `${BOX.height * 100}%`, [i % 2 ? 'right' : 'left']: 0, [i < 2 ? 'top' : 'bottom']: 0 }}>{name}</b>)}
         </div>
-        <ul>{SIDES.map(([name, what], i) => <li key={name} {...reveal(3 + i)}><b>{name}</b><p>{what}</p></li>)}</ul>
+        <ul>{SIDES.map(([name, what], i) => <li key={name} {...reveal(2 + i)}><b>{name}</b><p>{what}</p></li>)}</ul>
       </div>
     </div>
   );

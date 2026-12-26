@@ -77,8 +77,8 @@ const told: Told[][] = [
     { id: 'longer', label: 'Longer', map: 'off', Body: Longer, More: LongerMore, sources: ['PWR-07', 'PWR-10', 'PWR-11', 'PWR-15', 'PWR-12', 'PWR-13'], from: 'InsiderPH; The Manila Times, September and October' },
   ],
   [
-    { id: 'haze', label: 'The number', map: 'haze', act: 9, Body: Haze, More: HazeMore, sources: ['HAZ-01', 'HAZ-02', 'HAZ-03', 'HAZ-04'], from: 'Environmental Management Bureau, as reported', silent: true, quiet: true },
-    { id: 'source', label: 'Where it came from', map: 'haze', Body: Source, More: SourceMore, sources: ['HAZ-05'], from: 'SunStar, 7 October', silent: true, quiet: true },
+    { id: 'haze', label: 'The number', map: 'haze', act: 9, Body: Haze, More: HazeMore, sources: ['HAZ-01', 'HAZ-02', 'HAZ-03', 'HAZ-04'], from: 'Environmental Management Bureau, as reported', silent: true },
+    { id: 'source', label: 'Where it came from', map: 'off', Body: Source, More: SourceMore, sources: ['HAZ-05'], from: 'SunStar, 7 October', silent: true },
   ],
   [
     { id: 'hundred', label: '₱100', map: 'off', act: 15, Body: Hundred, More: HundredMore, sources: RET.slice(0, 8), from: `PSA retail prices, City of Cebu, ${span}`, quiz: true, sound: 'settle' },
@@ -95,10 +95,10 @@ const told: Told[][] = [
   ],
   [
     { id: 'sheet', label: 'First places', map: 'off', Body: Sheet, More: SheetMore, sources: ['TOP-01', 'TOP-02', 'TOP-05'], from: 'Our count from school and press reports' },
-    { id: 'people', label: 'Three of them', map: 'off', Body: People, More: PeopleMore, sources: ['TOP-03', 'TOP-04'], from: 'Published interviews, August to October' },
+    { id: 'people', label: 'One of them', map: 'off', Body: People, More: PeopleMore, sources: ['TOP-03', 'TOP-04'], from: 'Interview in SunStar' },
   ],
   [
-    { id: 'recall', label: 'What you remembered', map: 'off', Body: Recall, sources: [], from: '' },
+    { id: 'recall', label: 'What you remembered', map: 'ground', Body: Recall, sources: [], from: '' },
   ],
 ];
 

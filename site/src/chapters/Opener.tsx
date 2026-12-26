@@ -2,7 +2,7 @@ import { CHAPTERS } from '../story/chapters';
 import { useStory, type Memory } from '../story/context';
 import { play } from '../story/sound';
 import { clueFor } from './clues';
-import { reveal } from './kit';
+import { reveal, Rise } from './kit';
 
 const ANSWERS: [Memory, string][] = [['yes', 'I remember'], ['forgot', 'I’d forgotten'], ['new', 'News to me']];
 
@@ -20,7 +20,7 @@ export function Opener({ chapter, scene }: { chapter: number; scene: string }) {
   return (
     <div className={`lay lay-when clue-${scene}`}>
       <div className="words">
-        <h2 {...reveal(0, 'when-date')}>{date.replace(/^(\d+) /, '$1\u00a0')}</h2>
+        <h2 {...reveal(0, 'when-date')}><Rise>{date}</Rise></h2>
         <p {...reveal(1, 'when-line')}>{line}</p>
       </div>
       <Clue />
