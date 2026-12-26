@@ -17,7 +17,7 @@ export function Sources() {
       <p>Every number in Cebu Wrapped 2026 is listed here with its source, period, method and limits. <b>Official data</b> comes from a government publication. <b>Our calculation</b> is worked out from it. <b>Reported</b> means a news report naming an official, organizer or school.</p>
       <p>The chapters share a year, not a cause. Where two things happened close together, we say so and claim nothing more.</p>
       <p>Shop prices: Philippine Statistics Authority, average retail prices in the City of Cebu, table dated {prices.table_date}. Price index: table updated {cost.table_date}. Both run to {prices.last_month}, so neither covers a full year.</p>
-      <p>{BOUNDARY_CREDIT} {places.credit}.</p>
+      <p>{BOUNDARY_CREDIT} {places.credit}. Streets on the cover: OpenStreetMap contributors (ODbL), 22 December 2026.</p>
       {CHAPTERS.map((c, n) => {
         const ids = [...new Set(SCENES.filter((s) => s.chapter === n).flatMap((s) => s.sources))];
         return ids.length > 0 && (

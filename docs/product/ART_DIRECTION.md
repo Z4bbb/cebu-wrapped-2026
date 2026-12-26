@@ -75,7 +75,8 @@ Text never goes inside the court: it stretched the boxes until the lines were wr
 | A day's pay | Notes beside dashed boxes | Fifteen places both times, so the thirteen missing notes are seen |
 | Longer | Black pieces cut from amber strips up to 3 hours | The length of each outage and nothing else |
 | The number (haze) | A ruler with ticks | One track that ends where an emergency begins |
-| What climbed | Nine bars that hid direction | Nine lines leaving one point: up, level or down |
+| Cover | A yellow slab of a map on navy | The city before dawn: its edge is drawn, then its real streets light from Fuente Osmeña outward. Yellow is kept for the year and the lights |
+| What climbed | Nine bars that hid direction | Nine bars from one line of no change: right is dearer, left is cheaper, and length is the change |
 | Courts | Lines only | Floor, tinted kitchen, lines and net, from one set of measurements |
 | The ceiling | A grid of 127 outlined boxes | 127 tiles on the hall's curve, the same hall as the scene before |
 | First places | Fifteen ruled rows | Rows without rules; a month is written once |

@@ -35,7 +35,7 @@ from the story).
 
 - **Where the reader is:** the bar names the section and the place in it, then the story and its date, at every size. Contents is grouped the
   same way and marks stories already read. A date is an event, a period or "Throughout 2026", never a month picked for a year-long story.
-- **Movement:** right side or swipe left goes on, left side or swipe right goes back; also arrow keys and wheel. The story plays by itself at reading pace,
+- **Movement:** right side or swipe left goes on, left side or swipe right goes back; also arrow keys and wheel. On a swipe the words go with the finger, and come back if it is let go early. Two fingers zoom, and the story waits while the page is zoomed. A jump from the contents or the line at the top can be undone with the browser's Back. The story plays by itself at reading pace,
   except with reduced motion; holding, Space or the pause button stops it, and a guess gives its answer after ten seconds (see `PLAYABLE_STORY.md`). Taps on the map, buttons and lists never move the story. A scene marked `quiz` holds
   the first "next" to show its answer. On a screen too short for a scene, "next" shows the rest first.
 - **Colour, drawings, sound:** see [ART_DIRECTION.md](ART_DIRECTION.md). Seven flat fields, one accent each. The Pride flag and the Sinulog pennants are the exceptions.

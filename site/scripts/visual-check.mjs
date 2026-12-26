@@ -126,6 +126,22 @@ const layout = async ([name, width, height]) => {
   await page.close();
 };
 
+// the reader's own text size set to twice the usual, and a laptop window zoomed to 200%: everything is on the screen or a scroll away
+const enlarged = async () => {
+  const large = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'msedge', args: ['--blink-settings=defaultFontSize=32'] });
+  await Promise.all([[large, 'text twice as large, phone', 390, 844], [large, 'text twice as large, laptop', 1280, 800], [browser, 'zoomed to 200%', 640, 400]].map(async ([from, name, width, height]) => {
+    const page = await from.newPage({ viewport: { width, height }, reducedMotion: 'reduce' }); await page.goto(url); await page.evaluate(() => document.fonts.ready);
+    for (const id of scenes) {
+      await jump(page, id);
+      const cut = await page.evaluate(() => [...document.querySelectorAll('.stage :is(h1, h2, p, li, button, b, span), .foot :is(p, a, button:not(.turn)), .tools button, .where b')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && !e.closest('.sr-only') && (r.right > innerWidth + 2 || r.left < -2); }).map((e) => e.textContent.slice(0, 24)));
+      ok(!cut.length, `${name} ${id}: "${cut[0]}" is cut at the side`);
+      ok(await page.evaluate(() => { const t = document.querySelector('.tools').getBoundingClientRect(); const w = document.querySelector('.where').getBoundingClientRect(); return t.bottom <= document.querySelector('.stage').getBoundingClientRect().top + 2 && w.right <= t.left + 1; }), `${name} ${id}: the header runs into something`);
+    }
+    await page.close();
+  }));
+  await large.close();
+};
+
 const moving = async () => {
   // keys, all the way through and back
   const page = await open('keys', 1280, 720);
@@ -314,8 +330,8 @@ const resting = () => Promise.all(['when-sinulog', 'when-turns', 'when-haze', 'w
 }));
 
 const t0 = Date.now();
-const sizes = [['small', 360, 640], ['phone', 390, 844], ['laptop', 1280, 680], ['desktop', 1440, 900], ['tablet', 820, 1180], ['landscape', 844, 390], ['tall', 430, 932], ['wide', 1920, 1080]];
-const jobs = [moving, touching, sounding, motion, resting, ...sizes.map((s) => () => layout(s))];
+const sizes = [['small', 360, 640], ['phone', 390, 844], ['laptop', 1280, 680], ['desktop', 1440, 900], ['tablet', 820, 1180], ['small-tablet', 768, 1024], ['landscape', 844, 390], ['tall', 430, 932], ['wide', 1920, 1080]];
+const jobs = [moving, enlarged, touching, sounding, motion, resting, ...sizes.map((s) => () => layout(s))];
 await wheeling();
 await Promise.all(Array.from({ length: 4 }, async () => {
   for (let job = jobs.shift(); job; job = jobs.shift()) await job().catch((e) => problems.push(`${job.name || 'layout'} stopped: ${e.message.split('\n')[0]}`));
