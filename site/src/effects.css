@@ -1,0 +1,185 @@
+/* One way of drawing for every scene: flat shapes, no outlines, no shine or shadow. A bright colour is what is there; the scene's dim colour is what is missing.
+   Marks count something, and the scene says what. A map or its streets are shown only where the story is about a place. The first half is how things look standing still,
+   which is also what reduced motion shows. The second half is movement: once, on arrival, and it stops with the pause button. */
+
+/* ---------- the streets ---------- */
+.roads path { fill: none; stroke: var(--road, var(--tile)); stroke-width: calc(1.7px / var(--s, 1)); stroke-linecap: round; stroke-linejoin: round; }
+.roads .small { stroke-width: calc(1.1px / var(--s, 1)); stroke: var(--lane, var(--road)); }
+.city-dawn .roads { --road: #34486F; --lane: #2A3B60; }
+.city-haze .roads { --road: #DDCBAB; }
+.city-courts .roads { --road: #35906A; }
+.city-power .roads { --road: #FFDC93; } .city-power .roads path { stroke-width: calc(1.2px / var(--s, 1)); }
+.tone-plain .city-ground .roads { --road: #D6DCDC; }
+.tone-night .city-ground { --seam: 1px; } .tone-night .city-ground > path { fill: #1B294A; } .tone-night .city-ground .roads { --road: #293A62; }
+.out path { fill: #263762; stroke: var(--bg); stroke-width: calc(1.5px / var(--s, 1)); stroke-linejoin: round; }
+.out .on { opacity: 0; }
+.out .mine { stroke: #fff; stroke-width: calc(3.5px / var(--s, 1)); }
+
+
+/* ---------- the dawn ---------- */
+.air { position: absolute; inset: 0; overflow: hidden; overflow: clip; pointer-events: none; }
+.air i, .air b { position: absolute; display: block; }
+.air-sky b { inset: auto 0 0; height: 70%; background: radial-gradient(120% 100% at 82% 112%, #D9793F 0, #8E4A4E 26%, #3B3560 52%, transparent 76%); opacity: .3; }
+.air-sky.at-walk b { opacity: .85; }
+
+.air-smoke i { left: -30%; width: 160%; height: 46%; top: calc(var(--i) * 24% - 12%); background: radial-gradient(50% 50% at 50% 50%, rgb(233 218 190 / .85), rgb(226 208 176 / .5) 45%, transparent); translate: calc((var(--i) - 1.5) * 16%) 0; }
+.air-smoke.at-when-haze { opacity: .7; }
+
+/* ---------- type that comes up ---------- */
+.rise-word { display: inline-block; overflow: hidden; overflow: clip; overflow-clip-margin: .05em; padding-bottom: .14em; margin-bottom: -.14em; }
+.rise-word > span { display: inline-block; }
+
+/* ---------- the clues ---------- */
+
+
+
+.clue-jeep .kerb { stroke: var(--tile); stroke-width: .8; stroke-linecap: round; }
+
+/* ---------- the long road, a dot to a kilometer ---------- */
+.road .km circle { fill: #B4482F; } .road .km text { text-anchor: middle; } .road .in { fill: var(--bg); text-anchor: middle; }
+
+.ball { fill: #E9F25B; } .ball-shade { fill: #0F3E29; fill-opacity: .55; }
+.rally { transform: translate(500px, 640px); }
+
+.jeep { overflow: visible; }
+
+/* ---------- a note ---------- */
+.notes-row i { container-type: inline-size; } .notes-row i b { font-weight: 700; font-size: min(1em, 27cqi); }
+.notes-row { --note: var(--pale); } .notes-row i:not(.none) { background: var(--note); color: var(--ink); } .notes-row .maybe:not(.none) { background: #7FA9B0; }
+
+/* ---------- hours without power, on three clocks ---------- */
+.outs li { display: grid; grid-template-columns: clamp(5rem, 14.5svh, 9rem) 1fr; align-items: center; gap: clamp(1rem, 4vw, 1.6rem); }
+.outs p { padding: 0 !important; font-size: clamp(1rem, 2.4svh, 1.3rem); } .outs p b { display: block; }
+.dial { display: block; width: 100%; overflow: visible; }
+.dial .face { fill: var(--pale); } .dial .gone { fill: #2A3E70; }
+.dial .tick { stroke: #7F8CA8; stroke-width: 1.6; stroke-linecap: round; } .dial .big { stroke: var(--ink); stroke-width: 2.8; }
+.dial .to-hand { transform: rotate(var(--turn)); stroke: var(--ink); stroke-width: 3.6; stroke-linecap: round; }
+@media (min-width: 60rem) { .story .outs { flex-direction: row; align-items: center; gap: 2.4vw; } .story .outs li { flex: 1; grid-template-columns: 1fr; text-align: center; gap: 1.4rem; align-content: start; } .story .outs p { min-height: 5.8em; } }
+
+/* ---------- the market ---------- */
+.food { width: 1.7rem; height: 1.7rem; overflow: visible; } .food .a { fill: var(--ink); } .food .b { fill: #FFF6E2; } .food .line { fill: none; stroke: #FFF6E2; stroke-width: 1.6; stroke-linecap: round; }
+.climbs { --names: 9.6rem; } .climbs li { grid-template-columns: 1.7rem calc(var(--names) - 2.4rem) minmax(0, 1fr) 3.9rem; } .climbs .food { order: -1; }
+@media (min-width: 60rem) { .food { width: 2.3rem; height: 2.3rem; } .climbs { --names: 12.6rem; } .climbs li { grid-template-columns: 2.3rem calc(var(--names) - 3rem) minmax(0, 1fr) 3.9rem; } }
+@media (max-height: 700px) and (max-width: 59.99rem) { .food { width: 1.35rem; height: 1.35rem; } .climbs { --names: 8.6rem; } .climbs li { grid-template-columns: 1.35rem calc(var(--names) - 2.05rem) minmax(0, 1fr) 3.7rem; } }
+
+@media (max-height: 700px) and (max-width: 59.99rem) { .lay:has(.outs) { gap: .5rem; } .lay:has(.outs) .words { gap: .35rem; } .story .accounts { gap: .4rem; } .story .accounts figcaption { padding-top: .2rem; font-size: .85rem; } .story .jeeps { max-width: 13rem; gap: .25rem .5rem; } .story .outs li { grid-template-columns: 3.5rem 1fr; } .story .outs p { font-size: .9rem; } .story .pay .notes-row i { height: 1.05rem; } .story .pay { gap: .5rem; } }
+
+/* ---------- three bills, a line to a hundred pesos ---------- */
+.bills { padding-top: .4rem; } .bills li { justify-content: flex-start; } .bills span { padding: 0 0 .7em; font-weight: 550; line-height: 1.3; text-align: center; }
+.bills i { margin: 0; flex: 0 1 calc(var(--h) * 82%); border-radius: 0; background: linear-gradient(var(--pale) 66%, transparent 0) 0 0 / 100% calc(100% / var(--lines)); }
+.bills b { padding-top: .6rem; text-align: center; } .bills li:nth-child(2) b { color: var(--lamp); } .bills li:nth-child(2) i { background-image: linear-gradient(var(--lamp) 66%, transparent 0); }
+
+/* ---------- the courts ---------- */
+.ring { fill: none; stroke: var(--accent); stroke-width: calc(2.5px / var(--s, 1)); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.court-plan { isolation: isolate; overflow: clip; overflow-clip-margin: 1.5rem; } .court-plan b { z-index: 1; }
+.court-plan .play, .court-plan .play > div { position: absolute; inset: 0; pointer-events: none; }
+/* the ball stays at the net, clear of the writing */
+.court-plan .play { inset: 0 34%; }
+.play { transform: translateX(72%); } .play > div { transform: translateY(30%); }
+.play i { position: absolute; left: 0; top: 0; width: clamp(.8rem, 1.7vw, 1.5rem); aspect-ratio: 1; margin: calc(clamp(.8rem, 1.7vw, 1.5rem) / -2); border-radius: 50%; background: #E9F25B; }
+
+/* ---------- the arena ---------- */
+.arena .ball { fill: #fff; } .rod { fill: var(--lamp); } .panels .floor { fill: var(--tile); stroke: none; } .panels .fell { fill: none; stroke: var(--lamp); stroke-width: 3; stroke-dasharray: 1 11; stroke-linecap: round; }
+.net { stroke-width: 4; }
+
+/* ---------- first places ---------- */
+.medal circle { fill: var(--lamp); } .medal text { font: 750 32px var(--sans); text-anchor: middle; fill: var(--ink); } .month { font: 550 17px var(--sans); text-anchor: middle; fill: var(--fg); } .month.none { fill: var(--soft); opacity: .65; }
+.questions path { fill: none; stroke: var(--sea); stroke-width: 6.4; stroke-linecap: round; } .story .lay-people .giant { --tall: 13svh; }
+
+@media (max-height: 480px) { .story .lay-people { display: grid; grid-template: 1fr / 1.1fr 1fr; gap: 2rem; } .story .lay-people > .questions { height: calc(100svh - var(--bar) - var(--foot) - .8rem); min-height: 0; } .story .lay-people .giant { --tall: 20svh; } }
+
+/* ---------- where the smoke came from ---------- */
+.from-here :is(.body, .wheel) { fill: var(--ink); } .from-here path.body[d^='M12'] { stroke: var(--ink); } .from-here .glass { fill: var(--bg); } .from-here .wheel { stroke: var(--bg); stroke-width: 1.6; } .from-here .far { fill: #7A6546; } .from-here .slit { stroke: var(--bg); stroke-width: 6; } .from-here .way { fill: var(--tile); } .cloud { fill: var(--tile); }
+.clue-chair path { fill: var(--tile); } .clue-chair .kerb { fill: none; stroke: var(--tile); stroke-width: 3; stroke-linecap: round; }
+
+/* ---------- a wide screen: the picture has the room, and the words sit by it ---------- */
+@media (min-width: 60rem) and (min-height: 481px) {
+  /* ten jeepneys in one street, and the two sides of the story under it */
+  .story .lay-accounts { justify-content: space-evenly; } .story .accounts { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4svh 5vw; align-items: start; }
+  .story .accounts figure:first-child { display: contents; } .story .accounts .jeeps { grid-column: 1 / 3; grid-template-columns: repeat(10, 1fr); gap: 1.1vw; max-width: none; }
+  .accounts figcaption { padding: 0; } .accounts figcaption b { font-size: 1.1rem; color: var(--soft); padding-bottom: .4rem; } .accounts figcaption span { display: block; font-size: clamp(1.5rem, 2.3vw, 2.6rem); line-height: 1.2; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+  /* the city and its haul stand on one scale across the screen; the words are in the space over the road */
+  .story .lay-after { display: grid; grid-template: 1fr / 30% minmax(0, 1fr); row-gap: 0; } .story .lay-after > :is(.words, .columns) { grid-column: 2; }
+  .story .lay-after { grid-template-rows: auto auto minmax(9svh, 1fr); } .story .lay-after { position: relative; } .story .lay-after > .road { grid-area: auto; position: absolute; inset: 0; height: 100%; } .story .lay-after > .words { grid-row: 1; } .story .lay-after > .columns { grid-row: 2; padding-top: 5svh; gap: 3rem; }
+  /* three large clocks */
+  .story .lay-longer { grid-template: auto minmax(0, 1fr) / 1fr; row-gap: 3svh; } .story .lay-longer > .words { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5vw; align-items: start; } .lay-longer > .words h2 { grid-row: 1 / 3; } .story .lay-longer > .outs { grid-area: 2 / 1; gap: 5vw; justify-content: space-between; }
+  .story .lay-longer .outs li { grid-template-columns: min(13.5vw, 32svh) 1fr; text-align: left; gap: 1.4rem; align-items: center; } .story .lay-longer .outs p { min-height: 0; font-size: clamp(1.1rem, 1.5vw, 1.7rem); }
+  .story .lay-sheet { grid-template: 1fr / minmax(0, 1fr) minmax(0, 1.5fr); column-gap: 3rem; }
+  /* the court has one word in each box; what was asked is a plain list beside it */
+  .story .lay-room { grid-template: auto auto / minmax(0, 1fr) minmax(0, 1.25fr); align-content: center; column-gap: 5vw; row-gap: 4svh; } .story .lay-room > .words { grid-area: 1 / 1; } .story .lay-room > .court { display: contents; }
+  .story .lay-room .court-plan { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 100%; } .story .lay-room .court-plan b { font-size: clamp(1.4rem, 2vw, 2.2rem); }
+  .story .lay-room .court ul { grid-area: 2 / 1; grid-template-columns: 1fr; gap: 2svh; align-content: start; } .story .lay-room .court li { display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; padding: 0; } .story .lay-room .court p { font-size: 1.02rem; }
+  .story .lay-people { gap: 3svh; } .story .lay-people > .questions { min-height: 0; } .story .lay-people .words { max-width: none; } .story .lay-people .lede { max-width: none; }
+}
+
+
+@media (max-height: 480px) { .food { width: 1.3rem; height: 1.3rem; } .climbs { --names: 10.6rem; } .climbs li { grid-template-columns: 1.3rem calc(var(--names) - 2rem) minmax(0, 1fr) 3.4rem; } }
+/* text at twice its size on a phone */
+@media (max-width: 17rem) { .outs li { grid-template-columns: 3.4rem minmax(0, 1fr); gap: .6rem; } .story .outs p { font-size: .8rem; overflow-wrap: anywhere; } .climbs .food { display: none; } }
+
+/* ==================== movement ==================== */
+/* ---------- once, on arrival ---------- */
+html.motion .story:not(.quiet) .scene-now .say.r { animation-name: lift; animation-duration: .85s; }
+html.motion .story:not(.quiet) .scene-now .when-date.r { animation: none; }
+html.motion .story:not(.quiet) .scene-now .rise-word > span { animation: comes-up .85s var(--ease) calc(var(--t) + var(--i) * .13s) backwards; }
+html.motion .story .road .km { animation: fade .3s calc(var(--t) + 1s + var(--i) * 2s * var(--pace)) backwards; }
+html.motion .story .medal { animation: pops .5s var(--ease) calc(var(--t) + var(--i) * 1.6s * var(--pace)) backwards; transform-box: fill-box; transform-origin: center; } html.motion .story .questions path { animation: fade .25s calc(var(--t) + var(--i) * 2.6s * var(--pace)) backwards; } html.motion .story .cloud circle { transform-box: fill-box; transform-origin: center; animation: pops .9s var(--ease) calc(var(--t) + .3s + var(--i) * .16s) backwards; }
+html.motion .story .rod { transform-box: fill-box; transform-origin: center; animation: falls 1s linear calc(var(--t) + .9s) backwards; } html.motion .story .fell { animation: fade .6s calc(var(--t) + 2s) backwards; }
+html.motion .roads { animation: fade 1.4s ease var(--map-t) backwards; }
+html.motion .story .out { animation: fade 1.2s ease calc(var(--map-t) + .5s) backwards; } html.motion .out path { transition: opacity .9s ease calc(var(--i) * .5s); }
+html.motion .air { animation: fade 1.2s ease backwards; } html.motion .air-sky b { transition: opacity 9s ease-in-out; }
+html.motion .story .courts path { animation: lands .45s var(--ease) calc(var(--map-t) + var(--i) * 1.6s * var(--pace)) backwards; }
+html.motion .story .jeeps .jeep { animation: drives-in .9s var(--ease) calc(var(--t) + var(--i) * .06s) backwards; }
+html.motion .story .notes-row i { animation: dealt .4s var(--ease) calc(var(--t) + var(--i) * 45ms) backwards; }
+/* all three clocks are there from the start, and their hands go round one after another */
+html.motion .story .outs li { animation: none; }
+html.motion .story .dial .gone { animation: sweeps-in 1.3s var(--glide) calc(var(--t) + (.35s + var(--i) * .7s) * var(--pace)) backwards; }
+html.motion .story .dial .to-hand { animation: hand-turns 1.3s var(--glide) calc(var(--t) + (.35s + var(--i) * .7s) * var(--pace)) backwards; }
+html.motion .story .bills i { animation: unrolls calc(1s * var(--pace)) var(--glide) calc(var(--t) + var(--i) * .5s * var(--pace)) backwards; }
+html.motion .story .panels path { animation-delay: calc(var(--t) + 2.3s + var(--i) * 2s * var(--pace)); }
+html.motion .story .dates [aria-pressed='true'] i { animation: pops .5s var(--ease); }
+html.motion .story .scene-now .filled { animation-name: marked; animation-duration: .35s; transform-box: fill-box; transform-origin: center; }
+
+/* ---------- and on and on, a little ---------- */
+html.motion .air-smoke i { animation: drifts calc(22s + var(--i) * 5s) ease-in-out calc(var(--i) * -9s) infinite alternate; }
+/* the answers to choose from come with their own colour, not before it */
+html.motion .story :is(.enter-sweep, .enter-fade) ~ .stage .scene-now .choices:not(.r) { animation: fade .3s ease var(--in, 0s) backwards; }
+/* the title, the source line and the names on the map come with their scene, not ahead of it */
+html.motion .story :is(.where b, .where span, .where em, .progress em, .from, .step-again, .answered) { animation: fade .3s ease var(--in, 0s) backwards; }
+html.motion .story .city text { animation: fade .4s ease calc(var(--map-t) + .35s) backwards; }
+/* the smoke clears before the next colour comes */
+html.motion .air.leaves { animation: gone .25s ease forwards; }
+html.motion .story .scene-now .clue-flags g { animation: sways 3.2s ease-in-out infinite alternate; } html.motion .story .scene-now .clue-flags g:nth-child(even) { animation-direction: alternate-reverse; }
+html.motion .story .scene-now .day-2026 .line svg { animation: waves-on 2.8s ease-in-out calc(var(--t) + 2s) infinite alternate; }
+html.motion .story .scene-now .banner { animation: unroll calc(1.7s * var(--pace)) var(--glide) var(--t) backwards, flows 6s ease-in-out calc(var(--t) + 1.7s * var(--pace)) infinite alternate; }
+html.motion .story .scene-now .lay-pride .person:nth-of-type(3n) { animation: arrive .5s var(--ease) calc(var(--t) + var(--i) * 1.6s * var(--pace)) backwards, steps-on .55s ease-in-out calc(var(--t) + 3s) infinite alternate; }
+html.motion .story .scene-now .rally { animation: bounces 1.9s linear infinite; } html.motion .story .scene-now .rally .ball { animation: hops .95s cubic-bezier(.2, .6, .4, 1) infinite alternate; }
+html.motion .story .scene-now .play { animation: across 1.35s cubic-bezier(.4, .1, .6, .9) infinite alternate; } html.motion .story .scene-now .play > div { animation: along 4.7s ease-in-out infinite alternate; } html.motion .story .scene-now .play i { animation: lofts .675s ease-in-out infinite alternate; }
+html.motion .story .courts.open .ring { animation: rings 2.4s ease-out calc(var(--map-t) + 3s) infinite; }
+html.motion .story .scene-now .spike { animation: rally-x 1.5s ease-in-out infinite alternate; } html.motion .story .scene-now .spike .ball { animation: rally-y .75s cubic-bezier(.3, .7, .5, 1) infinite alternate; }
+
+@keyframes comes-up { from { opacity: 0; transform: translateY(125%); } 12% { opacity: 1; } }
+@keyframes lift { from { opacity: 0; transform: translateY(1.6rem); clip-path: inset(0 -2rem 100% -2rem); } to { clip-path: inset(-20% -2rem -20% -2rem); } }
+@keyframes lands { from { opacity: 0; transform: translateY(-26px); } }
+@keyframes drives-in { from { opacity: 0; transform: translateX(-3.5rem); } }
+@keyframes dealt { from { opacity: 0; transform: translate(-1rem, -.8rem) rotate(-9deg); } }
+@keyframes spent { from { background: var(--note); } 99% { background: var(--note); transform: translate(.8rem, -2.2rem) rotate(14deg); opacity: 0; } }
+@keyframes falls { 0% { transform: translateY(-190px) rotate(-24deg); animation-timing-function: cubic-bezier(.55, 0, 1, .7); } 58% { transform: none; animation-timing-function: ease-out; } 74% { transform: translateY(-20px) rotate(5deg); animation-timing-function: ease-in; } 88% { transform: none; animation-timing-function: ease-out; } 94% { transform: translateY(-5px); } }
+@keyframes drifts { from { transform: translateX(-9%); } to { transform: translateX(11%); } }
+@keyframes sweeps-in { from { transform: rotate(calc(-1 * var(--turn))); } }
+@keyframes hand-turns { from { transform: rotate(0); } }
+@keyframes pops { from { opacity: 0; transform: scale(.3); } 65% { transform: scale(1.18); } }
+@keyframes unrolls { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes marked { from { fill: var(--tile); transform: scale(.4); } 60% { transform: scale(1.25); } }
+@keyframes sways { from { transform: skewX(-1.6deg); } to { transform: skewX(1.6deg) translateY(5px); } }
+@keyframes waves-on { to { transform: skewY(.7deg) scaleY(1.06); } }
+@keyframes flows { to { transform: translateX(46px); } }
+@keyframes steps-on { to { transform: translateY(-3.5px); } }
+@keyframes bounces { 0%, 100% { transform: translate(430px, 700px) scale(1.15); } 50% { transform: translate(560px, 190px) scale(.62); } }
+@keyframes hops { from { transform: translateY(0); } to { transform: translateY(-120px); } }
+@keyframes across { from { transform: translateX(7%); } to { transform: translateX(93%); } }
+@keyframes along { from { transform: translateY(22%); } to { transform: translateY(80%); } }
+@keyframes lofts { from { scale: 1; } to { scale: 1.45; } }
+@keyframes rings { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: scale(2); } }
+@keyframes rally-x { from { transform: translateX(-62px); } to { transform: translateX(62px); } }
+@keyframes rally-y { from { transform: translateY(22px); } to { transform: translateY(-34px); } }

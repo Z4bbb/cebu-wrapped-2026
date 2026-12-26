@@ -1,6 +1,7 @@
-import { metric, num, prices } from '../data';
+import { num, prices } from '../data';
 import { useStory } from '../story/context';
 import { claim } from './costModel';
+import { Food } from './art';
 import { Choices, Cite, fmt, reveal, useActs, vars } from './kit';
 
 const PICKS = prices.items.filter((i) => i.pick);
@@ -76,7 +77,7 @@ export function Climb() {
       </div>
       <div {...reveal(2, 'pic climbs')} style={{ ...reveal(2).style, ...vars({ '--same': SAME }) }}>
         <p>{prices.year} against {prices.base}</p>
-        <ul>{ROWS.map((r, i) => <li key={r.id} className={r.change_pct > 0 ? '' : 'fell'} style={vars({ '--w': Math.abs(span(r.change_pct)), '--i': i })}><span>{r.name}</span><i aria-hidden="true" /><b>{r.change_pct > 0 ? '+' : '−'}{Math.abs(r.change_pct).toFixed(1)}%</b></li>)}</ul>
+        <ul>{ROWS.map((r, i) => <li key={r.id} className={r.change_pct > 0 ? '' : 'fell'} style={vars({ '--w': Math.abs(span(r.change_pct)), '--i': i })}><span>{r.name}</span><i aria-hidden="true" /><b>{r.change_pct > 0 ? '+' : '−'}{Math.abs(r.change_pct).toFixed(1)}%</b><Food id={r.id} /></li>)}</ul>
       </div>
     </div>
   );
@@ -87,16 +88,17 @@ const topBill = Math.max(...BILLS.map((b) => b.php));
 claim(BILLS[1].php === topBill && BILLS[2].php > BILLS[0].php, 'the bill peaked in November and stayed above March');
 const rates = prices.rates.map((r) => r.php_per_kwh);
 claim(prices.rates.length === 12 && Math.min(...rates) === num('ELC-01') && Math.max(...rates) === num('ELC-02'), 'March had the lowest rate of the year and November the highest');
+/** Three bills, one line for every hundred pesos. The last line is as thick as what is left over. */
 export function Light() {
   return (
     <div className="lay split">
       <div className="words">
         <h2 {...reveal(0, 'say')}>And the light bill.</h2>
         <p {...reveal(1, 'lede')}>The same {prices.example_kwh} kilowatt-hours cost ₱{fmt(BILLS[0].php)} in March, the year&rsquo;s lowest month, and ₱{fmt(BILLS[1].php)} in November, its highest.</p>
-        <p {...reveal(3, 'aside')}>An example, not an average bill. {metric('ELC-01').geography.split(' (')[0]}, which is wider than Cebu City.</p>
+        <p {...reveal(3, 'aside')}>Each line is ₱100. An example, not an average bill.</p>
       </div>
       <ul {...reveal(2, 'pic bills')}>
-        {BILLS.map((b, i) => <li key={b.month} style={vars({ '--i': i })}><b>₱{fmt(b.php)}</b><i style={vars({ '--h': b.php / topBill })} /><span>{b.month}</span></li>)}
+        {BILLS.map((b, i) => <li key={b.month} style={vars({ '--i': i })}><span>{b.month}</span><i style={vars({ '--h': b.php / topBill, '--lines': b.php / 100 })} /><b>₱{fmt(b.php)}</b></li>)}
       </ul>
     </div>
   );

@@ -1,6 +1,7 @@
 import { metric, num } from '../data';
 import { claim } from './costModel';
 import { Cite, Giant, reveal, vars } from './kit';
+import { JeepneyShape } from './March';
 
 const [first, peak, emergency] = [num('HAZ-01'), num('HAZ-03'), num('HAZ-04')];
 claim(emergency - peak === 5, 'the haze peaked five points below the Emergency class');
@@ -22,6 +23,17 @@ export function Haze() {
     </div>
   );
 }
+/** What the bureau named: vehicles, industry, and other sources. How much came from each was not said, so nothing here is a count. */
+const CLOUD = [[196, 62, 30], [232, 40, 36], [276, 34, 40], [322, 44, 34], [360, 30, 28], [150, 84, 20], [398, 46, 20]];
+const FromHere = () => (
+  <svg {...reveal(1, 'pic from-here')} viewBox="0 0 460 300" aria-hidden="true">
+    <g className="cloud">{CLOUD.map(([x, y, r], i) => <circle key={x} style={vars({ '--i': i })} cx={x} cy={y} r={r} />)}<path d="M172,150q-14-34 8-62h34q-18,30-6,62Z" /></g>
+    <path className="body" d="M170,284V150h36v66l44-28v28l44-28v28l44-28v96Z" />{[232, 268, 304].map((x) => <rect key={x} className="glass" x={x - 8} y="240" width="18" height="18" rx="2" />)}
+    <path className="body far" d="M350,284v-74h44v74ZM400,284V170h44v114Z" />{[186, 208, 230, 252].map((y) => <path key={y} className="slit" d={`M410,${y}h24`} />)}
+    <g transform="translate(4 222) scale(2.050)"><JeepneyShape /></g>
+    <rect className="way" y="284" width="460" height="8" rx="4" />
+  </svg>
+);
 export function Source() {
   return (
     <div className="lay split lay-haze">
@@ -30,6 +42,7 @@ export function Source() {
         <p {...reveal(1, 'lede')}>The Environmental Management Bureau said it was &ldquo;driven entirely by local factors&rdquo;: vehicles, industry and other sources in the area.</p>
         <p {...reveal(2, 'aside')}>It found no evidence that smoke from Indonesia was part of it.</p>
       </div>
+      <FromHere />
     </div>
   );
 }

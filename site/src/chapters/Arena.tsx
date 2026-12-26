@@ -27,7 +27,7 @@ claim(seats.length === Math.round(crowd / SEATS), 'every hundred people has a li
 /** The hall: every seat drawn, and lit when the crowd is in. */
 export const Hall = ({ lit }: { lit: boolean }) => (
       <svg {...reveal(lit ? 0 : 2, lit ? 'pic arena' : 'pic arena dark')} viewBox="45 82 710 300" role="img" aria-hidden={!lit || undefined} aria-label={`${seats.length} small lights in curved rows around a bright court`}>
-        <path className="floor" d="M334,326H466L496,368H304Z" /><path className="net" d="M400,324V370" />
+        <path className="floor" d="M334,326H466L496,368H304Z" /><path className="net" d="M400,318V370" />{lit && <g className="spike"><circle className="ball" cx="400" cy="312" r="7" /></g>}
         {waves(seats, 24).map((some, k) => <g key={k} className="seats" style={vars({ '--i': k / 24 })}>{some.map(([x, y]) => <circle key={`${x},${y}`} cx={x} cy={y} r="5.500" />)}</g>)}
       </svg>
 );
@@ -45,15 +45,22 @@ export function Arena() {
   );
 }
 
-/** The hall's own curve, seen from under it: a soft tile for every panel. The outer rows are longer, so they hold more. */
-const ceiling = [14, 17, 20, 23, 25, 28].flatMap((count, r) => {
-  const [rx, ry] = [120 + r * 42, 100 + r * 38];
-  const at = (t: number) => { const a = Math.PI * (1 + t); return `${(350 + rx * Math.cos(a)).toFixed(1)},${(315 + ry * Math.sin(a)).toFixed(1)}`; };
-  // half the gap between two tiles, wide enough for their round ends
-  const gap = 9 / (Math.PI * rx);
-  return Array.from({ length: count }, (_, i) => `M${at(i / count + gap)}L${at((i + 0.5) / count)}L${at((i + 1) / count - gap)}`);
+/** The ceiling from the floor below it: the row overhead is the largest, and the rows run away from it. */
+const ceiling = [25, 25, 25, 26, 26].flatMap((count, r) => {
+  const top = [0, 42, 77, 106, 129]; const deep = [37, 31, 25, 20, 16];
+  const at = (t: number, down: number) => { const x = 2 * t - 1; return `${(350 + x * (346 - down * 1.05)).toFixed(1)},${(4 + down + 26 * x * x * (1 - down / 260)).toFixed(1)}`; };
+  return Array.from({ length: count }, (_, i) => { const [a, b, up, low] = [(i + 0.07) / count, (i + 0.93) / count, top[r], top[r] + deep[r]]; return `M${at(a, up)}L${at(b, up)}L${at(b, low)}L${at(a, low)}Z`; });
 });
 claim(ceiling.length === panels, 'every ceiling panel has a tile');
+
+/** Where the rod hung is not known, so it falls to the middle of the empty floor. */
+const Rod = () => (
+  <>
+    <path className="floor" d="M218,300H482L560,372H140Z" />
+    <path className="fell" d="M350,158V318" />
+    <g transform="translate(350 336)"><rect className="rod" x="-86" y="-5.500" width="172" height="11" rx="5.500" /></g>
+  </>
+);
 
 export function Ceiling() {
   return (
@@ -63,8 +70,9 @@ export function Ceiling() {
         <p {...reveal(1, 'lede')}>LANY&rsquo;s 12 November concert was cancelled. All {panels} ceiling panels were inspected, and cleared by 21 November.</p>
         <p {...reveal(2, 'lede')}>The certificate is for what inspectors could see and reach. It does not cover structural strength or long-term safety.</p>
       </div>
-      <svg {...reveal(3, 'pic panels')} viewBox="0 0 700 330" role="img" aria-label={`${panels} ceiling panels in curved rows`}>
+      <svg {...reveal(0, 'pic panels')} viewBox="0 0 700 376" role="img" aria-label={`${panels} ceiling panels in rows over an empty floor, and a metal rod lying on it`}>
         {ceiling.map((d, i) => <path key={i} style={vars({ '--i': i / panels })} d={d} />)}
+        <Rod />
       </svg>
     </div>
   );

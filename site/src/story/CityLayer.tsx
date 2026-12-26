@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import { boxOf, boxOfBarangays, HEIGHT, pad, project, shapes, silhouette, WIDTH, type Box } from '../components/cityShape';
 import { waves } from '../chapters/kit';
 import { courts, places } from '../data';
+import { useRoads } from './roads';
 import { StreetLights } from './StreetLights';
 
 export const BINALIW = shapes.find((s) => s.name === 'Binaliw')!.psgc;
@@ -48,6 +49,18 @@ const Shapes = ({ mode, dark, mine }: { mode: Mode; dark?: Set<string>; mine?: s
   <path key={s.psgc} className={[mode === 'binaliw' && s.psgc === BINALIW && 'named', mode === 'power' && dark?.has(s.psgc) && 'dark', mode === 'power' && mine === s.psgc && 'mine'].filter(Boolean).join(' ') || undefined} d={s.d} pathLength={1} style={{ '--at': s.y / HEIGHT, '--k': ((i * 37) % shapes.length) / shapes.length } as CSSProperties} />
 ));
 
+/** The city's main streets, laid over its barangays. Only a texture: what a scene says is never said by them. */
+const WITH_ROADS: Mode[] = ['ground', 'power', 'courts', 'haze', 'dawn'];
+const AROUND_WALK = pad(boxOf(street), 90);
+function Roads({ mode, asking }: { mode: Mode; asking?: boolean }) {
+  const roads = useRoads(WITH_ROADS.includes(mode), mode === 'dawn' ? AROUND_WALK : undefined);
+  return roads && <g className={`roads ${asking ? 'asks' : ''}`} aria-hidden="true">{roads.small && <path className="small" d={roads.small} />}<path d={roads.main} /></g>;
+}
+/** The barangays without power, laid over the streets: their lights go out with them. Every barangay has its shade, so that from one day to the next each fades in or out, and none jumps. */
+const Out = ({ dark, mine }: { dark: Set<string>; mine?: string }) => (
+  <g className="out">{shapes.map((s) => <path key={s.psgc} className={`${dark.has(s.psgc) ? '' : 'on'} ${mine === s.psgc ? 'mine' : ''}`} d={s.d} style={{ '--i': s.y / HEIGHT } as CSSProperties} />)}</g>
+);
+
 /** One small court for every court on the list: its two halves from above, and the gap between them is the net. */
 function Courts({ s, open }: { s: number; open: boolean }) {
   const [w, h] = [11 / s, 5.6 / s];
@@ -65,6 +78,7 @@ function Courts({ s, open }: { s: number; open: boolean }) {
   return (
     <g className={`courts ${open ? 'open' : ''}`}>
       {waves(all, 20).map((some, k) => <path key={k} style={{ '--i': k / 20 } as CSSProperties} d={some.join('')} />)}
+      <circle className="ring" cx={SPOTS[0].at[0]} cy={SPOTS[0].at[1]} r={34 / s} />
       <text className="spot-name" x={SPOTS[0].at[0] + 26 / s} y={SPOTS[0].at[1] + 4 / s} fontSize={13 / s}>{SPOTS[0].place}, {SPOTS[0].courts}</text>
     </g>
   );
@@ -157,7 +171,9 @@ export function CityLayer({ mode, open, walkers: count, scene, asking, dark, min
     <svg className={`city city-${mode} ${at.fly ? 'flies' : ''}`} width={WIDTH} height={HEIGHT} viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       style={{ '--s': at.s, '--from': at.from, transform: `translate(${at.x}px, ${at.y}px) scale(${at.s})` } as CSSProperties} role={LABEL[mode] && !asking ? 'img' : undefined} aria-label={asking ? undefined : LABEL[mode]} aria-hidden={LABEL[mode] && !asking ? undefined : true}>
       {mode === 'cover' && <path className="edge" d={silhouette} pathLength={1} />}
-      <Shapes mode={mode} dark={asking ? undefined : dark} mine={asking ? undefined : mine} />
+      <Shapes mode={mode} mine={asking ? undefined : mine} />
+      <Roads mode={mode} asking={asking} />
+      {mode === 'power' && dark && !asking && <Out dark={dark} mine={mine} />}
       {mode === 'courts' && <Courts s={at.s} open={open} />}
       {mode === 'dawn' && <Walk s={at.s} count={count} asking={asking} />}
       {mode === 'binaliw' && <Named s={at.s} />}

@@ -96,7 +96,7 @@ const layout = async ([name, width, height]) => {
       ok(await page.locator('.portion').textContent() !== before, `${name}: the scale did not change`);
     }
     if (id === 'turns') {
-      const dark = () => page.locator('.city .dark').count();
+      const dark = () => page.locator('.city .out path:not(.on)').count();
       ok(await dark() === 21, `${name}: ${await dark()} barangays dark on 13 May`);
       await page.locator('.goods button').nth(3).click();
       await page.getByLabel('Find your barangay').selectOption({ label: 'Mabolo' }); await again('looking up a barangay');
@@ -319,15 +319,23 @@ const motion = async () => {
   await page.close();
 };
 
-/** Every drawing moves once and comes to rest. */
-const resting = () => Promise.all(['when-sinulog', 'when-turns', 'when-haze', 'when-courts', 'when-arena', 'recall'].map(async (id) => {
+/** The section that opens with a warning, and the landfill's story, come to rest. Elsewhere a small movement may go on, and Pause stops all of it. */
+const running = (page, endless = false) => page.evaluate((loops) => document.getAnimations().filter((a) => a.playState === 'running' && a.effect.target?.closest('.story') && !a.effect.target.closest('.bar, .foot') && (!loops || a.effect.getTiming().iterations === Infinity)).map((a) => a.animationName ?? a.transitionProperty), endless);
+const resting = () => Promise.all([...['part-2', 'binaliw', 'after'].map(async (id) => {
   const page = await open('rest', 390, 844, { still: false, hash: `#/${id}` });
   // read by hand: a typed address does not play
   await jump(page, 'cover'); await jump(page, id);
   await page.waitForTimeout(5300);
-  ok(await page.evaluate(() => document.getAnimations().length) === 0, `${id}: still moving after five seconds`);
+  const left = await running(page); ok(!left.length, `${id}: still moving after five seconds (${left})`);
   await page.close();
-}));
+}), ...['sinulog', 'when-haze', 'light', 'when-courts', 'arena'].map(async (id) => {
+  const page = await open('pause', 390, 844, { still: false, hash: `#/${id}` });
+  // the bills have unrolled by two and a half seconds; the others go on moving
+  await page.waitForTimeout(id === 'light' ? 1200 : 3000); ok((await running(page)).length > 0, `${id}: nothing is moving`);
+  await page.getByRole('button', { name: 'Pause' }).click(); await page.waitForTimeout(300);
+  const left = await running(page, true); ok(!left.length, `${id}: Pause leaves something moving (${left})`);
+  await page.close();
+})]);
 
 const t0 = Date.now();
 const sizes = [['small', 360, 640], ['phone', 390, 844], ['laptop', 1280, 680], ['desktop', 1440, 900], ['tablet', 820, 1180], ['small-tablet', 768, 1024], ['landscape', 844, 390], ['tall', 430, 932], ['wide', 1920, 1080]];

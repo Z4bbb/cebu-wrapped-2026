@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { metric } from '../data';
 import { useStory } from '../story/context';
 import { now as storyNow, isHeld, sceneTime } from '../story/clock';
@@ -7,6 +7,8 @@ import { play, type Sound } from '../story/sound';
 export const vars = (v: Record<string, string | number>) => v as CSSProperties;
 /** Staggered entrance: `{...reveal(2)}` arrives third. */
 export const reveal = (order: number, extra = '') => ({ className: `r ${extra}`.trim(), style: { '--d': order } as CSSProperties });
+/** Large words that come up from behind an edge, one after another. */
+export const Rise = ({ children }: { children: string }) => children.split(' ').map((w, i) => <Fragment key={i}>{i > 0 && ' '}<span className="rise-word"><span style={vars({ '--i': i })}>{w}</span></span></Fragment>);
 /** The play mark, a filled triangle with soft corners. */
 export const PLAY = 'M8 6.2v11.6a.8.8 0 0 0 1.2.7l9.3-5.8a.8.8 0 0 0 0-1.4L9.2 5.5A.8.8 0 0 0 8 6.2Z';
 export const fmt = (n: number) => Math.round(n).toLocaleString('en-US');

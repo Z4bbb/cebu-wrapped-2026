@@ -57,6 +57,18 @@ export function Turns() {
   );
 }
 
+/** From twelve to an hour, as far out as the marks. */
+const wedge = (hours: number) => { const a = (hours * Math.PI) / 6; return `M0,0V-40A40,40 0 0 1 ${(40 * Math.sin(a)).toFixed(2)},${(-40 * Math.cos(a)).toFixed(2)}Z`; };
+/** A clock face with the hours without power filled in, from twelve. */
+const Dial = ({ hours }: { hours: number }) => (
+  <svg className="dial" viewBox="-50 -50 100 100" style={vars({ '--turn': `${hours * 30}deg` })} aria-hidden="true">
+    <circle className="face" r="48" />
+    <clipPath id={`hours-${hours}`}><path d={wedge(hours)} /></clipPath><g clipPath={`url(#hours-${hours})`}><path className="gone" d={wedge(hours)} /></g>
+    {Array.from({ length: 12 }, (_, h) => <path key={h} className={h % 3 ? 'tick' : 'tick big'} d={`M0,-44V${h % 3 ? -40 : -37}`} transform={`rotate(${h * 30})`} />)}
+    <path className="to-hand" d="M0,0V-34" />
+  </svg>
+);
+
 const OUTS: [string, number, string][] = [
   ['May', num('PWR-05'), 'about an hour'],
   ['3 September', num('PWR-10'), 'around two hours in places'],
@@ -64,14 +76,14 @@ const OUTS: [string, number, string][] = [
 ];
 export function Longer() {
   return (
-    <div className="lay split">
+    <div className="lay split lay-longer">
       <div className="words">
         <h2 {...reveal(0, 'say')}>From 24 August, brownouts were called a daily occurrence.</h2>
         <p {...reveal(4, 'lede')}>On 30 September, the region&rsquo;s development council asked the President to declare a power emergency in Cebu and Bohol. We found no report of an answer.</p>
+        <p {...reveal(4, 'aside')}>The dark part of each clock is time without power.</p>
       </div>
-      <ul {...reveal(2, 'pic outs')}>
-        {OUTS.map(([when, hours, what], i) => <li key={what} style={vars({ '--i': i })}><p><b>{when}</b> {what}</p><i style={vars({ '--w': hours / 3 })} /></li>)}
-        <li className="outs-hours" aria-hidden="true">{[0, 1, 2, 3].map((h) => <span key={h} style={vars({ '--w': h / 3 })}>{h ? `${h} h` : 'Lights out'}</span>)}</li>
+      <ul {...reveal(0, 'pic outs')}>
+        {OUTS.map(([when, hours, what], i) => <li key={what} style={vars({ '--i': i })}><Dial hours={hours} /><p><b>{when}</b> {what}</p></li>)}
       </ul>
     </div>
   );
